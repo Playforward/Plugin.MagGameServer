@@ -1,0 +1,705 @@
+{
+  "source": "mage_g.elf 1.00 (BCUS98110, ABmagprod370048), by tools/re/netfields.py",
+  "classes": {
+    "MagNetObjectCharacter": [
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 0
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 1
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 2
+      },
+      {
+        "type": "NetDataCharacterInfo",
+        "markup": true,
+        "registeredAt": "0x8cd41c",
+        "index": 3
+      },
+      {
+        "type": "NetCharacterStateData",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 4
+      },
+      {
+        "type": "Vector",
+        "markup": true,
+        "registeredAt": "0x8cd41c",
+        "index": 5
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 6
+      },
+      {
+        "type": "ranged_int<0,1023>",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 7
+      },
+      {
+        "type": "NetDataMAGDamageModel",
+        "markup": true,
+        "registeredAt": "0x8cd41c",
+        "index": 8
+      },
+      {
+        "type": "NullFieldData",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 9
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 10
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 11
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 12
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 13
+      },
+      {
+        "type": "ranged_int<0,127>",
+        "markup": false,
+        "registeredAt": "0x8cd41c",
+        "index": 14
+      },
+      {
+        "type": "NetCharacterInventoryArray",
+        "markup": false,
+        "registeredAt": "0x8cd470",
+        "index": 15
+      },
+      {
+        "type": "NetCharacterInventory",
+        "markup": false,
+        "registeredAt": "0x8cd614",
+        "index": 16
+      },
+      {
+        "type": "NetInventoryHandle",
+        "markup": false,
+        "registeredAt": "0x8cd7c4",
+        "index": 17
+      },
+      {
+        "type": "NetDataMagInfo",
+        "markup": true,
+        "registeredAt": "0x8cda38",
+        "index": 18
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x8cdc38",
+        "index": 19
+      },
+      {
+        "type": "MagNetCharacterRecordSkills",
+        "markup": false,
+        "registeredAt": "0x8cdca8",
+        "index": 20
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x8cdd44",
+        "index": 21
+      }
+    ],
+    "NetObjectGameObjective": [
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44fe68",
+        "index": 0
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x44fe68",
+        "index": 1
+      },
+      {
+        "type": "NetFieldStateActor",
+        "markup": true,
+        "registeredAt": "0x44ff80",
+        "index": 2
+      },
+      {
+        "type": "u32",
+        "markup": false,
+        "registeredAt": "0x45014c",
+        "index": 3
+      },
+      {
+        "type": "u32",
+        "markup": false,
+        "registeredAt": "0x4501bc",
+        "index": 4
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x45022c",
+        "index": 5
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x45029c",
+        "index": 6
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x45030c",
+        "index": 7
+      },
+      {
+        "type": "u32",
+        "markup": false,
+        "registeredAt": "0x450380",
+        "index": 8
+      },
+      {
+        "type": "i",
+        "markup": false,
+        "registeredAt": "0x4503ec",
+        "index": 9
+      },
+      {
+        "type": "u32",
+        "markup": false,
+        "registeredAt": "0x4504e4",
+        "index": 10
+      }
+    ],
+    "NetObjectGroundVehicle": [
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 0
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 1
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 2
+      },
+      {
+        "type": "Token",
+        "markup": true,
+        "registeredAt": "0x44a8a0",
+        "index": 3
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 4
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 5
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 6
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 7
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x44a8a0",
+        "index": 8
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x44a8a0",
+        "index": 9
+      },
+      {
+        "type": "NetTurretInventory",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 10
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 11
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 12
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x44a8a0",
+        "index": 13
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x44a8a0",
+        "index": 14
+      },
+      {
+        "type": "NetTurretInventory",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 15
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 16
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 17
+      },
+      {
+        "type": "NetDataMAGDamageModel",
+        "markup": true,
+        "registeredAt": "0x44a8a0",
+        "index": 18
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 19
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 20
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 21
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 22
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 23
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x44a8a0",
+        "index": 24
+      },
+      {
+        "type": "Vector",
+        "markup": true,
+        "registeredAt": "0x44a9e8",
+        "index": 25
+      },
+      {
+        "type": "Quat",
+        "markup": true,
+        "registeredAt": "0x44ab88",
+        "index": 26
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x44ada8",
+        "index": 27
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x44af00",
+        "index": 28
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x44b050",
+        "index": 29
+      }
+    ],
+    "NetObjectHeloVehicle": [
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 0
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 1
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 2
+      },
+      {
+        "type": "Token",
+        "markup": true,
+        "registeredAt": "0x4479d0",
+        "index": 3
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 4
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 5
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 6
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 7
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x4479d0",
+        "index": 8
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x4479d0",
+        "index": 9
+      },
+      {
+        "type": "NetTurretInventory",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 10
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 11
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 12
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x4479d0",
+        "index": 13
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x4479d0",
+        "index": 14
+      },
+      {
+        "type": "NetTurretInventory",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 15
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 16
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 17
+      },
+      {
+        "type": "NetDataMAGDamageModel",
+        "markup": true,
+        "registeredAt": "0x4479d0",
+        "index": 18
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 19
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 20
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 21
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 22
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 23
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x4479d0",
+        "index": 24
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x447a58",
+        "index": 25
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x447afc",
+        "index": 26
+      }
+    ],
+    "NetObjectDefensiveEmplacement": [
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x445eec",
+        "index": 0
+      },
+      {
+        "type": "bool",
+        "markup": false,
+        "registeredAt": "0x445eec",
+        "index": 1
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x445f18",
+        "index": 2
+      },
+      {
+        "type": "Token",
+        "markup": true,
+        "registeredAt": "0x445fd4",
+        "index": 3
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446024",
+        "index": 4
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446050",
+        "index": 5
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44607c",
+        "index": 6
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x44609c",
+        "index": 7
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x446170",
+        "index": 8
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x446288",
+        "index": 9
+      },
+      {
+        "type": "NetTurretInventory",
+        "markup": false,
+        "registeredAt": "0x446320",
+        "index": 10
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x446390",
+        "index": 11
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x446428",
+        "index": 12
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x446538",
+        "index": 13
+      },
+      {
+        "type": "FloatMarkup",
+        "markup": true,
+        "registeredAt": "0x446650",
+        "index": 14
+      },
+      {
+        "type": "NetTurretInventory",
+        "markup": false,
+        "registeredAt": "0x4466e8",
+        "index": 15
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x446758",
+        "index": 16
+      },
+      {
+        "type": "NetInventoryItem",
+        "markup": false,
+        "registeredAt": "0x446878",
+        "index": 17
+      },
+      {
+        "type": "NetDataMAGDamageModel",
+        "markup": true,
+        "registeredAt": "0x4469d0",
+        "index": 18
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446a24",
+        "index": 19
+      },
+      {
+        "type": "u16",
+        "markup": false,
+        "registeredAt": "0x446a4c",
+        "index": 20
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446acc",
+        "index": 21
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446c14",
+        "index": 22
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446c84",
+        "index": 23
+      },
+      {
+        "type": "u8",
+        "markup": false,
+        "registeredAt": "0x446ca8",
+        "index": 24
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Plugin.MagGameServer/Plugin.MagGameServer.csproj" />
+  <Project Path="Plugin.MagGameServer.Tests/Plugin.MagGameServer.Tests.csproj" />
+  <Project Path="../Plugin.Medius/Plugin.Medius/Plugin.Medius.csproj" />
+  <Project Path="../Plugin.Medius/Plugin.Medius.Tests/Plugin.Medius.Tests.csproj" />
+</Solution>

@@ -1,0 +1,103 @@
+{
+  "source": "mage_g.elf 1.00 (BCUS98110, ABmagprod370048), by tools/re/netstructs.py",
+  "structs": {
+    "NetDataCharacterInfo": [
+      {
+        "type": "ranged_int",
+        "min": 0,
+        "max": 1,
+        "bits": 1,
+        "registeredAt": "0x43c164"
+      },
+      {
+        "type": "enum",
+        "name": "FactionType",
+        "registeredAt": "0x43c1dc"
+      },
+      {
+        "type": "enum",
+        "name": "CharacterClassType",
+        "registeredAt": "0x43c250"
+      },
+      {
+        "type": "string",
+        "registeredAt": "0x43c2c4"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x43c348"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x43c384"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x43c3fc"
+      },
+      {
+        "type": "struct",
+        "name": "NetNpId",
+        "registeredAt": "0x43c470"
+      }
+    ],
+    "NetDataMAGDamageModel": [
+      {
+        "type": "u8",
+        "registeredAt": "0x43bcec"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x43bd64"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x43bde8"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x43be38"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x43be84"
+      }
+    ],
+    "NetFieldStateActor": [
+      {
+        "type": "u8",
+        "registeredAt": "0x437cf4"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x437d68"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x437ddc"
+      }
+    ]
+  },
+  "otherBuilders": {
+    "NetDataMAGDamageModel": [
+      [
+        {
+          "type": "u8",
+          "registeredAt": "0x43fde8"
+        },
+        {
+          "type": "u16",
+          "registeredAt": "0x43fe34"
+        },
+        {
+          "type": "u32",
+          "registeredAt": "0x43feb4"
+        },
+        {
+          "type": "u32",
+          "registeredAt": "0x43fef0"
+        }
+      ]
+    ]
+  }
+}

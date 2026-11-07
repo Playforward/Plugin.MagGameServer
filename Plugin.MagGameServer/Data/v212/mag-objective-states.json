@@ -1,0 +1,20 @@
+{
+ "source": "mage_g.elf 2.12: kObjectiveState Lua constants, by tools/re/objectivestates.py",
+ "states": {
+  "Invalid": -1,
+  "Inactive": 0,
+  "Deactivated": 1,
+  "Activating": 2,
+  "Activated": 3,
+  "Deactivating": 4,
+  "Repairing": 5,
+  "Repaired": 6,
+  "Completed": 7,
+  "Failed": 8,
+  "Locked": 9,
+  "Retaking": 10,
+  "Retaken": 11,
+  "CancelRetaken": 12,
+  "Neutral": 13
+ }
+}

@@ -1,0 +1,108 @@
+{
+  "source": "mage_g.elf 2.12 (BCUS98110, ABmagprod493603), by tools/re/objecttypes.py",
+  "typeMaskBits": 23,
+  "types": [
+    {
+      "id": 1,
+      "name": "NetObjectGroundVehicle",
+      "crc": "0x086367ea",
+      "slots": 32
+    },
+    {
+      "id": 2,
+      "name": "NetObjectHeloVehicle",
+      "crc": "0xf4fa2ebc",
+      "slots": 8
+    },
+    {
+      "id": 3,
+      "name": "MagNetObjectCharacter",
+      "crc": "0x2f687cc3",
+      "slots": 256
+    },
+    {
+      "id": 4,
+      "name": "NetObjectMine",
+      "crc": "0x0569b49f",
+      "slots": 256
+    },
+    {
+      "id": 5,
+      "name": "NetObjectDmgVolume",
+      "crc": "0xd005951d",
+      "slots": 32
+    },
+    {
+      "id": 8,
+      "name": "NetObjectGameState",
+      "crc": "0x2f8734ab",
+      "slots": 1
+    },
+    {
+      "id": 9,
+      "name": "MagNetObjectSquad",
+      "crc": "0xf1135822",
+      "slots": 48
+    },
+    {
+      "id": 10,
+      "name": "NetObjectObserver",
+      "crc": "0x0ac4ed86",
+      "slots": 5
+    },
+    {
+      "id": 11,
+      "name": "MagNetObjectPlatoon",
+      "crc": "0xbbe635eb",
+      "slots": 12
+    },
+    {
+      "id": 12,
+      "name": "NetObjectCompany",
+      "crc": "0x807aff01",
+      "slots": 3
+    },
+    {
+      "id": 13,
+      "name": "NetObjectGameObjective",
+      "crc": "0x15544aef",
+      "slots": 128
+    },
+    {
+      "id": 14,
+      "name": "NetObjectDefensiveEmplacement",
+      "crc": "0xcd968c22",
+      "slots": 16
+    },
+    {
+      "id": 17,
+      "name": "NetObjectProjectile0",
+      "crc": "0xb030e5c0",
+      "slots": 256
+    },
+    {
+      "id": 18,
+      "name": "NetObjectProjectile1",
+      "crc": "0xc737d556",
+      "slots": 256
+    },
+    {
+      "id": 19,
+      "name": "NetObjectProjectile2",
+      "crc": "0x5e3e84ec",
+      "slots": 256
+    },
+    {
+      "id": 20,
+      "name": "NetObjectProjectile3",
+      "crc": "0x2939b47a",
+      "slots": 256
+    },
+    {
+      "id": 21,
+      "name": "NetObjectTurret",
+      "crc": "0xb681a813",
+      "slots": 72
+    }
+  ]
+}

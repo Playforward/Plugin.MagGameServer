@@ -1,0 +1,973 @@
+{
+ "source": "run/mag/ps3/scripts/abilities/*.zpr, character_leadership_abilities.zpr (game.psarc.sdat), by tools/re/abilities.py",
+ "notes": [
+  "gameTypes: by GameType value; which command abilities each side may call.",
+  "tables: every abilities/*.zpr ability table by its root table name, presentation entries removed; listedInGlobalProps: named by a PropTableN of global_ability_properties.zpr (Charge, RapidResupply and SupplyLineStrike are not).",
+  "leadershipLevels[i]: leadership level i (0 none, 1 squad, 2 platoon, 3 OIC [guess: index = the record's leadershipLevel])."
+ ],
+ "enums": {
+  "ABILITY_ACTION_TYPE": {
+   "1": "kAbilityActionTypeClusterBomb",
+   "2": "kAbilityActionTypePrecisionStrike",
+   "3": "kAbilityActionTypeSensor",
+   "4": "kAbilityActionTypeGasBombardment",
+   "5": "kAbilityActionTypeStrafingRun",
+   "6": "kAbilityActionTypeGuidedArtillery"
+  },
+  "STRATEGIC_TYPE": {
+   "0": "kStrategicTypeNone",
+   "1": "kStrategicTypeSensorSweep",
+   "2": "kStrategicTypeCharge",
+   "3": "kStrategicTypeBlockade",
+   "4": "kStrategicTypeCommsJamming",
+   "5": "kStrategicTypeRapidResupply",
+   "6": "kStrategicTypeSignalsJamming",
+   "7": "kStrategicTypeRapidRedeploy",
+   "8": "kStrategicTypeTacticalStrike",
+   "9": "kStrategicTypeSupplyLineStrike",
+   "10": "kStrategicTypeMax"
+  },
+  "CHAR_MOD": {
+   "0": "kCharModNone",
+   "1": "kCharModHealth",
+   "2": "kCharModSprintTime",
+   "3": "kCharModParachuteControl",
+   "4": "kCharModDamageTaken",
+   "5": "kCharModExplosiveDamageTaken",
+   "6": "kCharModImpactDamageTaken",
+   "7": "kCharModChemicalDamageTaken",
+   "8": "kCharModFlashBangTime",
+   "9": "kCharModResupplyRate",
+   "10": "kCharModAutoHeal",
+   "11": "kCharModAutoRepair",
+   "12": "kCharModMovementSpeed",
+   "13": "kCharModHoldBreathTime",
+   "14": "kCharModDetectionSpeed",
+   "15": "kCharModSecureAndHoldTime",
+   "16": "kCharModAcousticDetectionRange",
+   "17": "kCharModDemolitionTime",
+   "18": "kCharModIncapacitatedTime",
+   "19": "kCharModResuscitatePercent",
+   "20": "kCharModRepairAmount",
+   "21": "kCharModHealAmount",
+   "22": "kCharModStaminaRecovery",
+   "23": "kCharModReloadTime",
+   "24": "kCharModAssaultRifleReloadTime",
+   "25": "kCharModAssaultRifleBarrelWander",
+   "26": "kCharModAssaultRifleKnock",
+   "27": "kCharModGrenadeThrowPower",
+   "28": "kCharModGrenadeLauncherReloadTime",
+   "29": "kCharModKnifeReach",
+   "30": "kCharModKnifeSpeed",
+   "31": "kCharModMachineGunReloadTime",
+   "32": "kCharModMachineGunKnock",
+   "33": "kCharModRocketLauncherReloadTime",
+   "34": "kCharModSideArmRefireTime",
+   "35": "kCharModSideArmSwapTime",
+   "36": "kCharModSideArmReloadTime",
+   "37": "kCharModSniperRifleReloadTime",
+   "38": "kCharModSniperRifleBarrelWander",
+   "39": "kCharModCloseQuartersReloadTime",
+   "40": "kCharModCloseQuartersKnock"
+  },
+  "GAME_TYPE": {
+   "0": "GameType64",
+   "1": "GameType128",
+   "2": "GameType256",
+   "3": "GameTypeFactionExercise",
+   "4": "GameTypeTraining"
+  },
+  "FACTION": {
+   "0": "FactionTypeGreen",
+   "1": "FactionTypeBlack",
+   "2": "FactionTypeRed"
+  }
+ },
+ "commandGlobalCoolDownMs": 20000,
+ "strategicGlobalCoolDownMs": 20000,
+ "gameTypes": {
+  "0": {
+   "attacker": {
+    "squadCommands": [],
+    "platoonCommands": [],
+    "strategic": []
+   },
+   "defender": {
+    "squadCommands": [],
+    "platoonCommands": [],
+    "strategic": []
+   }
+  },
+  "1": {
+   "attacker": {
+    "squadCommands": [
+     1,
+     3
+    ],
+    "platoonCommands": [
+     2,
+     5
+    ],
+    "strategic": []
+   },
+   "defender": {
+    "squadCommands": [
+     1,
+     6
+    ],
+    "platoonCommands": [
+     3,
+     4
+    ],
+    "strategic": []
+   }
+  },
+  "2": {
+   "attacker": {
+    "squadCommands": [
+     1,
+     3
+    ],
+    "platoonCommands": [
+     2,
+     5
+    ],
+    "strategic": [
+     6,
+     1,
+     8,
+     3
+    ]
+   },
+   "defender": {
+    "squadCommands": [
+     1,
+     6
+    ],
+    "platoonCommands": [
+     3,
+     4
+    ],
+    "strategic": [
+     6,
+     1,
+     8,
+     7
+    ]
+   }
+  }
+ },
+ "tables": {
+  "GasBombardmentPropsTable": {
+   "CoolDown_ms": 300000,
+   "Delay_ms": 9000,
+   "PropsList": {
+    "GasBombardmentProps0": {
+     "GasBombardmentProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Gas_Bombardment_Des",
+      "Duration_ms": 30000,
+      "NumBomblets": 10,
+      "TimeBetweenBomblets_ms": 100,
+      "BombletDamage": 10,
+      "BombletFullDamageRadius": 5,
+      "BombletFullDamageScale": 1,
+      "BombletHalfDamageRadius": 2,
+      "BombletHalfDamageScale": ".5",
+      "GasDamagePerSecond": 30,
+      "GasFullDamageRadius": 20,
+      "GasFullDamageScale": 1,
+      "GasHalfDamageRadius": 20,
+      "GasHalfDamageScale": ".75"
+     }
+    },
+    "GasBombardmentProps1": {
+     "GasBombardmentProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Gas_Bombardment_Des",
+      "Duration_ms": 30000,
+      "NumBomblets": 10,
+      "TimeBetweenBomblets_ms": 100,
+      "BombletDamage": 10,
+      "BombletFullDamageRadius": 5,
+      "BombletFullDamageScale": 1,
+      "BombletHalfDamageRadius": 2,
+      "BombletHalfDamageScale": ".5",
+      "GasDamagePerSecond": 30,
+      "GasFullDamageRadius": 20,
+      "GasFullDamageScale": 1,
+      "GasHalfDamageRadius": 20,
+      "GasHalfDamageScale": ".75"
+     }
+    },
+    "GasBombardmentProps2": {
+     "GasBombardmentProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Gas_Bombardment_Des",
+      "Duration_ms": 30000,
+      "NumBomblets": 10,
+      "TimeBetweenBomblets_ms": 100,
+      "BombletDamage": 10,
+      "BombletFullDamageRadius": 5,
+      "BombletFullDamageScale": 1,
+      "BombletHalfDamageRadius": 2,
+      "BombletHalfDamageScale": ".5",
+      "GasDamagePerSecond": 30,
+      "GasFullDamageRadius": 20,
+      "GasFullDamageScale": 1,
+      "GasHalfDamageRadius": 20,
+      "GasHalfDamageScale": ".75"
+     }
+    },
+    "GasBombardmentProps3": {
+     "GasBombardmentProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Gas_Bombardment_Des",
+      "Duration_ms": 30000,
+      "NumBomblets": 10,
+      "TimeBetweenBomblets_ms": 100,
+      "BombletDamage": 10,
+      "BombletFullDamageRadius": 5,
+      "BombletFullDamageScale": 1,
+      "BombletHalfDamageRadius": 2,
+      "BombletHalfDamageScale": ".5",
+      "GasDamagePerSecond": 30,
+      "GasFullDamageRadius": 20,
+      "GasFullDamageScale": 1,
+      "GasHalfDamageRadius": 20,
+      "GasHalfDamageScale": ".75"
+     }
+    },
+    "GasBombardmentProps4": {
+     "GasBombardmentProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Gas_Bombardment_Des",
+      "Duration_ms": 30000,
+      "NumBomblets": 10,
+      "TimeBetweenBomblets_ms": 100,
+      "BombletDamage": 10,
+      "BombletFullDamageRadius": 5,
+      "BombletFullDamageScale": 1,
+      "BombletHalfDamageRadius": 2,
+      "BombletHalfDamageScale": ".5",
+      "GasDamagePerSecond": 30,
+      "GasFullDamageRadius": 20,
+      "GasFullDamageScale": 1,
+      "GasHalfDamageRadius": 20,
+      "GasHalfDamageScale": ".75"
+     }
+    },
+    "GasBombardmentProps5": {
+     "GasBombardmentProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Gas_Bombardment_Des",
+      "Duration_ms": 30000,
+      "NumBomblets": 10,
+      "TimeBetweenBomblets_ms": 100,
+      "BombletDamage": 10,
+      "BombletFullDamageRadius": 5,
+      "BombletFullDamageScale": 1,
+      "BombletHalfDamageRadius": 2,
+      "BombletHalfDamageScale": ".5",
+      "GasDamagePerSecond": 30,
+      "GasFullDamageRadius": 20,
+      "GasFullDamageScale": 1,
+      "GasHalfDamageRadius": 20,
+      "GasHalfDamageScale": ".75"
+     }
+    }
+   },
+   "file": "abilities/ability_gas_bombardment_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "GuidedArtilleryPropsTable": {
+   "CoolDown_ms": 300000,
+   "Delay_ms": 9000,
+   "PropsList": {
+    "GuidedArtilleryProps0": {
+     "GuidedArtilleryProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Guided_Artillery_Des",
+      "ExplosionAltitudeBuffer": 35,
+      "SmallExplosionAltitudeBuffer": 5,
+      "DamageDelay_ms": 1000
+     }
+    },
+    "GuidedArtilleryProps1": {
+     "GuidedArtilleryProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Guided_Artillery_Des",
+      "ExplosionAltitudeBuffer": 35,
+      "SmallExplosionAltitudeBuffer": 5,
+      "DamageDelay_ms": 1000
+     }
+    },
+    "GuidedArtilleryProps2": {
+     "GuidedArtilleryProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Guided_Artillery_Des",
+      "ExplosionAltitudeBuffer": 35,
+      "SmallExplosionAltitudeBuffer": 5,
+      "DamageDelay_ms": 1000
+     }
+    },
+    "GuidedArtilleryProps3": {
+     "GuidedArtilleryProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Guided_Artillery_Des",
+      "ExplosionAltitudeBuffer": 35,
+      "SmallExplosionAltitudeBuffer": 5,
+      "DamageDelay_ms": 1000
+     }
+    },
+    "GuidedArtilleryProps4": {
+     "GuidedArtilleryProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Guided_Artillery_Des",
+      "ExplosionAltitudeBuffer": 35,
+      "SmallExplosionAltitudeBuffer": 5,
+      "DamageDelay_ms": 1000
+     }
+    },
+    "GuidedArtilleryProps5": {
+     "GuidedArtilleryProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Guided_Artillery_Des",
+      "ExplosionAltitudeBuffer": 35,
+      "SmallExplosionAltitudeBuffer": 5,
+      "DamageDelay_ms": 1000
+     }
+    }
+   },
+   "file": "abilities/ability_guided_artillery_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "PrecisionStrikePropsTable": {
+   "CoolDown_ms": 300000,
+   "Delay_ms": 9200,
+   "PropsList": {
+    "PrecisionStrikeProps0": {
+     "PrecisionStrikeProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Bunker_Buster_Des"
+     }
+    },
+    "PrecisionStrikeProps1": {
+     "PrecisionStrikeProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Bunker_Buster_Des"
+     }
+    },
+    "PrecisionStrikeProps2": {
+     "PrecisionStrikeProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Bunker_Buster_Des"
+     }
+    }
+   },
+   "file": "abilities/ability_precision_strike_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "AbilitySensorPropsTable": {
+   "CoolDown_ms": 180000,
+   "Delay_ms": 11000,
+   "PropsList": {
+    "AbilitySensorProps0": {
+     "AbilitySensorProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_UAV_Recon_Des",
+      "Duration_ms": 60000,
+      "AttackerRadius": 50,
+      "DefenderRadius": 50,
+      "DetectionSpeedThreshold": 0.0
+     }
+    },
+    "AbilitySensorProps1": {
+     "AbilitySensorProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_UAV_Recon_Des",
+      "Duration_ms": 60000,
+      "AttackerRadius": 50,
+      "DefenderRadius": 50,
+      "DetectionSpeedThreshold": 0.0
+     }
+    },
+    "AbilitySensorProps2": {
+     "AbilitySensorProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_UAV_Recon_Des",
+      "Duration_ms": 60000,
+      "AttackerRadius": 50,
+      "DefenderRadius": 50,
+      "DetectionSpeedThreshold": 0.0
+     }
+    },
+    "AbilitySensorProps3": {
+     "AbilitySensorProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Sensor_Sweep_Des",
+      "Duration_ms": 60000,
+      "AttackerRadius": 50,
+      "DefenderRadius": 50,
+      "DetectionSpeedThreshold": 0.0
+     }
+    },
+    "AbilitySensorProps4": {
+     "AbilitySensorProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Sensor_Sweep_Des",
+      "Duration_ms": 60000,
+      "AttackerRadius": 50,
+      "DefenderRadius": 50,
+      "DetectionSpeedThreshold": 0.0
+     }
+    },
+    "AbilitySensorProps5": {
+     "AbilitySensorProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Sensor_Sweep_Des",
+      "Duration_ms": 60000,
+      "AttackerRadius": 50,
+      "DefenderRadius": 50,
+      "DetectionSpeedThreshold": 0.0
+     }
+    }
+   },
+   "file": "abilities/ability_sensor_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrafingRunPropsTable": {
+   "CoolDown_ms": 300000,
+   "Delay_ms": 4300,
+   "PropsList": {
+    "StrafingRunProps0": {
+     "StrafingRunProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Strafing_Runs_Des",
+      "StrafeDuration_ms": 2200,
+      "TimeBetweenBomblets_ms": 60,
+      "StrafeLength": 180,
+      "DeviationRadius": 12,
+      "BombletDamage": 150,
+      "BombletFullDamageRadius": 20,
+      "BombletFullDamageScale": 0,
+      "BombletHalfDamageRadius": 5,
+      "BombletHalfDamageScale": 0.5,
+      "DamageDelay_ms": 100
+     }
+    },
+    "StrafingRunProps1": {
+     "StrafingRunProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Strafing_Runs_Des",
+      "StrafeDuration_ms": 2200,
+      "TimeBetweenBomblets_ms": 60,
+      "StrafeLength": 180,
+      "DeviationRadius": 12,
+      "BombletDamage": 150,
+      "BombletFullDamageRadius": 20,
+      "BombletFullDamageScale": 0,
+      "BombletHalfDamageRadius": 5,
+      "BombletHalfDamageScale": 0.5,
+      "DamageDelay_ms": 100
+     }
+    },
+    "StrafingRunProps2": {
+     "StrafingRunProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Strafing_Runs_Des",
+      "StrafeDuration_ms": 2200,
+      "TimeBetweenBomblets_ms": 60,
+      "StrafeLength": 180,
+      "DeviationRadius": 12,
+      "BombletDamage": 150,
+      "BombletFullDamageRadius": 20,
+      "BombletFullDamageScale": 0,
+      "BombletHalfDamageRadius": 5,
+      "BombletHalfDamageScale": 0.5,
+      "DamageDelay_ms": 100
+     }
+    },
+    "StrafingRunProps3": {
+     "StrafingRunProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Strafing_Runs_Des",
+      "StrafeDuration_ms": 2200,
+      "TimeBetweenBomblets_ms": 60,
+      "StrafeLength": 180,
+      "DeviationRadius": 12,
+      "BombletDamage": 150,
+      "BombletFullDamageRadius": 20,
+      "BombletFullDamageScale": 0,
+      "BombletHalfDamageRadius": 5,
+      "BombletHalfDamageScale": 0.5,
+      "DamageDelay_ms": 100
+     }
+    },
+    "StrafingRunProps4": {
+     "StrafingRunProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Strafing_Runs_Des",
+      "StrafeDuration_ms": 2200,
+      "TimeBetweenBomblets_ms": 60,
+      "StrafeLength": 180,
+      "DeviationRadius": 12,
+      "BombletDamage": 150,
+      "BombletFullDamageRadius": 20,
+      "BombletFullDamageScale": 0,
+      "BombletHalfDamageRadius": 5,
+      "BombletHalfDamageScale": 0.5,
+      "DamageDelay_ms": 100
+     }
+    },
+    "StrafingRunProps5": {
+     "StrafingRunProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Strafing_Runs_Des",
+      "StrafeDuration_ms": 2200,
+      "TimeBetweenBomblets_ms": 60,
+      "StrafeLength": 180,
+      "DeviationRadius": 12,
+      "BombletDamage": 150,
+      "BombletFullDamageRadius": 20,
+      "BombletFullDamageScale": 0,
+      "BombletHalfDamageRadius": 5,
+      "BombletHalfDamageScale": 0.5,
+      "DamageDelay_ms": 100
+     }
+    }
+   },
+   "file": "abilities/ability_strafing_run_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "ClusterBombPropsTable": {
+   "PropsList": {
+    "ClusterBombProps0": {
+     "ClusterBombProps": {
+      "NumExplosions": 30,
+      "TimeBetweenExplosions_ms": 80,
+      "Damage": 150,
+      "Radius": 30,
+      "FullDamageRadius": 20,
+      "FullDamageScale": 0,
+      "HalfDamageRadius": 10,
+      "HalfDamageScale": 0,
+      "Faction": 1,
+      "Description": "COM_ASSETS_Cluster_Bombs_Des",
+      "DamageDelay_ms": 100
+     }
+    },
+    "ClusterBombProps1": {
+     "ClusterBombProps": {
+      "NumExplosions": 30,
+      "TimeBetweenExplosions_ms": 100,
+      "Damage": 150,
+      "Radius": 30,
+      "FullDamageRadius": 20,
+      "FullDamageScale": 0,
+      "HalfDamageRadius": 10,
+      "HalfDamageScale": 0,
+      "Faction": 0,
+      "Description": "COM_ASSETS_Cluster_Bombs_Des",
+      "DamageDelay_ms": 100
+     }
+    },
+    "ClusterBombProps2": {
+     "ClusterBombProps": {
+      "NumExplosions": 30,
+      "TimeBetweenExplosions_ms": 100,
+      "Damage": 150,
+      "Radius": 30,
+      "FullDamageRadius": 20,
+      "FullDamageScale": 0,
+      "HalfDamageRadius": 10,
+      "HalfDamageScale": 0,
+      "Faction": 2,
+      "Description": "COM_ASSETS_Cluster_Bombs_Des",
+      "DamageDelay_ms": 100
+     }
+    },
+    "ClusterBombProps3": {
+     "ClusterBombProps": {
+      "NumExplosions": 10,
+      "TimeBetweenExplosions_ms": 750,
+      "Damage": 150,
+      "Radius": 30,
+      "FullDamageRadius": 30,
+      "FullDamageScale": 0,
+      "HalfDamageRadius": 20,
+      "HalfDamageScale": 0,
+      "Faction": 1,
+      "Description": "COM_ASSETS_Mortar_Barrage_Des",
+      "DamageDelay_ms": 100
+     }
+    },
+    "ClusterBombProps4": {
+     "ClusterBombProps": {
+      "NumExplosions": 10,
+      "TimeBetweenExplosions_ms": 750,
+      "Damage": 150,
+      "Radius": 30,
+      "FullDamageRadius": 30,
+      "FullDamageScale": 0,
+      "HalfDamageRadius": 20,
+      "HalfDamageScale": 0,
+      "Faction": 0,
+      "Description": "COM_ASSETS_Mortar_Barrage_Des",
+      "DamageDelay_ms": 100
+     }
+    },
+    "ClusterBombProps5": {
+     "ClusterBombProps": {
+      "NumExplosions": 10,
+      "TimeBetweenExplosions_ms": 750,
+      "Damage": 150,
+      "Radius": 30,
+      "FullDamageRadius": 30,
+      "FullDamageScale": 0,
+      "HalfDamageRadius": 20,
+      "HalfDamageScale": 0,
+      "Faction": 2,
+      "Description": "COM_ASSETS_Mortar_Barrage_Des",
+      "DamageDelay_ms": 100
+     }
+    }
+   },
+   "CoolDown_ms": 300000,
+   "Delay_ms": 9000,
+   "file": "abilities/cluster_bomb_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrategicBlockadePropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "Modifier": ".5f",
+   "PropsVec": {
+    "StrategicBlockadeProps0": {
+     "StrategicBlockadeProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Blockade_Des"
+     }
+    },
+    "StrategicBlockadeProps1": {
+     "StrategicBlockadeProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Blockade_Des"
+     }
+    },
+    "StrategicBlockadeProps2": {
+     "StrategicBlockadeProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Blockade_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_blockade_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrategicChargePropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "Modifier": -1.0,
+   "PropsVec": {
+    "StrategicChargeProps0": {
+     "StrategicChargeProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Charge_Des"
+     }
+    },
+    "StrategicChargeProps1": {
+     "StrategicChargeProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Charge_Des"
+     }
+    },
+    "StrategicChargeProps2": {
+     "StrategicChargeProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Charge_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_charge_properties.zpr",
+   "listedInGlobalProps": false
+  },
+  "StrategicCommsJammingPropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "StaticTimeRangeMin_ms": 10,
+   "StaticTimeRangeMax_ms": 500,
+   "NoStaticTimeRangeMin_ms": 300,
+   "NoStaticTimeRangeMax_ms": 900,
+   "PropsVec": {
+    "StrategicCommsJammingProps0": {
+     "StrategicCommsJammingProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Comms_Jamming_Des"
+     }
+    },
+    "StrategicCommsJammingProps1": {
+     "StrategicCommsJammingProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Comms_Jamming_Des"
+     }
+    },
+    "StrategicCommsJammingProps2": {
+     "StrategicCommsJammingProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Comms_Jamming_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_comms_jamming_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrategicRapidRedeployPropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "Modifier": "-.5f",
+   "PropsVec": {
+    "StrategicRapidRedeployProps0": {
+     "StrategicRapidRedeployProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Rapid_Redeploy_Des"
+     }
+    },
+    "StrategicRapidRedeployProps1": {
+     "StrategicRapidRedeployProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Rapid_Redeploy_Des"
+     }
+    },
+    "StrategicRapidRedeployProps2": {
+     "StrategicRapidRedeployProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Rapid_Redeploy_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_rapid_redeploy_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrategicRapidResupplyPropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "Modifier": "-.5f",
+   "PropsVec": {
+    "StrategicRapidResupplyProps0": {
+     "StrategicRapidResupplyProps": {
+      "Faction": 0,
+      "Description": "Description"
+     }
+    },
+    "StrategicRapidResupplyProps1": {
+     "StrategicRapidResupplyProps": {
+      "Faction": 1,
+      "Description": "Description"
+     }
+    },
+    "StrategicRapidResupplyProps2": {
+     "StrategicRapidResupplyProps": {
+      "Faction": 2,
+      "Description": "Description"
+     }
+    }
+   },
+   "file": "abilities/strategic_rapid_resupply_properties.zpr",
+   "listedInGlobalProps": false
+  },
+  "StrategicSensorSweepPropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "PropsVec": {
+    "StrategicSensorSweepProps0": {
+     "StrategicSensorSweepProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Satellite_Sweep_Des"
+     }
+    },
+    "StrategicSensorSweepProps1": {
+     "StrategicSensorSweepProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Satellite_Sweep_Des"
+     }
+    },
+    "StrategicSensorSweepProps2": {
+     "StrategicSensorSweepProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Satellite_Sweep_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_sensor_sweep_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrategicSignalsJammingPropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "PropsVec": {
+    "StrategicSignalsJammingProps0": {
+     "StrategicSignalsJammingProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Signals_Jamming_Des"
+     }
+    },
+    "StrategicSignalsJammingProps1": {
+     "StrategicSignalsJammingProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Signals_Jamming_Des"
+     }
+    },
+    "StrategicSignalsJammingProps2": {
+     "StrategicSignalsJammingProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Signals_Jamming_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_signals_jamming_properties.zpr",
+   "listedInGlobalProps": true
+  },
+  "StrategicSupplyLineStrikePropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 120000,
+   "Modifier": 1.0,
+   "PropsVec": {
+    "StrategicSupplyLineStrikeProps0": {
+     "StrategicSupplyLineStrikeProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Supply_Line_Strike_Des"
+     }
+    },
+    "StrategicSupplyLineStrikeProps1": {
+     "StrategicSupplyLineStrikeProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Supply_Line_Strike_Des"
+     }
+    },
+    "StrategicSupplyLineStrikeProps2": {
+     "StrategicSupplyLineStrikeProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Supply_Line_Strike_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_supply_line_strike_properties.zpr",
+   "listedInGlobalProps": false
+  },
+  "StrategicTacticalStrikePropsTable": {
+   "CoolDown_ms": 600000,
+   "Duration_ms": 20000,
+   "PropsVec": {
+    "StrategicTacticalStrikeProps0": {
+     "StrategicTacticalStrikeProps": {
+      "Faction": 0,
+      "Description": "COM_ASSETS_Tactical_Strike_Des"
+     }
+    },
+    "StrategicTacticalStrikeProps1": {
+     "StrategicTacticalStrikeProps": {
+      "Faction": 1,
+      "Description": "COM_ASSETS_Tactical_Strike_Des"
+     }
+    },
+    "StrategicTacticalStrikeProps2": {
+     "StrategicTacticalStrikeProps": {
+      "Faction": 2,
+      "Description": "COM_ASSETS_Tactical_Strike_Des"
+     }
+    }
+   },
+   "file": "abilities/strategic_tactical_strike_properties.zpr",
+   "listedInGlobalProps": true
+  }
+ },
+ "contractModification": {
+  "SquadModifications": {
+   "ShadowContractMod": 5
+  },
+  "PlatoonModifications": {
+   "ShadowContractMod": 3
+  },
+  "CompanyModifications": {
+   "ShadowContractMod": 2
+  }
+ },
+ "leadershipMaxSeparationRange": 30.0,
+ "leadershipLevels": [
+  {
+   "name": "LEADERSHIP_NORMAL_PERSON",
+   "modifiers": []
+  },
+  {
+   "name": "LEADERSHIP_SQUAD_LEADER",
+   "modifiers": [
+    {
+     "name": "LEADERSHIP_RAPID_FIRE",
+     "modifier": 23,
+     "value": -0.1
+    },
+    {
+     "name": "LEADERSHIP_SHALLOW_BREATH",
+     "modifier": 7,
+     "value": -0.2
+    },
+    {
+     "name": "LEADERSHIP_MOVE_WITH_A_PURPOSE",
+     "modifier": 12,
+     "value": 0.15
+    },
+    {
+     "name": "LEADERSHIP_STAY_WITH_ME",
+     "modifier": 18,
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "name": "LEADERSHIP_PLATOON_LEADER",
+   "modifiers": [
+    {
+     "name": "LEADERSHIP_BATTLE_HARDENEDED",
+     "modifier": 5,
+     "value": -0.2
+    },
+    {
+     "name": "LEADERSHIP_FOCUSED_HEARING",
+     "modifier": 16,
+     "value": 0.3
+    },
+    {
+     "name": "LEADERSHIP_IMPROVISATION",
+     "modifier": 11,
+     "value": 1.0
+    },
+    {
+     "name": "LEADERSHIP_CUT_THE_BLUE_WIRE",
+     "modifier": 17,
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "name": "LEADERSHIP_OIC",
+   "modifiers": [
+    {
+     "name": "LEADERSHIP_TAKE_THE_PAIN",
+     "modifier": 4,
+     "value": -0.1
+    },
+    {
+     "name": "LEADERSHIP_SILENT_STEP",
+     "modifier": 14,
+     "value": -0.5
+    },
+    {
+     "name": "LEADERSHIP_FIRST_AID",
+     "modifier": 10,
+     "value": 5.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "source": "2.12 tpps.psarc over game.psarc.sdat: experience.zpr (ExperienceTable.Awards), active_items.lua (ActiveItemDataTable *_heal_*), character_gameplay.zpr (fIncapacitated*), by tools/re/battlerules.py",
+ "experienceAwards": {
+  "EnemyKilled": 5,
+  "EnemyKillAssist": 3,
+  "FriendlyKilled": -5,
+  "ExperienceToHealOtherRatio": 0.15,
+  "ExperienceToHealSelfRatio": 0.0,
+  "ExperiencePerRepairUnit": 0.3,
+  "Resuscitations": 10,
+  "DisarmMine": 5,
+  "EnemyVehicleAssist": 5,
+  "EnemyVehicleDestroyed": 10,
+  "EnemyTurretAssist": 5,
+  "EnemyTurretDestroyed": 10,
+  "PrimaryObjectiveActivated": 5,
+  "PrimaryObjectiveSecured": 15,
+  "PrimaryObjective": 25,
+  "SecondaryObjective": 20,
+  "TaggedObjectiveCompleted": 0,
+  "DefensiveEmplacementDestroyed": 20,
+  "DefensiveEmplacementRepaired": 0,
+  "BridgeDestroyed": 10,
+  "BridgeRepaired": 0,
+  "FortificationDestroyed": 10,
+  "FortificationRepaired": 0,
+  "GateDestroyed": 10,
+  "GateRepaired": 0,
+  "MortarDestroyed": 20,
+  "MortarRepaired": 0,
+  "SensorNetworkDestroyed": 15,
+  "SensorNetworkRepaired": 0,
+  "AntiAircraftDestroyed": 25,
+  "AntiAircraftRepaired": 0,
+  "MotorPoolsDestroyed": 15,
+  "MotorPoolsRepaired": 0,
+  "EscortVehicleDelivered": 25,
+  "ChargePlanted": 5,
+  "ChargeDefused": 5,
+  "VictoryModifier": {
+   "MajorVictory": 0.2,
+   "MinorVictory": 0.1,
+   "MajorDefeat": 0.0,
+   "MinorDefeat": 0.0
+  },
+  "RibbonEarned": 5,
+  "MedalEarned": 0,
+  "FRAGOBonusPointModifer": 1.0,
+  "LeadershipPoints_Squad": {
+   "MajorVictory": 10,
+   "MinorVictory": 8,
+   "MajorDefeat": 3,
+   "MinorDefeat": 3
+  },
+  "LeadershipPoints_Platoon": {
+   "MajorVictory": 25,
+   "MinorVictory": 10,
+   "MajorDefeat": 0,
+   "MinorDefeat": 0
+  },
+  "LeadershipPoints_OIC": {
+   "MajorVictory": 25,
+   "MinorVictory": 10,
+   "MajorDefeat": 0,
+   "MinorDefeat": 0
+  }
+ },
+ "healing": {
+  "medkit": {
+   "healPercent": 100.0,
+   "healDuration": 8.0,
+   "healChargeTime": 5.0,
+   "healRange": 1.5,
+   "healRadius": 2
+  },
+  "first_aid_pack": {
+   "healPercent": 50.0,
+   "healDuration": 3.0
+  }
+ },
+ "incapacitation": {
+  "time": 30,
+  "damageThreshold": 100
+ }
+}

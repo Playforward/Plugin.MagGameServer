@@ -1,0 +1,2694 @@
+{
+ "source": "run/mag/ps3/scripts/character_heads.zpr, armor_items.lua, uniform_items.lua, simple_items.lua, streamed_character_class.zpr, item_list.zpr (game.psarc.sdat), by tools/re/characterappearance.py",
+ "notes": [
+  "heads[i] is head i [guess: headID indexes this list]; voices have no table on the disc.",
+  "item: client item id (items.py); null when the item is not in item_list.zpr.",
+  "uniforms and apparel name the armor they fit (armorDependency / validArmor)."
+ ],
+ "enums": {
+  "SKIN_TONE": {
+   "0": "kSkinToneWhite",
+   "1": "kSkinToneTan",
+   "2": "kSkinToneBlack"
+  },
+  "FACTION": {
+   "0": "FactionTypeGreen",
+   "1": "FactionTypeBlack",
+   "2": "FactionTypeRed"
+  }
+ },
+ "heads": [
+  {
+   "index": 0,
+   "modelIndex": 0,
+   "skinTone": 2
+  },
+  {
+   "index": 1,
+   "modelIndex": 1,
+   "skinTone": 0
+  },
+  {
+   "index": 2,
+   "modelIndex": 2,
+   "skinTone": 0
+  },
+  {
+   "index": 3,
+   "modelIndex": 3,
+   "skinTone": 1
+  },
+  {
+   "index": 4,
+   "modelIndex": 4,
+   "skinTone": 1
+  },
+  {
+   "index": 5,
+   "modelIndex": 5,
+   "skinTone": 1
+  },
+  {
+   "index": 6,
+   "modelIndex": 6,
+   "skinTone": 1
+  },
+  {
+   "index": 7,
+   "modelIndex": 7,
+   "skinTone": 2
+  },
+  {
+   "index": 8,
+   "modelIndex": 8,
+   "skinTone": 0
+  },
+  {
+   "index": 9,
+   "modelIndex": 9,
+   "skinTone": 0
+  },
+  {
+   "index": 10,
+   "modelIndex": 10,
+   "skinTone": 0
+  },
+  {
+   "index": 11,
+   "modelIndex": 11,
+   "skinTone": 1
+  },
+  {
+   "index": 12,
+   "modelIndex": 12,
+   "skinTone": 0
+  },
+  {
+   "index": 13,
+   "modelIndex": 13,
+   "skinTone": 0
+  },
+  {
+   "index": 14,
+   "modelIndex": 14,
+   "skinTone": 2
+  }
+ ],
+ "armor": [
+  {
+   "item": 1135,
+   "name": "light_armor_green",
+   "faction": 0,
+   "armorType": 1,
+   "displayName": "ARMOR_GREEN_Kevlar_Mesh"
+  },
+  {
+   "item": 1138,
+   "name": "light_improved_armor_green",
+   "faction": 0,
+   "armorType": 2,
+   "displayName": "ARMOR_GREEN_Improved_Light"
+  },
+  {
+   "item": 1136,
+   "name": "medium_armor_green",
+   "faction": 0,
+   "armorType": 3,
+   "displayName": "ARMOR_GREEN_Reinforced_Kevlar"
+  },
+  {
+   "item": 1139,
+   "name": "medium_improved_armor_green",
+   "faction": 0,
+   "armorType": 4,
+   "displayName": "ARMOR_GREEN_Improved_Medium"
+  },
+  {
+   "item": 1137,
+   "name": "heavy_armor_green",
+   "faction": 0,
+   "armorType": 5,
+   "displayName": "ARMOR_GREEN_Heavy_Kevlar"
+  },
+  {
+   "item": 1140,
+   "name": "heavy_improved_armor_green",
+   "faction": 0,
+   "armorType": 6,
+   "displayName": "ARMOR_GREEN_Improved_Heavy"
+  },
+  {
+   "item": 2162,
+   "name": "light_armor_black",
+   "faction": 1,
+   "armorType": 1,
+   "displayName": "ARMOR_BLACK_Mesh_Composite"
+  },
+  {
+   "item": 2165,
+   "name": "light_improved_armor_black",
+   "faction": 1,
+   "armorType": 2,
+   "displayName": "ARMOR_BLACK_Improved_Light"
+  },
+  {
+   "item": 2163,
+   "name": "medium_armor_black",
+   "faction": 1,
+   "armorType": 3,
+   "displayName": "ARMOR_BLACK_Reinforced_Composite"
+  },
+  {
+   "item": 2166,
+   "name": "medium_improved_armor_black",
+   "faction": 1,
+   "armorType": 4,
+   "displayName": "ARMOR_BLACK_Improved_Medium"
+  },
+  {
+   "item": 2164,
+   "name": "heavy_armor_black",
+   "faction": 1,
+   "armorType": 5,
+   "displayName": "ARMOR_BLACK_Heavy_Composite"
+  },
+  {
+   "item": 2167,
+   "name": "heavy_improved_armor_black",
+   "faction": 1,
+   "armorType": 6,
+   "displayName": "ARMOR_BLACK_Improved_Heavy"
+  },
+  {
+   "item": 3187,
+   "name": "light_armor_red",
+   "faction": 2,
+   "armorType": 1,
+   "displayName": "ARMOR_RED_Ballistic_Mesh"
+  },
+  {
+   "item": 3190,
+   "name": "light_improved_armor_red",
+   "faction": 2,
+   "armorType": 2,
+   "displayName": "ARMOR_RED_Improved_Light"
+  },
+  {
+   "item": 3188,
+   "name": "medium_armor_red",
+   "faction": 2,
+   "armorType": 3,
+   "displayName": "ARMOR_RED_Ballistic_Vest"
+  },
+  {
+   "item": 3191,
+   "name": "medium_improved_armor_red",
+   "faction": 2,
+   "armorType": 4,
+   "displayName": "ARMOR_RED_Improved_Medium"
+  },
+  {
+   "item": 3189,
+   "name": "heavy_armor_red",
+   "faction": 2,
+   "armorType": 5,
+   "displayName": "ARMOR_RED_Steel_Reinforced_Ballistic_Vest"
+  },
+  {
+   "item": 3192,
+   "name": "heavy_improved_armor_red",
+   "faction": 2,
+   "armorType": 6,
+   "displayName": "ARMOR_RED_Improved_Heavy"
+  }
+ ],
+ "uniforms": [
+  {
+   "item": 1141,
+   "name": "green_light1_clothing1a",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Forest_Solid"
+  },
+  {
+   "item": 1142,
+   "name": "green_light1_clothing1b",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Forest_Light"
+  },
+  {
+   "item": 1144,
+   "name": "green_light1_clothing1d",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Forest_Dark"
+  },
+  {
+   "item": 1269,
+   "name": "green_light1_clothing1f",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Forest_Camouflage"
+  },
+  {
+   "item": 1146,
+   "name": "green_light1_clothing2a",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Desert_Solid"
+  },
+  {
+   "item": 1147,
+   "name": "green_light1_clothing2b",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Desert_Dark"
+  },
+  {
+   "item": 1148,
+   "name": "green_light1_clothing2c",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Desert_Light"
+  },
+  {
+   "item": 1270,
+   "name": "green_light1_clothing2f",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Desert_Digital"
+  },
+  {
+   "item": 1271,
+   "name": "green_light1_clothing2g",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Desert_Camouflage"
+  },
+  {
+   "item": 1151,
+   "name": "green_light1_clothing3a",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Urban_Solid"
+  },
+  {
+   "item": 1152,
+   "name": "green_light1_clothing3b",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Urban_Camouflage"
+  },
+  {
+   "item": 1154,
+   "name": "green_light1_clothing3d",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Urban_Light"
+  },
+  {
+   "item": 1155,
+   "name": "green_light1_clothing3e",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Urban_Digital"
+  },
+  {
+   "item": 1272,
+   "name": "green_light1_clothing3f",
+   "faction": 0,
+   "armorDependency": "light_armor_green",
+   "streamedCharacterClass": "Green_Light",
+   "displayName": "CHARACTER_VALOR_Urban_Blur"
+  },
+  {
+   "item": 1171,
+   "name": "green_med1_clothing1a",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Solid"
+  },
+  {
+   "item": 1172,
+   "name": "green_med1_clothing1b",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Light"
+  },
+  {
+   "item": 1174,
+   "name": "green_med1_clothing1d",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Dark"
+  },
+  {
+   "item": 1273,
+   "name": "green_med1_clothing1f",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Camouflage"
+  },
+  {
+   "item": 1176,
+   "name": "green_med1_clothing2a",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Solid"
+  },
+  {
+   "item": 1177,
+   "name": "green_med1_clothing2b",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Dark"
+  },
+  {
+   "item": 1178,
+   "name": "green_med1_clothing2c",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Light"
+  },
+  {
+   "item": 1274,
+   "name": "green_med1_clothing2f",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Digital"
+  },
+  {
+   "item": 1275,
+   "name": "green_med1_clothing2g",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Camouflage"
+  },
+  {
+   "item": 1181,
+   "name": "green_med1_clothing3a",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Solid"
+  },
+  {
+   "item": 1182,
+   "name": "green_med1_clothing3b",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Camouflage"
+  },
+  {
+   "item": 1184,
+   "name": "green_med1_clothing3d",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Light"
+  },
+  {
+   "item": 1185,
+   "name": "green_med1_clothing3e",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Digital"
+  },
+  {
+   "item": 1276,
+   "name": "green_med1_clothing3f",
+   "faction": 0,
+   "armorDependency": "medium_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Blur"
+  },
+  {
+   "item": 1186,
+   "name": "green_med2_clothing1a",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Solid"
+  },
+  {
+   "item": 1187,
+   "name": "green_med2_clothing1b",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Light"
+  },
+  {
+   "item": 1189,
+   "name": "green_med2_clothing1d",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Dark"
+  },
+  {
+   "item": 1285,
+   "name": "green_med2_clothing1f",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Forest_Camouflage"
+  },
+  {
+   "item": 1191,
+   "name": "green_med2_clothing2a",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Solid"
+  },
+  {
+   "item": 1192,
+   "name": "green_med2_clothing2b",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Dark"
+  },
+  {
+   "item": 1193,
+   "name": "green_med2_clothing2c",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Light"
+  },
+  {
+   "item": 1286,
+   "name": "green_med2_clothing2f",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Desert_Camouflage"
+  },
+  {
+   "item": 1196,
+   "name": "green_med2_clothing3a",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Solid"
+  },
+  {
+   "item": 1197,
+   "name": "green_med2_clothing3b",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Camouflage"
+  },
+  {
+   "item": 1199,
+   "name": "green_med2_clothing3d",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Light"
+  },
+  {
+   "item": 1200,
+   "name": "green_med2_clothing3e",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Digital"
+  },
+  {
+   "item": 1288,
+   "name": "green_med2_clothing3f",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "CHARACTER_VALOR_Urban_Blur"
+  },
+  {
+   "item": 1195,
+   "name": "green_med2_clothing2e",
+   "faction": 0,
+   "armorDependency": "medium_improved_armor_green",
+   "streamedCharacterClass": "Green_Medium",
+   "displayName": "Character_Valor_Green_and_Brown_5"
+  },
+  {
+   "item": 1201,
+   "name": "green_heavy1_clothing1a",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Forest_Solid"
+  },
+  {
+   "item": 1202,
+   "name": "green_heavy1_clothing1b",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Forest_Light"
+  },
+  {
+   "item": 1204,
+   "name": "green_heavy1_clothing1d",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Forest_Dark"
+  },
+  {
+   "item": 1277,
+   "name": "green_heavy1_clothing1f",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Forest_Camouflage"
+  },
+  {
+   "item": 1206,
+   "name": "green_heavy1_clothing2a",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Desert_Solid"
+  },
+  {
+   "item": 1207,
+   "name": "green_heavy1_clothing2b",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Desert_Dark"
+  },
+  {
+   "item": 1208,
+   "name": "green_heavy1_clothing2c",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Desert_Light"
+  },
+  {
+   "item": 1278,
+   "name": "green_heavy1_clothing2f",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Desert_Digital"
+  },
+  {
+   "item": 1279,
+   "name": "green_heavy1_clothing2g",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Desert_Camouflage"
+  },
+  {
+   "item": 1211,
+   "name": "green_heavy1_clothing3a",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Urban_Solid"
+  },
+  {
+   "item": 1212,
+   "name": "green_heavy1_clothing3b",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Urban_Camouflage"
+  },
+  {
+   "item": 1214,
+   "name": "green_heavy1_clothing3d",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Urban_Light"
+  },
+  {
+   "item": 1215,
+   "name": "green_heavy1_clothing3e",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Urban_Digital"
+  },
+  {
+   "item": 1280,
+   "name": "green_heavy1_clothing3f",
+   "faction": 0,
+   "armorDependency": "heavy_armor_green",
+   "streamedCharacterClass": "Green_Heavy",
+   "displayName": "CHARACTER_VALOR_Urban_Blur"
+  },
+  {
+   "item": 2193,
+   "name": "black_light1_clothing1a",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_1a",
+   "displayName": "CHARACTER_RAVEN_Midnight_Solid"
+  },
+  {
+   "item": 2194,
+   "name": "black_light1_clothing1b",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_1b",
+   "displayName": "CHARACTER_RAVEN_Midnight_Digital"
+  },
+  {
+   "item": 2196,
+   "name": "black_light1_clothing1d",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_1d",
+   "displayName": "CHARACTER_RAVEN_Midnight_Camouflage"
+  },
+  {
+   "item": 2197,
+   "name": "black_light1_clothing1e",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_1e",
+   "displayName": "CHARACTER_RAVEN_Midnight_Matrix"
+  },
+  {
+   "item": 2289,
+   "name": "black_light1_clothing1f",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_1f",
+   "displayName": "CHARACTER_RAVEN_Midnight_Blur"
+  },
+  {
+   "item": 2198,
+   "name": "black_light1_clothing2a",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_2a",
+   "displayName": "CHARACTER_RAVEN_Sky_Solid"
+  },
+  {
+   "item": 2199,
+   "name": "black_light1_clothing2b",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_2b",
+   "displayName": "CHARACTER_RAVEN_Sky_Digital"
+  },
+  {
+   "item": 2201,
+   "name": "black_light1_clothing2d",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_2d",
+   "displayName": "CHARACTER_RAVEN_Sky_Camouflage"
+  },
+  {
+   "item": 2202,
+   "name": "black_light1_clothing2e",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_2e",
+   "displayName": "CHARACTER_RAVEN_Sky_Matrix"
+  },
+  {
+   "item": 2290,
+   "name": "black_light1_clothing2f",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_2f",
+   "displayName": "CHARACTER_RAVEN_Sky_Blur"
+  },
+  {
+   "item": 2203,
+   "name": "black_light1_clothing3a",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_3a",
+   "displayName": "CHARACTER_RAVEN_Smoke_Solid"
+  },
+  {
+   "item": 2204,
+   "name": "black_light1_clothing3b",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_Light_3b",
+   "displayName": "CHARACTER_RAVEN_Smoke_Digital"
+  },
+  {
+   "item": 2206,
+   "name": "black_light1_clothing3d",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_light_3d",
+   "displayName": "CHARACTER_RAVEN_Smoke_Camouflage"
+  },
+  {
+   "item": 2207,
+   "name": "black_light1_clothing3e",
+   "faction": 1,
+   "armorDependency": "light_armor_black",
+   "streamedCharacterClass": "Black_light_3e",
+   "displayName": "CHARACTER_RAVEN_Smoke_Matrix"
+  },
+  {
+   "item": 2223,
+   "name": "black_med1_clothing1a",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_1a",
+   "displayName": "CHARACTER_RAVEN_Midnight_Solid"
+  },
+  {
+   "item": 2224,
+   "name": "black_med1_clothing1b",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_1b",
+   "displayName": "CHARACTER_RAVEN_Midnight_Digital"
+  },
+  {
+   "item": 2226,
+   "name": "black_med1_clothing1d",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_1d",
+   "displayName": "CHARACTER_RAVEN_Midnight_Camouflage"
+  },
+  {
+   "item": 2227,
+   "name": "black_med1_clothing1e",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_1e",
+   "displayName": "CHARACTER_RAVEN_Midnight_Matrix"
+  },
+  {
+   "item": 2286,
+   "name": "black_med1_clothing1f",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_1f",
+   "displayName": "CHARACTER_RAVEN_Midnight_Blur"
+  },
+  {
+   "item": 2228,
+   "name": "black_med1_clothing2a",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_2a",
+   "displayName": "CHARACTER_RAVEN_Sky_Solid"
+  },
+  {
+   "item": 2229,
+   "name": "black_med1_clothing2b",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_2b",
+   "displayName": "CHARACTER_RAVEN_Sky_Digital"
+  },
+  {
+   "item": 2231,
+   "name": "black_med1_clothing2d",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_2d",
+   "displayName": "CHARACTER_RAVEN_Sky_Camouflage"
+  },
+  {
+   "item": 2232,
+   "name": "black_med1_clothing2e",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_2e",
+   "displayName": "CHARACTER_RAVEN_Sky_Matrix"
+  },
+  {
+   "item": 2287,
+   "name": "black_med1_clothing2f",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_2f",
+   "displayName": "CHARACTER_RAVEN_Sky_Blur"
+  },
+  {
+   "item": 2233,
+   "name": "black_med1_clothing3a",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_3a",
+   "displayName": "CHARACTER_RAVEN_Smoke_Solid"
+  },
+  {
+   "item": 2234,
+   "name": "black_med1_clothing3b",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_3b",
+   "displayName": "CHARACTER_RAVEN_Smoke_Digital"
+  },
+  {
+   "item": 2236,
+   "name": "black_med1_clothing3d",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_3d",
+   "displayName": "CHARACTER_RAVEN_Smoke_Camouflage"
+  },
+  {
+   "item": 2237,
+   "name": "black_med1_clothing3e",
+   "faction": 1,
+   "armorDependency": "medium_armor_black",
+   "streamedCharacterClass": "Black_Medium_3e",
+   "displayName": "CHARACTER_RAVEN_Smoke_Matrix"
+  },
+  {
+   "item": 2238,
+   "name": "black_med2_clothing1a",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_1a",
+   "displayName": "CHARACTER_RAVEN_Midnight_Solid"
+  },
+  {
+   "item": 2239,
+   "name": "black_med2_clothing1b",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_1b",
+   "displayName": "CHARACTER_RAVEN_Midnight_Digital"
+  },
+  {
+   "item": 2241,
+   "name": "black_med2_clothing1d",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_1d",
+   "displayName": "CHARACTER_RAVEN_Midnight_Camouflage"
+  },
+  {
+   "item": 2242,
+   "name": "black_med2_clothing1e",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_1e",
+   "displayName": "CHARACTER_RAVEN_Midnight_Matrix"
+  },
+  {
+   "item": 2295,
+   "name": "black_med2_clothing1f",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_1f",
+   "displayName": "CHARACTER_RAVEN_Midnight_Blur"
+  },
+  {
+   "item": 2243,
+   "name": "black_med2_clothing2a",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_2a",
+   "displayName": "CHARACTER_RAVEN_Sky_Solid"
+  },
+  {
+   "item": 2244,
+   "name": "black_med2_clothing2b",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_2b",
+   "displayName": "CHARACTER_RAVEN_Sky_Digital"
+  },
+  {
+   "item": 2246,
+   "name": "black_med2_clothing2d",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_2d",
+   "displayName": "CHARACTER_RAVEN_Sky_Camouflage"
+  },
+  {
+   "item": 2247,
+   "name": "black_med2_clothing2e",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_2e",
+   "displayName": "CHARACTER_RAVEN_Sky_Matrix"
+  },
+  {
+   "item": 2296,
+   "name": "black_med2_clothing2f",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_2f",
+   "displayName": "CHARACTER_RAVEN_Sky_Blur"
+  },
+  {
+   "item": 2248,
+   "name": "black_med2_clothing3a",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_3a",
+   "displayName": "CHARACTER_RAVEN_Smoke_Solid"
+  },
+  {
+   "item": 2249,
+   "name": "black_med2_clothing3b",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_3b",
+   "displayName": "CHARACTER_RAVEN_Smoke_Digital"
+  },
+  {
+   "item": 2251,
+   "name": "black_med2_clothing3d",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_3d",
+   "displayName": "CHARACTER_RAVEN_Smoke_Camouflage"
+  },
+  {
+   "item": 2252,
+   "name": "black_med2_clothing3e",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_3e",
+   "displayName": "CHARACTER_RAVEN_Smoke_Matrix"
+  },
+  {
+   "item": 2283,
+   "name": "black_med2_preorder1a",
+   "faction": 1,
+   "armorDependency": "medium_improved_armor_black",
+   "streamedCharacterClass": "Black_Medium_Preorder",
+   "displayName": "black_med1_preorder1a"
+  },
+  {
+   "item": 2253,
+   "name": "black_heavy1_clothing1a",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_1a",
+   "displayName": "CHARACTER_RAVEN_Midnight_Solid"
+  },
+  {
+   "item": 2254,
+   "name": "black_heavy1_clothing1b",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_1b",
+   "displayName": "CHARACTER_RAVEN_Midnight_Digital"
+  },
+  {
+   "item": 2256,
+   "name": "black_heavy1_clothing1d",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_1d",
+   "displayName": "CHARACTER_RAVEN_Midnight_Camouflage"
+  },
+  {
+   "item": 2257,
+   "name": "black_heavy1_clothing1e",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_1e",
+   "displayName": "CHARACTER_RAVEN_Midnight_Matrix"
+  },
+  {
+   "item": 2298,
+   "name": "black_heavy1_clothing1f",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_1f",
+   "displayName": "CHARACTER_RAVEN_Midnight_Blur"
+  },
+  {
+   "item": 2258,
+   "name": "black_heavy1_clothing2a",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_2a",
+   "displayName": "CHARACTER_RAVEN_Sky_Solid"
+  },
+  {
+   "item": 2259,
+   "name": "black_heavy1_clothing2b",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_2b",
+   "displayName": "CHARACTER_RAVEN_Sky_Digital"
+  },
+  {
+   "item": 2261,
+   "name": "black_heavy1_clothing2d",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_2d",
+   "displayName": "CHARACTER_RAVEN_Sky_Camouflage"
+  },
+  {
+   "item": 2262,
+   "name": "black_heavy1_clothing2e",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_2e",
+   "displayName": "CHARACTER_RAVEN_Sky_Matrix"
+  },
+  {
+   "item": 2299,
+   "name": "black_heavy1_clothing2f",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_2f",
+   "displayName": "CHARACTER_RAVEN_Sky_Blur"
+  },
+  {
+   "item": 2263,
+   "name": "black_heavy1_clothing3a",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_3a",
+   "displayName": "CHARACTER_RAVEN_Smoke_Solid"
+  },
+  {
+   "item": 2264,
+   "name": "black_heavy1_clothing3b",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_3b",
+   "displayName": "CHARACTER_RAVEN_Smoke_Digital"
+  },
+  {
+   "item": 2266,
+   "name": "black_heavy1_clothing3d",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_3d",
+   "displayName": "CHARACTER_RAVEN_Smoke_Camouflage"
+  },
+  {
+   "item": 2267,
+   "name": "black_heavy1_clothing3e",
+   "faction": 1,
+   "armorDependency": "heavy_armor_black",
+   "streamedCharacterClass": "Black_Medium_3e",
+   "displayName": "CHARACTER_RAVEN_Smoke_Matrix"
+  },
+  {
+   "item": 3295,
+   "name": "red_l1_black_d01",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1a",
+   "displayName": "CHARACTER_SVER_Dust_Solid"
+  },
+  {
+   "item": 3296,
+   "name": "red_l1_black_d02",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1a",
+   "displayName": "CHARACTER_SVER_Dust_Skull"
+  },
+  {
+   "item": 3298,
+   "name": "red_l1_black_d04",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1a",
+   "displayName": "CHARACTER_SVER_Dust_Red"
+  },
+  {
+   "item": 3299,
+   "name": "red_l1_black_d05",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1a",
+   "displayName": "CHARACTER_SVER_Dust_Black"
+  },
+  {
+   "item": 3327,
+   "name": "red_l1_black_d06",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1a",
+   "displayName": "CHARACTER_SVER_Dust_Green"
+  },
+  {
+   "item": 3300,
+   "name": "red_l1_tan_d01",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Solid"
+  },
+  {
+   "item": 3301,
+   "name": "red_l1_tan_d02",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Skull"
+  },
+  {
+   "item": 3302,
+   "name": "red_l1_tan_d03",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1c",
+   "displayName": "CHARACTER_SVER_Ruins_White"
+  },
+  {
+   "item": 3303,
+   "name": "red_l1_tan_d04",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Red"
+  },
+  {
+   "item": 3328,
+   "name": "red_l1_tan_d06",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Green"
+  },
+  {
+   "item": 3305,
+   "name": "red_l1_blue_d01",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Solid"
+  },
+  {
+   "item": 3306,
+   "name": "red_l1_blue_d02",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Red"
+  },
+  {
+   "item": 3308,
+   "name": "red_l1_blue_d04",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1b",
+   "displayName": "CHARACTER_SVER_Shadow_White"
+  },
+  {
+   "item": 3329,
+   "name": "red_l1_blue_d06",
+   "faction": 2,
+   "armorDependency": "light_armor_red",
+   "streamedCharacterClass": "Red_Light_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Green"
+  },
+  {
+   "item": 3232,
+   "name": "red_m1_black_d01",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Solid"
+  },
+  {
+   "item": 3233,
+   "name": "red_m1_black_d02",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Skull"
+  },
+  {
+   "item": 3235,
+   "name": "red_m1_black_d04",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Red"
+  },
+  {
+   "item": 3236,
+   "name": "red_m1_black_d05",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Black"
+  },
+  {
+   "item": 3333,
+   "name": "red_m1_black_d06",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Green"
+  },
+  {
+   "item": 3237,
+   "name": "red_m1_tan_d01",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Solid"
+  },
+  {
+   "item": 3238,
+   "name": "red_m1_tan_d02",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Skull"
+  },
+  {
+   "item": 3239,
+   "name": "red_m1_tan_d03",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_White"
+  },
+  {
+   "item": 3240,
+   "name": "red_m1_tan_d04",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Red"
+  },
+  {
+   "item": 3334,
+   "name": "red_m1_tan_d06",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Green"
+  },
+  {
+   "item": 3242,
+   "name": "red_m1_blue_d01",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Solid"
+  },
+  {
+   "item": 3243,
+   "name": "red_m1_blue_d02",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_White"
+  },
+  {
+   "item": 3245,
+   "name": "red_m1_blue_d04",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Red"
+  },
+  {
+   "item": 3335,
+   "name": "red_m1_blue_d06",
+   "faction": 2,
+   "armorDependency": "medium_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Green"
+  },
+  {
+   "item": 3247,
+   "name": "red_m2_black_d01",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Solid"
+  },
+  {
+   "item": 3248,
+   "name": "red_m2_black_d02",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Skull"
+  },
+  {
+   "item": 3250,
+   "name": "red_m2_black_d04",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Red"
+  },
+  {
+   "item": 3251,
+   "name": "red_m2_black_d05",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Black"
+  },
+  {
+   "item": 3336,
+   "name": "red_m2_black_d06",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "CHARACTER_SVER_Dust_Green"
+  },
+  {
+   "item": 3253,
+   "name": "red_m2_tan_d01",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Solid"
+  },
+  {
+   "item": 3254,
+   "name": "red_m2_tan_d02",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Skull"
+  },
+  {
+   "item": 3255,
+   "name": "red_m2_tan_d03",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_White"
+  },
+  {
+   "item": 3256,
+   "name": "red_m2_tan_d04",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Red"
+  },
+  {
+   "item": 3337,
+   "name": "red_m2_tan_d06",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Green"
+  },
+  {
+   "item": 3259,
+   "name": "red_m2_blue_d01",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Solid"
+  },
+  {
+   "item": 3260,
+   "name": "red_m2_blue_d02",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_White"
+  },
+  {
+   "item": 3262,
+   "name": "red_m2_blue_d04",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Red"
+  },
+  {
+   "item": 3338,
+   "name": "red_m2_blue_d06",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Green"
+  },
+  {
+   "item": 3252,
+   "name": "red_m2_black_pod01",
+   "faction": 2,
+   "armorDependency": "medium_improved_armor_red",
+   "streamedCharacterClass": "Red_Medium_1a",
+   "displayName": "Character_Sver_Black_and_Tan_PO1"
+  },
+  {
+   "item": 3265,
+   "name": "red_h1_black_d01",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1a",
+   "displayName": "CHARACTER_SVER_Dust_Solid"
+  },
+  {
+   "item": 3266,
+   "name": "red_h1_black_d02",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1a",
+   "displayName": "CHARACTER_SVER_Dust_Skull"
+  },
+  {
+   "item": 3268,
+   "name": "red_h1_black_d04",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1a",
+   "displayName": "CHARACTER_SVER_Dust_Red"
+  },
+  {
+   "item": 3269,
+   "name": "red_h1_black_d05",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1a",
+   "displayName": "CHARACTER_SVER_Dust_Black"
+  },
+  {
+   "item": 3339,
+   "name": "red_h1_black_d06",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1a",
+   "displayName": "CHARACTER_SVER_Dust_Green"
+  },
+  {
+   "item": 3270,
+   "name": "red_h1_tan_d01",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Solid"
+  },
+  {
+   "item": 3271,
+   "name": "red_h1_tan_d02",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Red"
+  },
+  {
+   "item": 3272,
+   "name": "red_h1_tan_d03",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Skull"
+  },
+  {
+   "item": 3273,
+   "name": "red_h1_tan_d04",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1c",
+   "displayName": "CHARACTER_SVER_Ruins_White"
+  },
+  {
+   "item": 3340,
+   "name": "red_h1_tan_d06",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1c",
+   "displayName": "CHARACTER_SVER_Ruins_Green"
+  },
+  {
+   "item": 3275,
+   "name": "red_h1_blue_d01",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Solid"
+  },
+  {
+   "item": 3276,
+   "name": "red_h1_blue_d02",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Red"
+  },
+  {
+   "item": 3278,
+   "name": "red_h1_blue_d04",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1b",
+   "displayName": "CHARACTER_SVER_Shadow_White"
+  },
+  {
+   "item": 3341,
+   "name": "red_h1_blue_d06",
+   "faction": 2,
+   "armorDependency": "heavy_armor_red",
+   "streamedCharacterClass": "Red_Heavy_1b",
+   "displayName": "CHARACTER_SVER_Shadow_Green"
+  }
+ ],
+ "apparel": [
+  {
+   "item": 1241,
+   "name": "green_heavy_soft_helmet",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_1_Color_1"
+  },
+  {
+   "item": 1242,
+   "name": "green_heavy_soft_helmet_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_1_Color_2"
+  },
+  {
+   "item": 1243,
+   "name": "green_heavy_soft_helmet_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_1_Color_3"
+  },
+  {
+   "item": 1244,
+   "name": "green_heavy_hard_helmet",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_1_Color_1"
+  },
+  {
+   "item": 1245,
+   "name": "green_heavy_hard_helmet_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_1_Color_2"
+  },
+  {
+   "item": 1246,
+   "name": "green_heavy_hard_helmet_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_1_Color_3"
+  },
+  {
+   "item": 1247,
+   "name": "green_combat_helmet_1",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_2_Color_1"
+  },
+  {
+   "item": 1248,
+   "name": "green_combat_helmet_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_2_Color_2"
+  },
+  {
+   "item": 1249,
+   "name": "green_combat_helmet_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_2_Color_3"
+  },
+  {
+   "item": 1250,
+   "name": "green_riot_helmet_1",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_3_Color_1"
+  },
+  {
+   "item": 1251,
+   "name": "green_riot_helmet_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_3_Color_2"
+  },
+  {
+   "item": 1252,
+   "name": "green_riot_helmet_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Heavy_Heagear_3_Color_3"
+  },
+  {
+   "item": 1234,
+   "name": "green_medium_hard_helmet",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_2_Color_3"
+  },
+  {
+   "item": 1235,
+   "name": "green_medium_hard_helmet_1_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_2_Color_1"
+  },
+  {
+   "item": 1236,
+   "name": "green_medium_hard_helmet_1_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_2_Color_2"
+  },
+  {
+   "item": 1237,
+   "name": "green_medium_hard_helmet_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_3_Color_1"
+  },
+  {
+   "item": 1238,
+   "name": "green_medium_hard_helmet_2_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_3_Color_2"
+  },
+  {
+   "item": 1239,
+   "name": "green_medium_hard_helmet_2_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_3_Color_3"
+  },
+  {
+   "item": 1240,
+   "name": "green_medium_hard_helmet_2_4",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_green",
+    "medium_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Medium_Heagear_3_Color_4"
+  },
+  {
+   "item": 1231,
+   "name": "green_light_headwrap",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_3_Color_1"
+  },
+  {
+   "item": 1253,
+   "name": "green_light_headwrap_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_3_Color_2"
+  },
+  {
+   "item": 1254,
+   "name": "green_light_headwrap_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_3_Color_3"
+  },
+  {
+   "item": 1232,
+   "name": "green_light_ranger_cap",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_1_Color_1"
+  },
+  {
+   "item": 1255,
+   "name": "green_light_ranger_cap_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_1_Color_2"
+  },
+  {
+   "item": 1256,
+   "name": "green_light_ranger_cap_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_1_Color_3"
+  },
+  {
+   "item": 1233,
+   "name": "green_light_beanie",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_2_Color_1"
+  },
+  {
+   "item": 1257,
+   "name": "green_light_beanie_2",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_2_Color_2"
+  },
+  {
+   "item": 1258,
+   "name": "green_light_beanie_3",
+   "faction": 0,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_green",
+    "light_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Light_Heagear_2_Color_3"
+  },
+  {
+   "item": 1259,
+   "name": "green_balaclava",
+   "faction": 0,
+   "itemSlot": 11,
+   "validArmor": [
+    "medium_armor_green",
+    "heavy_armor_green",
+    "medium_improved_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Facewear_1"
+  },
+  {
+   "item": 1260,
+   "name": "green_balaclava_2",
+   "faction": 0,
+   "itemSlot": 11,
+   "validArmor": [
+    "medium_armor_green",
+    "heavy_armor_green",
+    "medium_improved_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Facewear_2"
+  },
+  {
+   "item": 1261,
+   "name": "green_ballistic_mask",
+   "faction": 0,
+   "itemSlot": 11,
+   "validArmor": [
+    "heavy_armor_green",
+    "heavy_improved_armor_green"
+   ],
+   "displayName": "Character_Valor_Facewear_3"
+  },
+  {
+   "item": 1262,
+   "name": "green_sunglasses",
+   "faction": 0,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Valor_Facewear_4"
+  },
+  {
+   "item": 1263,
+   "name": "green_sunglasses_2",
+   "faction": 0,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Valor_Facewear_5"
+  },
+  {
+   "item": 1264,
+   "name": "green_goggles",
+   "faction": 0,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Valor_Facewear_6"
+  },
+  {
+   "item": 2189,
+   "name": "black_balaclava_1",
+   "faction": 1,
+   "itemSlot": 11,
+   "validArmor": [
+    "medium_armor_black",
+    "heavy_armor_black",
+    "medium_improved_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Facewear_3"
+  },
+  {
+   "item": 2183,
+   "name": "black_heavy_helmet_1",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Heavy_Heagear_1_Color_1"
+  },
+  {
+   "item": 2184,
+   "name": "black_heavy_helmet_1b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Heavy_Heagear_1_Color_2"
+  },
+  {
+   "item": 2185,
+   "name": "black_heavy_helmet_1c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Heavy_Heagear_1_Color_3"
+  },
+  {
+   "item": 2186,
+   "name": "black_heavy_helmet_2",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Heavy_Heagear_2_Color_1"
+  },
+  {
+   "item": 2187,
+   "name": "black_heavy_helmet_2b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Heavy_Heagear_2_Color_2"
+  },
+  {
+   "item": 2188,
+   "name": "black_heavy_helmet_2c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_black",
+    "heavy_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Heavy_Heagear_2_Color_3"
+  },
+  {
+   "item": 2192,
+   "name": "black_glasses_1",
+   "faction": 1,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Raven_Facewear_4"
+  },
+  {
+   "item": 2174,
+   "name": "black_medium_helmet_1",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_1_Color_1"
+  },
+  {
+   "item": 2175,
+   "name": "black_medium_helmet_1b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_1_Color_2"
+  },
+  {
+   "item": 2176,
+   "name": "black_medium_helmet_1c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_1_Color_3"
+  },
+  {
+   "item": 2285,
+   "name": "black_medium_helmet_1p",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_Pre_Order"
+  },
+  {
+   "item": 2177,
+   "name": "black_medium_helmet_2",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_2_Color_1"
+  },
+  {
+   "item": 2178,
+   "name": "black_medium_helmet_2b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_2_Color_2"
+  },
+  {
+   "item": 2179,
+   "name": "black_medium_helmet_2c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_2_Color_3"
+  },
+  {
+   "item": 2180,
+   "name": "black_medium_helmet_3",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_3_Color_1"
+  },
+  {
+   "item": 2181,
+   "name": "black_medium_helmet_3b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_3_Color_2"
+  },
+  {
+   "item": 2182,
+   "name": "black_medium_helmet_3c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_black",
+    "medium_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Medium_Heagear_3_Color_3"
+  },
+  {
+   "item": 2190,
+   "name": "black_headset_1",
+   "faction": 1,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Raven_Facewear_1"
+  },
+  {
+   "item": 2191,
+   "name": "black_headset_2",
+   "faction": 1,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Raven_Facewear_2"
+  },
+  {
+   "item": 2168,
+   "name": "black_baseballcap_1",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_black",
+    "light_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Light_Heagear_1_Color_1"
+  },
+  {
+   "item": 2169,
+   "name": "black_baseballcap_1b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_black",
+    "light_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Light_Heagear_1_Color_2"
+  },
+  {
+   "item": 2170,
+   "name": "black_baseballcap_1c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_black",
+    "light_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Light_Heagear_1_Color_3"
+  },
+  {
+   "item": 2171,
+   "name": "black_beret_1",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_black",
+    "light_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Light_Heagear_2_Color_1"
+  },
+  {
+   "item": 2172,
+   "name": "black_beret_1b",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_black",
+    "light_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Light_Heagear_2_Color_2"
+  },
+  {
+   "item": 2173,
+   "name": "black_beret_1c",
+   "faction": 1,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_black",
+    "light_improved_armor_black"
+   ],
+   "displayName": "Character_Raven_Light_Heagear_2_Color_3"
+  },
+  {
+   "item": 3215,
+   "name": "red_heavy_hard_helmet2",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_2_Color_1"
+  },
+  {
+   "item": 3216,
+   "name": "red_heavy_hard_helmet2b",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_2_Color_2"
+  },
+  {
+   "item": 3217,
+   "name": "red_heavy_hard_helmet2c",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_2_Color_3"
+  },
+  {
+   "item": 3218,
+   "name": "red_heavy_hard_helmet3",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_3_Color_1"
+  },
+  {
+   "item": 3219,
+   "name": "red_heavy_hard_helmet3b",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_3_Color_2"
+  },
+  {
+   "item": 3220,
+   "name": "red_heavy_hard_helmet3c",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_3_Color_3"
+  },
+  {
+   "item": 3205,
+   "name": "red_medium_hard_helmet2",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_3_Color_1"
+  },
+  {
+   "item": 3206,
+   "name": "red_medium_hard_helmet2b",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_3_Color_2"
+  },
+  {
+   "item": 3207,
+   "name": "red_medium_hard_helmet2c",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_3_Color_3"
+  },
+  {
+   "item": 3324,
+   "name": "red_sunglasses1",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_3"
+  },
+  {
+   "item": 3325,
+   "name": "red_headset1",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_6"
+  },
+  {
+   "item": 3208,
+   "name": "red_heavy_soft_helmet",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_2_Color_1"
+  },
+  {
+   "item": 3209,
+   "name": "red_heavy_soft_helmetb",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_2_Color_2"
+  },
+  {
+   "item": 3210,
+   "name": "red_heavy_soft_helmetc",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_2_Color_3"
+  },
+  {
+   "item": 3211,
+   "name": "red_heavy_soft_helmetd",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_2_Color_4"
+  },
+  {
+   "item": 3212,
+   "name": "red_heavy_hard_helmet",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_1_Color_1"
+  },
+  {
+   "item": 3213,
+   "name": "red_heavy_hard_helmetb",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_1_Color_3"
+  },
+  {
+   "item": 3214,
+   "name": "red_heavy_hard_helmetc",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "heavy_armor_red",
+    "heavy_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Heavy_Heagear_1_Color_2"
+  },
+  {
+   "item": 3202,
+   "name": "red_medium_hard_helmet",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_1_Color_1"
+  },
+  {
+   "item": 3203,
+   "name": "red_medium_hard_helmetb",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_1_Color_2"
+  },
+  {
+   "item": 3204,
+   "name": "red_medium_hard_helmetc",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "medium_armor_red",
+    "medium_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Medium_Heagear_1_Color_3"
+  },
+  {
+   "item": 3193,
+   "name": "red_light_bandana",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_3_Color_1"
+  },
+  {
+   "item": 3200,
+   "name": "red_light_bandanab",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_3_Color_2"
+  },
+  {
+   "item": 3201,
+   "name": "red_light_bandanac",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_3_Color_3"
+  },
+  {
+   "item": 3194,
+   "name": "red_light_capback",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_1_Color_1"
+  },
+  {
+   "item": 3198,
+   "name": "red_light_capbackb",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_1_Color_2"
+  },
+  {
+   "item": 3199,
+   "name": "red_light_capbackc",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_1_Color_3"
+  },
+  {
+   "item": 3195,
+   "name": "red_light_capforward",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_2_Color_1"
+  },
+  {
+   "item": 3196,
+   "name": "red_light_capforwardb",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_2_Color_2"
+  },
+  {
+   "item": 3197,
+   "name": "red_light_capforwardc",
+   "faction": 2,
+   "itemSlot": 10,
+   "validArmor": [
+    "light_armor_red",
+    "light_improved_armor_red"
+   ],
+   "displayName": "Character_Sver_Light_Heagear_2_Color_3"
+  },
+  {
+   "item": 3314,
+   "name": "red_hockeymask_1",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_1"
+  },
+  {
+   "item": 3315,
+   "name": "red_hockeymask_2",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2"
+  },
+  {
+   "item": 3316,
+   "name": "red_hockeymask_3",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2b"
+  },
+  {
+   "item": 3317,
+   "name": "red_hockeymask_4",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2c"
+  },
+  {
+   "item": 3318,
+   "name": "red_hockeymask_5",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2d"
+  },
+  {
+   "item": 3319,
+   "name": "red_hockeymask_6",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2e"
+  },
+  {
+   "item": 3320,
+   "name": "red_hockeymask_7",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2f"
+  },
+  {
+   "item": 3321,
+   "name": "red_hockeymask_8",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_2g"
+  },
+  {
+   "item": 3322,
+   "name": "red_facewrap_1",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_4"
+  },
+  {
+   "item": 3323,
+   "name": "red_goggles_1",
+   "faction": 2,
+   "itemSlot": 11,
+   "validArmor": [],
+   "displayName": "Character_Sver_Facewear_5"
+  }
+ ],
+ "streamedCharacterClasses": [
+  "Green_Light",
+  "Green_Medium",
+  "Green_Heavy",
+  "Green_Light_Improved",
+  "Green_Medium_Improved",
+  "Green_Heavy_Improved",
+  "Black_Light_1a",
+  "Black_Light_1b",
+  "Black_Light_1c",
+  "Black_Light_1d",
+  "Black_Light_1e",
+  "Black_Light_1f",
+  "Black_Light_2a",
+  "Black_Light_2b",
+  "Black_Light_2c",
+  "Black_Light_2d",
+  "Black_Light_2e",
+  "Black_Light_2f",
+  "Black_Light_3a",
+  "Black_Light_3b",
+  "Black_Light_3c",
+  "Black_Light_3d",
+  "Black_Light_3e",
+  "Black_Light_3f",
+  "Black_Medium_1a",
+  "Black_Medium_1b",
+  "Black_Medium_1c",
+  "Black_Medium_1d",
+  "Black_Medium_1e",
+  "Black_Medium_1f",
+  "Black_Medium_2a",
+  "Black_Medium_2b",
+  "Black_Medium_2c",
+  "Black_Medium_2d",
+  "Black_Medium_2e",
+  "Black_Medium_2f",
+  "Black_Medium_3a",
+  "Black_Medium_3b",
+  "Black_Medium_3c",
+  "Black_Medium_3d",
+  "Black_Medium_3e",
+  "Black_Medium_3f",
+  "Black_Medium_Preorder",
+  "Red_Light_1a",
+  "Red_Light_1b",
+  "Red_Light_1c",
+  "Red_Medium_1a",
+  "Red_Medium_1b",
+  "Red_Medium_1c",
+  "Red_Heavy_1a",
+  "Red_Heavy_1b",
+  "Red_Heavy_1c"
+ ]
+}

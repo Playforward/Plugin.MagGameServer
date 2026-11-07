@@ -1,0 +1,5839 @@
+{
+ "mag_3f_sabotage_sver_final": {
+  "#89b2da26": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#22ca2583",
+     "number": 0.0
+    },
+    {
+     "object": "#859fb2aa",
+     "number": 0.0
+    },
+    {
+     "object": "#4a7ab31f",
+     "number": 0.0
+    },
+    {
+     "object": "#ebf8d042",
+     "number": 0.0
+    },
+    {
+     "object": "#c289d15d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ef365de8": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControlReset",
+   "params": [
+    {
+     "object": "#22ca2583",
+     "number": 0.0
+    },
+    {
+     "object": "#859fb2aa",
+     "number": 0.0
+    },
+    {
+     "object": "#4a7ab31f",
+     "number": 0.0
+    },
+    {
+     "object": "#ebf8d042",
+     "number": 0.0
+    },
+    {
+     "object": "#c289d15d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#018212dd": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_96_escalation.lua",
+     "function": "ObjectiveControlInitPrimary",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#22ca2583",
+       "number": 0.0
+      },
+      {
+       "object": "#859fb2aa",
+       "number": 0.0
+      },
+      {
+       "object": "#4a7ab31f",
+       "number": 0.0
+      },
+      {
+       "object": "#ebf8d042",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#f4f6d7b6": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "HeloSpawnControl",
+   "params": [
+    {
+     "object": "#58d3d7c0",
+     "number": 0.0
+    },
+    {
+     "object": "#63d6ac0f",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#acae597e": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#22ca2583",
+     "number": 0.0
+    },
+    {
+     "object": "#859fb2aa",
+     "number": 0.0
+    },
+    {
+     "object": "#4a7ab31f",
+     "number": 0.0
+    },
+    {
+     "object": "#ebf8d042",
+     "number": 0.0
+    },
+    {
+     "object": "#c289d15d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#63150e8d": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#22ca2583",
+     "number": 0.0
+    },
+    {
+     "object": "#859fb2aa",
+     "number": 0.0
+    },
+    {
+     "object": "#4a7ab31f",
+     "number": 0.0
+    },
+    {
+     "object": "#ebf8d042",
+     "number": 0.0
+    },
+    {
+     "object": "#c289d15d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_3fsabotage_raven_final": {
+  "#eff019f4": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#ad8f0a32",
+     "number": 0.0
+    },
+    {
+     "object": "#0ada9d1b",
+     "number": 0.0
+    },
+    {
+     "object": "#c53f9cae",
+     "number": 0.0
+    },
+    {
+     "object": "#64bdfff3",
+     "number": 0.0
+    },
+    {
+     "object": "#5d262125",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ff2280ae": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControlReset",
+   "params": [
+    {
+     "object": "#ad8f0a32",
+     "number": 0.0
+    },
+    {
+     "object": "#0ada9d1b",
+     "number": 0.0
+    },
+    {
+     "object": "#c53f9cae",
+     "number": 0.0
+    },
+    {
+     "object": "#64bdfff3",
+     "number": 0.0
+    },
+    {
+     "object": "#5d262125",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#4d803bb2": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_96_escalation.lua",
+     "function": "ObjectiveControlInitPrimary",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#ad8f0a32",
+       "number": 0.0
+      },
+      {
+       "object": "#0ada9d1b",
+       "number": 0.0
+      },
+      {
+       "object": "#c53f9cae",
+       "number": 0.0
+      },
+      {
+       "object": "#64bdfff3",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#84a0a92c": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "HeloSpawnControl",
+   "params": [
+    {
+     "object": "#3c7608a2",
+     "number": 0.0
+    },
+    {
+     "object": "#22710eca",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_3fsabotage_valor_final": {
+  "#88fd010f": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#25d345c9",
+     "number": 0.0
+    },
+    {
+     "object": "#8286d2e0",
+     "number": 0.0
+    },
+    {
+     "object": "#4d63d355",
+     "number": 0.0
+    },
+    {
+     "object": "#ece1b008",
+     "number": 0.0
+    },
+    {
+     "object": "#8abbc4fb",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#6f15b04f": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "ObjectiveControlReset",
+   "params": [
+    {
+     "object": "#25d345c9",
+     "number": 0.0
+    },
+    {
+     "object": "#8286d2e0",
+     "number": 0.0
+    },
+    {
+     "object": "#4d63d355",
+     "number": 0.0
+    },
+    {
+     "object": "#ece1b008",
+     "number": 0.0
+    },
+    {
+     "object": "#8abbc4fb",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#426c148e": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_96_escalation.lua",
+     "function": "ObjectiveControlInitPrimary",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#25d345c9",
+       "number": 0.0
+      },
+      {
+       "object": "#8286d2e0",
+       "number": 0.0
+      },
+      {
+       "object": "#4d63d355",
+       "number": 0.0
+      },
+      {
+       "object": "#ece1b008",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#8dc99cc6": {
+   "script": "objective_control/gametype_96_escalation.lua",
+   "function": "HeloSpawnControl",
+   "params": [
+    {
+     "object": "#30a6c11e",
+     "number": 0.0
+    },
+    {
+     "object": "#88b999ba",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_alaska_subpen_final": {
+  "#5baccfd0": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#1083874d",
+     "number": 0.0
+    },
+    {
+     "object": "#c4e0c7da",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#62d46290": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#9b50b954",
+     "number": 0.0
+    },
+    {
+     "object": "#a000bc24",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#f4fb9caf": {
+   "script": "objective_control/gametype_128.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#b4594909",
+     "number": 0.0
+    },
+    {
+     "object": "#ce8b4ba3",
+     "number": 0.0
+    },
+    {
+     "object": "#34ac2ec3",
+     "number": 0.0
+    },
+    {
+     "object": "#f1580da3",
+     "number": 0.0
+    },
+    {
+     "object": "#c820fd77",
+     "number": 0.0
+    },
+    {
+     "object": "#54aa7010",
+     "number": 0.0
+    },
+    {
+     "object": "#04595ac8",
+     "number": 0.0
+    },
+    {
+     "object": "#88fba137",
+     "number": 0.0
+    },
+    {
+     "object": "#ccf5f3d0",
+     "number": 0.0
+    },
+    {
+     "object": "#4a829843",
+     "number": 0.0
+    },
+    {
+     "object": "#86ebaf0d",
+     "number": 0.0
+    },
+    {
+     "object": "#fff2e4fc",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#7bdac546": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#2e180600",
+     "number": 0.0
+    },
+    {
+     "object": "#1f34d9b5",
+     "number": 0.0
+    },
+    {
+     "object": "#7071d6bc",
+     "number": 0.0
+    },
+    {
+     "object": "#0fbefcf2",
+     "number": 0.0
+    },
+    {
+     "object": "#1f3152e6",
+     "number": 0.0
+    },
+    {
+     "object": "#e3273418",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ddd6db22": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#dba145a4",
+     "number": 0.0
+    },
+    {
+     "object": "#d02fa75d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#af759f0c": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#ba25417f",
+     "number": 0.0
+    },
+    {
+     "object": "#d02fa75d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#dcee882c": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#5e12cc96",
+     "number": 0.0
+    },
+    {
+     "object": "#dde8dad7",
+     "number": 0.0
+    },
+    {
+     "object": "#b2add5de",
+     "number": 0.0
+    },
+    {
+     "object": "#c17c66b1",
+     "number": 0.0
+    },
+    {
+     "object": "#dded5184",
+     "number": 0.0
+    },
+    {
+     "object": "#7f7bc2e8",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#418a2dd2": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#8eae9f10",
+     "number": 0.0
+    },
+    {
+     "object": "#4c7351ad",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#332969fc": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#ef2a9bcb",
+     "number": 0.0
+    },
+    {
+     "object": "#4c7351ad",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#10253810": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#5787c327",
+     "number": 0.0
+    },
+    {
+     "object": "#69c04bd8",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#75fc0650": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#54ceae9c",
+     "number": 0.0
+    },
+    {
+     "object": "#357068b1",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_baku_final": {
+  "#02a7f650": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#9d209ad0",
+     "number": 0.0
+    },
+    {
+     "object": "#456fdbb5",
+     "number": 0.0
+    },
+    {
+     "object": "#6e9e965c",
+     "number": 0.0
+    },
+    {
+     "object": "#fd10b159",
+     "number": 0.0
+    },
+    {
+     "object": "#5a452670",
+     "number": 0.0
+    },
+    {
+     "object": "#95a027c5",
+     "number": 0.0
+    },
+    {
+     "object": "#84033a7c",
+     "number": 0.0
+    },
+    {
+     "object": "#c4477ef5",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#e635ed27": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#456fdbb5",
+       "number": 0.0
+      },
+      {
+       "object": "#5a452670",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#fed7cb6c": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#6e9e965c",
+       "number": 0.0
+      },
+      {
+       "object": "#95a027c5",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c49cc82e": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#004ba0ba",
+     "number": 0.0
+    },
+    {
+     "object": "#d804e1df",
+     "number": 0.0
+    },
+    {
+     "object": "#c3647520",
+     "number": 0.0
+    },
+    {
+     "object": "#50ea5225",
+     "number": 0.0
+    },
+    {
+     "object": "#f7bfc50c",
+     "number": 0.0
+    },
+    {
+     "object": "#385ac4b9",
+     "number": 0.0
+    },
+    {
+     "object": "#2aa28db9",
+     "number": 0.0
+    },
+    {
+     "object": "#6ae6c930",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#989b270e": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#d804e1df",
+       "number": 0.0
+      },
+      {
+       "object": "#f7bfc50c",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c9300756": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#c3647520",
+       "number": 0.0
+      },
+      {
+       "object": "#385ac4b9",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#868a2204": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#7492b69c",
+     "number": 0.0
+    },
+    {
+     "object": "#acddf7f9",
+     "number": 0.0
+    },
+    {
+     "object": "#111d29cb",
+     "number": 0.0
+    },
+    {
+     "object": "#82930ece",
+     "number": 0.0
+    },
+    {
+     "object": "#25c699e7",
+     "number": 0.0
+    },
+    {
+     "object": "#ea239852",
+     "number": 0.0
+    },
+    {
+     "object": "#4f3de0fa",
+     "number": 0.0
+    },
+    {
+     "object": "#0f79a473",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#b2fe9ee9": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#acddf7f9",
+       "number": 0.0
+      },
+      {
+       "object": "#25c699e7",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#6d42417f": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#111d29cb",
+       "number": 0.0
+      },
+      {
+       "object": "#ea239852",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#59de1396": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#0d444c97",
+     "number": 0.0
+    },
+    {
+     "object": "#d50b0df2",
+     "number": 0.0
+    },
+    {
+     "object": "#86b626b9",
+     "number": 0.0
+    },
+    {
+     "object": "#153801bc",
+     "number": 0.0
+    },
+    {
+     "object": "#b26d9695",
+     "number": 0.0
+    },
+    {
+     "object": "#7d889720",
+     "number": 0.0
+    },
+    {
+     "object": "#1bf11ee4",
+     "number": 0.0
+    },
+    {
+     "object": "#5bb55a6d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#12f9f5d4": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#d50b0df2",
+       "number": 0.0
+      },
+      {
+       "object": "#b26d9695",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#599c10d3": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#86b626b9",
+       "number": 0.0
+      },
+      {
+       "object": "#7d889720",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#597500c7": {
+   "script": "objective_control/gametype_256_primary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#6e9e965c",
+     "number": 0.0
+    },
+    {
+     "object": "#95a027c5",
+     "number": 0.0
+    },
+    {
+     "object": "#c3647520",
+     "number": 0.0
+    },
+    {
+     "object": "#385ac4b9",
+     "number": 0.0
+    },
+    {
+     "object": "#111d29cb",
+     "number": 0.0
+    },
+    {
+     "object": "#ea239852",
+     "number": 0.0
+    },
+    {
+     "object": "#86b626b9",
+     "number": 0.0
+    },
+    {
+     "object": "#7d889720",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#b20bdec8": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#d12ffad7",
+     "number": 0.0
+    },
+    {
+     "object": "#6f6e24fe",
+     "number": 0.0
+    },
+    {
+     "object": "#002b2bf7",
+     "number": 0.0
+    },
+    {
+     "object": "#df3f94c7",
+     "number": 0.0
+    },
+    {
+     "object": "#6f6bafad",
+     "number": 0.0
+    },
+    {
+     "object": "#0348b996",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ed681e98": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#ac7e9856",
+     "number": 0.0
+    },
+    {
+     "object": "#abb5cecf",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#967d169d": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#a899d676",
+     "number": 0.0
+    },
+    {
+     "object": "#abb5cecf",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#153f93a2": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#5fb82a48",
+     "number": 0.0
+    },
+    {
+     "object": "#adb2279c",
+     "number": 0.0
+    },
+    {
+     "object": "#c2f72895",
+     "number": 0.0
+    },
+    {
+     "object": "#11fd0e84",
+     "number": 0.0
+    },
+    {
+     "object": "#adb7accf",
+     "number": 0.0
+    },
+    {
+     "object": "#9f144f66",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#7134e868": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#a68203e1",
+     "number": 0.0
+    },
+    {
+     "object": "#37e9383f",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#0a21e06d": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#a2654dc1",
+     "number": 0.0
+    },
+    {
+     "object": "#37e9383f",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#f7930182": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#a998ba45",
+     "number": 0.0
+    },
+    {
+     "object": "#c1ca1c76",
+     "number": 0.0
+    },
+    {
+     "object": "#ae8f137f",
+     "number": 0.0
+    },
+    {
+     "object": "#046790be",
+     "number": 0.0
+    },
+    {
+     "object": "#c1cf9725",
+     "number": 0.0
+    },
+    {
+     "object": "#728916ef",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#9ca9b1e1": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#d7bdee63",
+     "number": 0.0
+    },
+    {
+     "object": "#da7461b6",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#e7bcb9e4": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#d35aa043",
+     "number": 0.0
+    },
+    {
+     "object": "#da7461b6",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#80260f37": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#99e68d37",
+     "number": 0.0
+    },
+    {
+     "object": "#f37b2719",
+     "number": 0.0
+    },
+    {
+     "object": "#9c3e2810",
+     "number": 0.0
+    },
+    {
+     "object": "#57093c43",
+     "number": 0.0
+    },
+    {
+     "object": "#f37eac4a",
+     "number": 0.0
+    },
+    {
+     "object": "#7cdca4c7",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#92fc03c9": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#b37b348f",
+     "number": 0.0
+    },
+    {
+     "object": "#d421d39e",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#e9e90bcc": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#b79c7aaf",
+     "number": 0.0
+    },
+    {
+     "object": "#d421d39e",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#8abd4202": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#f8fcb112",
+     "number": 0.0
+    },
+    {
+     "object": "#3fdcf489",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ca5f41f2": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#741f27b7",
+     "number": 0.0
+    },
+    {
+     "object": "#99ec4078",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#1b96caf2": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#0f7d1adb",
+     "number": 0.0
+    },
+    {
+     "object": "#dd930f36",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ee4c7ef9": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#84c93001",
+     "number": 0.0
+    },
+    {
+     "object": "#bb1e80d6",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_canal_final": {
+  "#c172fa57": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#2340e828",
+     "number": 0.0
+    },
+    {
+     "object": "#fb0fa94d",
+     "number": 0.0
+    },
+    {
+     "object": "#dd468c00",
+     "number": 0.0
+    },
+    {
+     "object": "#4ec8ab05",
+     "number": 0.0
+    },
+    {
+     "object": "#e99d3c2c",
+     "number": 0.0
+    },
+    {
+     "object": "#26783d99",
+     "number": 0.0
+    },
+    {
+     "object": "#db40456d",
+     "number": 0.0
+    },
+    {
+     "object": "#9b0401e4",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#92e3a291": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#fb0fa94d",
+       "number": 0.0
+      },
+      {
+       "object": "#e99d3c2c",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#27556d91": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#dd468c00",
+       "number": 0.0
+      },
+      {
+       "object": "#26783d99",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#0749c429": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#be2bd242",
+     "number": 0.0
+    },
+    {
+     "object": "#66649327",
+     "number": 0.0
+    },
+    {
+     "object": "#70bc6f7c",
+     "number": 0.0
+    },
+    {
+     "object": "#e3324879",
+     "number": 0.0
+    },
+    {
+     "object": "#4467df50",
+     "number": 0.0
+    },
+    {
+     "object": "#8b82dee5",
+     "number": 0.0
+    },
+    {
+     "object": "#75e1f2a8",
+     "number": 0.0
+    },
+    {
+     "object": "#35a5b621",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ec4d68b8": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#66649327",
+       "number": 0.0
+      },
+      {
+       "object": "#4467df50",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#10b2a1ab": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#70bc6f7c",
+       "number": 0.0
+      },
+      {
+       "object": "#8b82dee5",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#455f2e03": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#caf2c464",
+     "number": 0.0
+    },
+    {
+     "object": "#12bd8501",
+     "number": 0.0
+    },
+    {
+     "object": "#a2c53397",
+     "number": 0.0
+    },
+    {
+     "object": "#314b1492",
+     "number": 0.0
+    },
+    {
+     "object": "#961e83bb",
+     "number": 0.0
+    },
+    {
+     "object": "#59fb820e",
+     "number": 0.0
+    },
+    {
+     "object": "#107e9feb",
+     "number": 0.0
+    },
+    {
+     "object": "#503adb62",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#c628d15f": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#12bd8501",
+       "number": 0.0
+      },
+      {
+       "object": "#961e83bb",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#b4c0e782": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#a2c53397",
+       "number": 0.0
+      },
+      {
+       "object": "#59fb820e",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#9a0b1f91": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#b3243e6f",
+     "number": 0.0
+    },
+    {
+     "object": "#6b6b7f0a",
+     "number": 0.0
+    },
+    {
+     "object": "#356e3ce5",
+     "number": 0.0
+    },
+    {
+     "object": "#a6e01be0",
+     "number": 0.0
+    },
+    {
+     "object": "#01b58cc9",
+     "number": 0.0
+    },
+    {
+     "object": "#ce508d7c",
+     "number": 0.0
+    },
+    {
+     "object": "#44b261f5",
+     "number": 0.0
+    },
+    {
+     "object": "#04f6257c",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#662fba62": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#6b6b7f0a",
+       "number": 0.0
+      },
+      {
+       "object": "#01b58cc9",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#801eb62e": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#356e3ce5",
+       "number": 0.0
+      },
+      {
+       "object": "#ce508d7c",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#0d836af6": {
+   "script": "objective_control/gametype_256_primary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#dd468c00",
+     "number": 0.0
+    },
+    {
+     "object": "#26783d99",
+     "number": 0.0
+    },
+    {
+     "object": "#70bc6f7c",
+     "number": 0.0
+    },
+    {
+     "object": "#8b82dee5",
+     "number": 0.0
+    },
+    {
+     "object": "#a2c53397",
+     "number": 0.0
+    },
+    {
+     "object": "#59fb820e",
+     "number": 0.0
+    },
+    {
+     "object": "#356e3ce5",
+     "number": 0.0
+    },
+    {
+     "object": "#ce508d7c",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#9527cd6d": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#c7939071",
+     "number": 0.0
+    },
+    {
+     "object": "#f052fabd",
+     "number": 0.0
+    },
+    {
+     "object": "#9f17f5b4",
+     "number": 0.0
+    },
+    {
+     "object": "#6500e8ee",
+     "number": 0.0
+    },
+    {
+     "object": "#f05771ee",
+     "number": 0.0
+    },
+    {
+     "object": "#9bd044cf",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#3d049164": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#5f5fad11",
+     "number": 0.0
+    },
+    {
+     "object": "#307b73f8",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#4fa7d54a": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#3edba9ca",
+     "number": 0.0
+    },
+    {
+     "object": "#307b73f8",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#7ffb8060": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#5c33125a",
+     "number": 0.0
+    },
+    {
+     "object": "#328ef9df",
+     "number": 0.0
+    },
+    {
+     "object": "#5dcbf6d6",
+     "number": 0.0
+    },
+    {
+     "object": "#abc272ad",
+     "number": 0.0
+    },
+    {
+     "object": "#328b728c",
+     "number": 0.0
+    },
+    {
+     "object": "#078cb23f",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#68476f2b": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#407e075b",
+     "number": 0.0
+    },
+    {
+     "object": "#ac278508",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#1ae42b05": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#21fa0380",
+     "number": 0.0
+    },
+    {
+     "object": "#ac278508",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#5d37efc5": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#ab5e79a5",
+     "number": 0.0
+    },
+    {
+     "object": "#5ef6c235",
+     "number": 0.0
+    },
+    {
+     "object": "#31b3cd3c",
+     "number": 0.0
+    },
+    {
+     "object": "#be58ec97",
+     "number": 0.0
+    },
+    {
+     "object": "#5ef34966",
+     "number": 0.0
+    },
+    {
+     "object": null,
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#bd1f3bb7": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#86a287d1",
+     "number": 0.0
+    },
+    {
+     "object": "#41badc81",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#cfbc7f99": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#e726830a",
+     "number": 0.0
+    },
+    {
+     "object": "#41badc81",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#b152e1be": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#02cf609b",
+     "number": 0.0
+    },
+    {
+     "object": "#6c47f95a",
+     "number": 0.0
+    },
+    {
+     "object": "#0302f653",
+     "number": 0.0
+    },
+    {
+     "object": "#ed36406a",
+     "number": 0.0
+    },
+    {
+     "object": "#6c427209",
+     "number": 0.0
+    },
+    {
+     "object": "#e444599e",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#fa059ea0": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#bb260ea4",
+     "number": 0.0
+    },
+    {
+     "object": "#4fef6ea9",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#88a6da8e": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#daa20a7f",
+     "number": 0.0
+    },
+    {
+     "object": "#4fef6ea9",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#e3792152": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#923848d3",
+     "number": 0.0
+    },
+    {
+     "object": "#d3d5c256",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#7713f944": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#a65194e9",
+     "number": 0.0
+    },
+    {
+     "object": "#15ed7238",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#9fba73da": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#6c2f555d",
+     "number": 0.0
+    },
+    {
+     "object": "#d92b7b6c",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#6b7bb8c6": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#1a24e931",
+     "number": 0.0
+    },
+    {
+     "object": "#9d595da3",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_cosmodrome_final": {
+  "#6bf9a2a2": {
+   "script": "objective_control/gametype_64.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#731cce93",
+     "number": 0.0
+    },
+    {
+     "object": "#f5655503",
+     "number": 0.0
+    },
+    {
+     "object": "#ee3c4ce6",
+     "number": 0.0
+    },
+    {
+     "object": "#ef6e8c08",
+     "number": 0.0
+    },
+    {
+     "object": "#104da55c",
+     "number": 0.0
+    },
+    {
+     "object": "#8ee71a44",
+     "number": 0.0
+    },
+    {
+     "object": "#5306b2b1",
+     "number": 0.0
+    },
+    {
+     "object": "#c6d0f86f",
+     "number": 0.0
+    },
+    {
+     "object": "#e8b1fdea",
+     "number": 0.0
+    },
+    {
+     "object": "#8d036292",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#9082e8d6": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_64.lua",
+     "function": "ObjectiveControlFinal",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#ee3c4ce6",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#600704b2": {
+   "script": "objective_control/gametype_timer_control.lua",
+   "function": "TimerControlStart",
+   "params": [],
+   "entryPoints": []
+  },
+  "#75bda2c3": {
+   "script": "objective_control/gametype_timer_control.lua",
+   "function": "TimerControlHold",
+   "params": [],
+   "entryPoints": []
+  }
+ },
+ "mag_interdiction_raven_final": {
+  "#99b48311": {
+   "script": "objective_control/gametype_128_int.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#46453055",
+     "number": 0.0
+    },
+    {
+     "object": "#e110a77c",
+     "number": 0.0
+    },
+    {
+     "object": "#2ef5a6c9",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#80748569": {
+   "script": "objective_control/tactical_asset_control_128_int.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#c347894b",
+     "number": 0.0
+    },
+    {
+     "object": "#882ceb04",
+     "number": 0.0
+    },
+    {
+     "object": "#26b2b783",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#660ec259": {
+   "script": "objective_control/tactical_asset_control_128_int.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#c1329666",
+     "number": 0.0
+    },
+    {
+     "object": "#7fa3f44b",
+     "number": 0.0
+    },
+    {
+     "object": "#d13da8cc",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_interdiction_sver_final": {
+  "#e539d645": {
+   "script": "objective_control/gametype_128_int.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#8b6fdc00",
+     "number": 0.0
+    },
+    {
+     "object": "#2c3a4b29",
+     "number": 0.0
+    },
+    {
+     "object": "#e3df4a9c",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#272d2e39": {
+   "script": "objective_control/tactical_asset_control_128_int.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#dc7a95dc",
+     "number": 0.0
+    },
+    {
+     "object": "#e96746b9",
+     "number": 0.0
+    },
+    {
+     "object": "#47f91a3e",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#c1576909": {
+   "script": "objective_control/tactical_asset_control_128_int.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#af46ad9d",
+     "number": 0.0
+    },
+    {
+     "object": "#1ee859f6",
+     "number": 0.0
+    },
+    {
+     "object": "#b0760571",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_interdiction_valor_final": {
+  "#5789f995": {
+   "script": "objective_control/gametype_128_int.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#29385f24",
+     "number": 0.0
+    },
+    {
+     "object": "#8e6dc80d",
+     "number": 0.0
+    },
+    {
+     "object": "#4188c9b8",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#640be224": {
+   "script": "objective_control/tactical_asset_control_128_int.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#12fd2c70",
+     "number": 0.0
+    },
+    {
+     "object": "#8d4f915d",
+     "number": 0.0
+    },
+    {
+     "object": "#23d1cdda",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#8271a514": {
+   "script": "objective_control/tactical_asset_control_128_int.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#70e8c5e7",
+     "number": 0.0
+    },
+    {
+     "object": "#7ac08e12",
+     "number": 0.0
+    },
+    {
+     "object": "#d45ed295",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_kennicott_final": {
+  "#c96e16ac": {
+   "script": "objective_control/gametype_64.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#cdd13053",
+     "number": 0.0
+    },
+    {
+     "object": "#4ba8abc3",
+     "number": 0.0
+    },
+    {
+     "object": "#715c3742",
+     "number": 0.0
+    },
+    {
+     "object": "#0aa01c54",
+     "number": 0.0
+    },
+    {
+     "object": "#f5833500",
+     "number": 0.0
+    },
+    {
+     "object": "#68e67e96",
+     "number": 0.0
+    },
+    {
+     "object": "#b6c822ed",
+     "number": 0.0
+    },
+    {
+     "object": "#b0673a46",
+     "number": 0.0
+    },
+    {
+     "object": "#87773735",
+     "number": 0.0
+    },
+    {
+     "object": "#e2c5a84d",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#5545c2f5": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_64.lua",
+     "function": "ObjectiveControlFinal",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#715c3742",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#f1f8b22a": {
+   "script": "objective_control/gametype_timer_control.lua",
+   "function": "TimerControlStart",
+   "params": [],
+   "entryPoints": []
+  },
+  "#ee67ad8d": {
+   "script": "objective_control/gametype_timer_control.lua",
+   "function": "TimerControlHold",
+   "params": [],
+   "entryPoints": []
+  }
+ },
+ "mag_panama_military_base_final": {
+  "#2021fb6d": {
+   "script": "objective_control/gametype_128.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#0bce37ae",
+     "number": 0.0
+    },
+    {
+     "object": "#2e641c59",
+     "number": 0.0
+    },
+    {
+     "object": "#7ca18ff6",
+     "number": 0.0
+    },
+    {
+     "object": "#acd0f9f6",
+     "number": 0.0
+    },
+    {
+     "object": "#802d5c42",
+     "number": 0.0
+    },
+    {
+     "object": "#09228445",
+     "number": 0.0
+    },
+    {
+     "object": "#4c54fbfd",
+     "number": 0.0
+    },
+    {
+     "object": "#d5735562",
+     "number": 0.0
+    },
+    {
+     "object": "#4a2c5e17",
+     "number": 0.0
+    },
+    {
+     "object": "#4f0416fd",
+     "number": 0.0
+    },
+    {
+     "object": "#836d21b3",
+     "number": 0.0
+    },
+    {
+     "object": "#fa746a42",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#a78bf9ab": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#4c965c26",
+     "number": 0.0
+    },
+    {
+     "object": "#62c11413",
+     "number": 0.0
+    },
+    {
+     "object": "#0d841b1a",
+     "number": 0.0
+    },
+    {
+     "object": "#12362465",
+     "number": 0.0
+    },
+    {
+     "object": "#62c49f40",
+     "number": 0.0
+    },
+    {
+     "object": "#7a8f48c0",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ead27c7f": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#037f0c01",
+     "number": 0.0
+    },
+    {
+     "object": "#e132e4c3",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#98713851": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#62fb08da",
+     "number": 0.0
+    },
+    {
+     "object": "#e132e4c3",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#4d57b4a6": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#d736de0d",
+     "number": 0.0
+    },
+    {
+     "object": "#a01d1771",
+     "number": 0.0
+    },
+    {
+     "object": "#cf581878",
+     "number": 0.0
+    },
+    {
+     "object": "#dcf4be26",
+     "number": 0.0
+    },
+    {
+     "object": "#a0189c22",
+     "number": 0.0
+    },
+    {
+     "object": "#e6d3be30",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#bf918230": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#1c5ea64b",
+     "number": 0.0
+    },
+    {
+     "object": "#7d6e1233",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#cd32c61e": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#7ddaa290",
+     "number": 0.0
+    },
+    {
+     "object": "#7d6e1233",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#0e293aaf": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#08a26329",
+     "number": 0.0
+    },
+    {
+     "object": "#8e27437f",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#401fad27": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#aa20488c",
+     "number": 0.0
+    },
+    {
+     "object": "#28399633",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#1dc2d383": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#3cd7b656",
+     "number": 0.0
+    },
+    {
+     "object": "#4ea95a07",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#0aeab743": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#f349a19e",
+     "number": 0.0
+    },
+    {
+     "object": "#dbd98e92",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_raven_sup_final": {
+  "#0340cea8": {
+   "script": "objective_control/gametype_exercise.lua",
+   "function": "ObjectiveControl",
+   "params": [],
+   "entryPoints": []
+  }
+ },
+ "mag_remote_comms_final": {
+  "#1adacd81": {
+   "script": "objective_control/gametype_64.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#c57ba2db",
+     "number": 0.0
+    },
+    {
+     "object": "#4302394b",
+     "number": 0.0
+    },
+    {
+     "object": "#c17f5dbf",
+     "number": 0.0
+    },
+    {
+     "object": "#e3b8ca47",
+     "number": 0.0
+    },
+    {
+     "object": "#1c9be313",
+     "number": 0.0
+    },
+    {
+     "object": "#66b9a1fd",
+     "number": 0.0
+    },
+    {
+     "object": "#5fd0f4fe",
+     "number": 0.0
+    },
+    {
+     "object": "#c0742426",
+     "number": 0.0
+    },
+    {
+     "object": "#ace7fb3a",
+     "number": 0.0
+    },
+    {
+     "object": "#c9556442",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#c9598ee5": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_64.lua",
+     "function": "ObjectiveControlFinal",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#c17f5dbf",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#1ca35aab": {
+   "script": "objective_control/gametype_timer_control.lua",
+   "function": "TimerControlStart",
+   "params": [],
+   "entryPoints": []
+  },
+  "#0d0c0c0d": {
+   "script": "objective_control/gametype_timer_control.lua",
+   "function": "TimerControlHold",
+   "params": [],
+   "entryPoints": []
+  }
+ },
+ "mag_sver_sup_final": {
+  "#2b8b78f0": {
+   "script": "objective_control/gametype_exercise.lua",
+   "function": "ObjectiveControl",
+   "params": [],
+   "entryPoints": []
+  }
+ },
+ "mag_training_raven_final": {
+  "#32057de8": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 0.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#3f4028d9",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#56a7ae81",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#783bf6a3": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 1.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#a09aab47",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#3f4028d9",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#afd976fb": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 2.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#db8429a4",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#a09aab47",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#0c8ff052": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 3.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#445eaa3a",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#db8429a4",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#db6d700a": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 4.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#e1972f30",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#445eaa3a",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#8d999540": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 5.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#41ffc702",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#30d5c9ab": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 6.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#de25449c",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#41ffc702",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#e73749f3": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 15.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#574ab2f0",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#de25449c",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#18a5ded8": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 9.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#98d4a538",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#574ab2f0",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#cf475e80": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 9.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9b9dc883",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#98d4a538",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#8579d5cb": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ccdc4027",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#9b9dc883",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#0e5f4411": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#dfd0e152",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ccdc4027",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#f1cdd33a": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#104ef69a",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#dfd0e152",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#262f5362": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#103840aa",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#104ef69a",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c59597ba": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#16dc2dec",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#103840aa",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#b25245f4": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#77e7e0df",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#16dc2dec",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c3b895e3": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#77e7e0df",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveComplete",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#d4be34e0",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c37207eb": {
+   "script": "objective_control/training/training_objectives.lua",
+   "function": "ObjectiveComplete",
+   "params": [
+    {
+     "object": "#4ead283f",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_message.lua",
+     "function": "MessageCall",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": null,
+       "number": 11.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#e75de9dc",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#d4be34e0",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#489e0439": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 11.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9c436b3f",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#e75de9dc",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#ebc88290": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 12.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#253fc225",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9c436b3f",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#d684c066": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 17.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": null,
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#86115b5b": {
+   "script": "objective_control/gametype_training.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#56a7ae81",
+     "number": 0.0
+    },
+    {
+     "object": "#3f4028d9",
+     "number": 0.0
+    },
+    {
+     "object": "#a09aab47",
+     "number": 0.0
+    },
+    {
+     "object": "#db8429a4",
+     "number": 0.0
+    },
+    {
+     "object": "#445eaa3a",
+     "number": 0.0
+    },
+    {
+     "object": "#41ffc702",
+     "number": 0.0
+    },
+    {
+     "object": "#de25449c",
+     "number": 0.0
+    },
+    {
+     "object": "#574ab2f0",
+     "number": 0.0
+    },
+    {
+     "object": "#98d4a538",
+     "number": 0.0
+    },
+    {
+     "object": "#9b9dc883",
+     "number": 0.0
+    },
+    {
+     "object": "#ccdc4027",
+     "number": 0.0
+    },
+    {
+     "object": "#dfd0e152",
+     "number": 0.0
+    },
+    {
+     "object": "#104ef69a",
+     "number": 0.0
+    },
+    {
+     "object": "#103840aa",
+     "number": 0.0
+    },
+    {
+     "object": "#16dc2dec",
+     "number": 0.0
+    },
+    {
+     "object": "#77e7e0df",
+     "number": 0.0
+    },
+    {
+     "object": "#d4be34e0",
+     "number": 0.0
+    },
+    {
+     "object": "#e75de9dc",
+     "number": 0.0
+    },
+    {
+     "object": "#9c436b3f",
+     "number": 0.0
+    },
+    {
+     "object": "#253fc225",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_training_sver_final": {
+  "#5619406e": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 0.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#0af13f19",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#6316b941",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#1c27cb25": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 1.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#952bbc87",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#0af13f19",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#cbc54b7d": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 2.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ee353e64",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#952bbc87",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#6893cdd4": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 3.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#71efbdfa",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ee353e64",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#bf714d8c": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 5.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#daaeb4a5",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#71efbdfa",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#346af383": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 15.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#4574373b",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#daaeb4a5",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#e38873db": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 15.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9c2004cd",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#4574373b",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#62b0e2d6": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#53be1305",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#9c2004cd",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#b552628e": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#50f77ebe",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#53be1305",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#ff6ce9c5": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 9.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9f696976",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#50f77ebe",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#288e699d": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 9.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#14ba576f",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#9f696976",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#8bd8ef34": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#db2440a7",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#14ba576f",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#5c3a6f6c": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#12288c19",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#db2440a7",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#1fa5f9a2": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ddb69bd1",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#12288c19",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c84779fa": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 4.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ec10799b",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#ddb69bd1",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#cd30474c": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 11.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#7c0c9a7b",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#4c213e11": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 11.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#07121898",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#7c0c9a7b",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#ef77b8b8": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#07121898",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#0f6bc688": {
+   "script": "objective_control/training/training_objectives.lua",
+   "function": "ObjectiveComplete",
+   "params": [
+    {
+     "object": "#06f610ed",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_message.lua",
+     "function": "MessageCall",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": null,
+       "number": 12.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#0c927fef",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#6fe5ff0f": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 12.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#0c927fef",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c9c7ccfd": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 17.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": null,
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#5c120063": {
+   "script": "objective_control/gametype_training.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#6316b941",
+     "number": 0.0
+    },
+    {
+     "object": "#0af13f19",
+     "number": 0.0
+    },
+    {
+     "object": "#952bbc87",
+     "number": 0.0
+    },
+    {
+     "object": "#ee353e64",
+     "number": 0.0
+    },
+    {
+     "object": "#71efbdfa",
+     "number": 0.0
+    },
+    {
+     "object": "#daaeb4a5",
+     "number": 0.0
+    },
+    {
+     "object": "#4574373b",
+     "number": 0.0
+    },
+    {
+     "object": "#9c2004cd",
+     "number": 0.0
+    },
+    {
+     "object": "#53be1305",
+     "number": 0.0
+    },
+    {
+     "object": "#50f77ebe",
+     "number": 0.0
+    },
+    {
+     "object": "#9f696976",
+     "number": 0.0
+    },
+    {
+     "object": "#14ba576f",
+     "number": 0.0
+    },
+    {
+     "object": "#db2440a7",
+     "number": 0.0
+    },
+    {
+     "object": "#12288c19",
+     "number": 0.0
+    },
+    {
+     "object": "#ddb69bd1",
+     "number": 0.0
+    },
+    {
+     "object": "#ec10799b",
+     "number": 0.0
+    },
+    {
+     "object": "#7c0c9a7b",
+     "number": 0.0
+    },
+    {
+     "object": "#07121898",
+     "number": 0.0
+    },
+    {
+     "object": "#b60993d0",
+     "number": 0.0
+    },
+    {
+     "object": "#0c927fef",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#0613580c": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 17.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": null,
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "mag_training_valor_final": {
+  "#3b9763f3": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 0.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#11c9d67f",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#059e51ea",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#53895cc6": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 1.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#8e1355e1",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#11c9d67f",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#e09a5e87": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 15.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#1213a6e9",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#16a57a04",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#b2c9bcd6": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#c37d4983",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#1213a6e9",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#dab93fbb": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 8.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#0ce35e4b",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#c37d4983",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#0d5bbfe3": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 9.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#c5ef92f5",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#0ce35e4b",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#4ec4292d": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 9.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#0a71853d",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#c5ef92f5",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#9926a975": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#6b4a480e",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#0a71853d",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#e8cc7962": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#a4d45fc6",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#6b4a480e",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#3f2ef93a": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#99c098f0",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#a4d45fc6",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#119f3a7f": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 11.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#463a511c",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveInactive",
+     "timeDelayMs": 2,
+     "params": [
+      {
+       "object": "#99c098f0",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#846bdc9e": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 2.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9b86fd21",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#8e1355e1",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#de10d33d": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 3.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#045c7ebf",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#9b86fd21",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#09f25365": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 4.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#8626bfe4",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#6b87ddd7": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 5.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#897ff99a",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#3778dedf": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 6.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#16a57a04",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#897ff99a",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#050d9806": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 11.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#d9e0d282",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#463a511c",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#d2ef185e": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 7.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#d9e0d282",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveComplete",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ff1d4baa",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#a9c92b21": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 12.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#b6798d25",
+       "number": 0.0
+      }
+     ]
+    },
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveLock",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": "#ff1d4baa",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#480a1be4": {
+   "script": "objective_control/training/training_message.lua",
+   "function": "MessageCall",
+   "params": [
+    {
+     "object": null,
+     "number": 17.0
+    }
+   ],
+   "entryPoints": [
+    {
+     "script": "objective_control/training/training_objectives.lua",
+     "function": "ObjectiveEnable",
+     "timeDelayMs": 0,
+     "params": [
+      {
+       "object": null,
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#5bddba39": {
+   "script": "objective_control/gametype_training.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#11c9d67f",
+     "number": 0.0
+    },
+    {
+     "object": "#8e1355e1",
+     "number": 0.0
+    },
+    {
+     "object": "#9b86fd21",
+     "number": 0.0
+    },
+    {
+     "object": "#045c7ebf",
+     "number": 0.0
+    },
+    {
+     "object": "#897ff99a",
+     "number": 0.0
+    },
+    {
+     "object": "#16a57a04",
+     "number": 0.0
+    },
+    {
+     "object": "#0ce35e4b",
+     "number": 0.0
+    },
+    {
+     "object": "#c37d4983",
+     "number": 0.0
+    },
+    {
+     "object": "#1213a6e9",
+     "number": 0.0
+    },
+    {
+     "object": "#c5ef92f5",
+     "number": 0.0
+    },
+    {
+     "object": "#0a71853d",
+     "number": 0.0
+    },
+    {
+     "object": "#6b4a480e",
+     "number": 0.0
+    },
+    {
+     "object": "#a4d45fc6",
+     "number": 0.0
+    },
+    {
+     "object": "#99c098f0",
+     "number": 0.0
+    },
+    {
+     "object": "#463a511c",
+     "number": 0.0
+    },
+    {
+     "object": "#d9e0d282",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_unalaska_final": {
+  "#e4e149b4": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#331279d9",
+     "number": 0.0
+    },
+    {
+     "object": "#33a10179",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#9244d18e": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#1f9ae5e7",
+     "number": 0.0
+    },
+    {
+     "object": "#f2ec944e",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#b2a17aad": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#0175deff",
+     "number": 0.0
+    },
+    {
+     "object": "#e19ee323",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#92047089": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#57f20227",
+     "number": 0.0
+    },
+    {
+     "object": "#69c03e19",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#da228d3a": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#4b000bad",
+     "number": 0.0
+    },
+    {
+     "object": "#934f4ac8",
+     "number": 0.0
+    },
+    {
+     "object": "#40fcbb4c",
+     "number": 0.0
+    },
+    {
+     "object": "#d3729c49",
+     "number": 0.0
+    },
+    {
+     "object": "#74270b60",
+     "number": 0.0
+    },
+    {
+     "object": "#bbc20ad5",
+     "number": 0.0
+    },
+    {
+     "object": "#905aa3c0",
+     "number": 0.0
+    },
+    {
+     "object": "#d01ee749",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#ec081171": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#934f4ac8",
+       "number": 0.0
+      },
+      {
+       "object": "#74270b60",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#76877bc4": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#40fcbb4c",
+       "number": 0.0
+      },
+      {
+       "object": "#bbc20ad5",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#1c19b344": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#d66b31c7",
+     "number": 0.0
+    },
+    {
+     "object": "#0e2470a2",
+     "number": 0.0
+    },
+    {
+     "object": "#ed065830",
+     "number": 0.0
+    },
+    {
+     "object": "#7e887f35",
+     "number": 0.0
+    },
+    {
+     "object": "#d9dde81c",
+     "number": 0.0
+    },
+    {
+     "object": "#1638e9a9",
+     "number": 0.0
+    },
+    {
+     "object": "#3efb1405",
+     "number": 0.0
+    },
+    {
+     "object": "#7ebf508c",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#92a6db58": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#0e2470a2",
+       "number": 0.0
+      },
+      {
+       "object": "#d9dde81c",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#4160b7fe": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#ed065830",
+       "number": 0.0
+      },
+      {
+       "object": "#1638e9a9",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#5e0f596e": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#a2b227e1",
+     "number": 0.0
+    },
+    {
+     "object": "#7afd6684",
+     "number": 0.0
+    },
+    {
+     "object": "#3f7f04db",
+     "number": 0.0
+    },
+    {
+     "object": "#acf123de",
+     "number": 0.0
+    },
+    {
+     "object": "#0ba4b4f7",
+     "number": 0.0
+    },
+    {
+     "object": "#c441b542",
+     "number": 0.0
+    },
+    {
+     "object": "#5b647946",
+     "number": 0.0
+    },
+    {
+     "object": "#1b203dcf",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#b8c362bf": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#7afd6684",
+       "number": 0.0
+      },
+      {
+       "object": "#0ba4b4f7",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#e512f1d7": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#3f7f04db",
+       "number": 0.0
+      },
+      {
+       "object": "#c441b542",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#815b68fc": {
+   "script": "objective_control/gametype_256_subprimary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#db64ddea",
+     "number": 0.0
+    },
+    {
+     "object": "#032b9c8f",
+     "number": 0.0
+    },
+    {
+     "object": "#a8d40ba9",
+     "number": 0.0
+    },
+    {
+     "object": "#3b5a2cac",
+     "number": 0.0
+    },
+    {
+     "object": "#9c0fbb85",
+     "number": 0.0
+    },
+    {
+     "object": "#53eaba30",
+     "number": 0.0
+    },
+    {
+     "object": "#0fa88758",
+     "number": 0.0
+    },
+    {
+     "object": "#4fecc3d1",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#18c40982": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlTowerSet2",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#032b9c8f",
+       "number": 0.0
+      },
+      {
+       "object": "#9c0fbb85",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#d1cca07b": {
+   "script": null,
+   "function": null,
+   "params": [],
+   "entryPoints": [
+    {
+     "script": "objective_control/gametype_256_subprimary.lua",
+     "function": "ObjectiveControlPrimaries",
+     "timeDelayMs": 5000,
+     "params": [
+      {
+       "object": "#a8d40ba9",
+       "number": 0.0
+      },
+      {
+       "object": "#53eaba30",
+       "number": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "#c04cdc12": {
+   "script": "objective_control/gametype_256_primary.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#40fcbb4c",
+     "number": 0.0
+    },
+    {
+     "object": "#bbc20ad5",
+     "number": 0.0
+    },
+    {
+     "object": "#ed065830",
+     "number": 0.0
+    },
+    {
+     "object": "#1638e9a9",
+     "number": 0.0
+    },
+    {
+     "object": "#3f7f04db",
+     "number": 0.0
+    },
+    {
+     "object": "#c441b542",
+     "number": 0.0
+    },
+    {
+     "object": "#a8d40ba9",
+     "number": 0.0
+    },
+    {
+     "object": "#53eaba30",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#70992942": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#5222d15e",
+     "number": 0.0
+    },
+    {
+     "object": "#f0dedd3b",
+     "number": 0.0
+    },
+    {
+     "object": "#9f9bd232",
+     "number": 0.0
+    },
+    {
+     "object": "#add362c4",
+     "number": 0.0
+    },
+    {
+     "object": "#f0db5668",
+     "number": 0.0
+    },
+    {
+     "object": "#aef7b4ab",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#fd0fddcd": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#8834c726",
+     "number": 0.0
+    },
+    {
+     "object": "#41949210",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#8fac99e3": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#e9b0c3fd",
+     "number": 0.0
+    },
+    {
+     "object": "#41949210",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#d7ad6428": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#22281bc8",
+     "number": 0.0
+    },
+    {
+     "object": "#3202de59",
+     "number": 0.0
+    },
+    {
+     "object": "#5d47d150",
+     "number": 0.0
+    },
+    {
+     "object": "#6311f887",
+     "number": 0.0
+    },
+    {
+     "object": "#3207550a",
+     "number": 0.0
+    },
+    {
+     "object": null,
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#61532b3d": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#dd3b1d92",
+     "number": 0.0
+    },
+    {
+     "object": "#ddc864e0",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#13f06f13": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#bcbf1949",
+     "number": 0.0
+    },
+    {
+     "object": "#ddc864e0",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#3501f608": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#678900e1",
+     "number": 0.0
+    },
+    {
+     "object": "#5e7ae5b3",
+     "number": 0.0
+    },
+    {
+     "object": "#313feaba",
+     "number": 0.0
+    },
+    {
+     "object": "#768b66bd",
+     "number": 0.0
+    },
+    {
+     "object": "#5e7f6ee0",
+     "number": 0.0
+    },
+    {
+     "object": "#df361bd2",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#8cce72b4": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#defcc073",
+     "number": 0.0
+    },
+    {
+     "object": "#30553d69",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#fe6d369a": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#bf78c4a8",
+     "number": 0.0
+    },
+    {
+     "object": "#30553d69",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#42b4f8bd": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#c23d8ee4",
+     "number": 0.0
+    },
+    {
+     "object": "#6ccbdedc",
+     "number": 0.0
+    },
+    {
+     "object": "#038ed1d5",
+     "number": 0.0
+    },
+    {
+     "object": "#25e5ca40",
+     "number": 0.0
+    },
+    {
+     "object": "#6cce558f",
+     "number": 0.0
+    },
+    {
+     "object": "#d163a9fa",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#829bc09c": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#7724a8fa",
+     "number": 0.0
+    },
+    {
+     "object": "#3e008f41",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#f03884b2": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#16a0ac21",
+     "number": 0.0
+    },
+    {
+     "object": "#3e008f41",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ },
+ "mag_valour_sup_final": {
+  "#781b90a8": {
+   "script": "objective_control/gametype_exercise.lua",
+   "function": "ObjectiveControl",
+   "params": [],
+   "entryPoints": []
+  }
+ },
+ "mag_voz_final": {
+  "#f2315345": {
+   "script": "objective_control/gametype_128.lua",
+   "function": "ObjectiveControl",
+   "params": [
+    {
+     "object": "#6eed14b2",
+     "number": 0.0
+    },
+    {
+     "object": "#461b0c1a",
+     "number": 0.0
+    },
+    {
+     "object": "#68c5f09a",
+     "number": 0.0
+    },
+    {
+     "object": "#436d96cc",
+     "number": 0.0
+    },
+    {
+     "object": "#9449232e",
+     "number": 0.0
+    },
+    {
+     "object": "#e69feb7f",
+     "number": 0.0
+    },
+    {
+     "object": "#58308491",
+     "number": 0.0
+    },
+    {
+     "object": "#3ace3a58",
+     "number": 0.0
+    },
+    {
+     "object": "#94394963",
+     "number": 0.0
+    },
+    {
+     "object": "#18b2b6cf",
+     "number": 0.0
+    },
+    {
+     "object": "#d4db8181",
+     "number": 0.0
+    },
+    {
+     "object": "#adc2ca70",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#d6638d42": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#dc0e8c18",
+     "number": 0.0
+    },
+    {
+     "object": "#decc6fc4",
+     "number": 0.0
+    },
+    {
+     "object": "#b18960cd",
+     "number": 0.0
+    },
+    {
+     "object": "#1b986304",
+     "number": 0.0
+    },
+    {
+     "object": "#dec9e497",
+     "number": 0.0
+    },
+    {
+     "object": "#20ada497",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#fad93534": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#a5764425",
+     "number": 0.0
+    },
+    {
+     "object": "#8f083d87",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#81cc3d31": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#a1910a05",
+     "number": 0.0
+    },
+    {
+     "object": "#8f083d87",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#7157c028": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "AntiaircraftControl",
+   "params": [
+    {
+     "object": "#52995c87",
+     "number": 0.0
+    },
+    {
+     "object": "#1c106ca6",
+     "number": 0.0
+    },
+    {
+     "object": "#735563af",
+     "number": 0.0
+    },
+    {
+     "object": "#d55af947",
+     "number": 0.0
+    },
+    {
+     "object": "#1c15e7f5",
+     "number": 0.0
+    },
+    {
+     "object": "#bcf15267",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#6685c3c4": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "MortarControl",
+   "params": [
+    {
+     "object": "#af8adf92",
+     "number": 0.0
+    },
+    {
+     "object": "#1354cb77",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#1d90cbc1": {
+   "script": "objective_control/tactical_asset_control.lua",
+   "function": "SensorControl",
+   "params": [
+    {
+     "object": "#ab6d91b2",
+     "number": 0.0
+    },
+    {
+     "object": "#1354cb77",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#5be6143a": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#9d8cceab",
+     "number": 0.0
+    },
+    {
+     "object": "#8d048fde",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#0412a400": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#a541d56d",
+     "number": 0.0
+    },
+    {
+     "object": "#ff3b2540",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#75b6ddba": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#d9c1e77a",
+     "number": 0.0
+    },
+    {
+     "object": "#7c9420b5",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  },
+  "#172ea37d": {
+   "script": "objective_control/tertiary_objective_control.lua",
+   "function": "MotorPoolControl",
+   "params": [
+    {
+     "object": "#c2e8c328",
+     "number": 0.0
+    },
+    {
+     "object": "#f9ea3949",
+     "number": 0.0
+    }
+   ],
+   "entryPoints": []
+  }
+ }
+}

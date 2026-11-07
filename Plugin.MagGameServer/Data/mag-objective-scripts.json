@@ -1,0 +1,3009 @@
+{
+ "source": "run/mag/ps3/scripts/objective_control/*.lua, levels/*.lua (game.psarc.sdat) and Data/mag-level-objects.json, by tools/re/objectivescripts.py",
+ "notes": [
+  "The scripts themselves are not copied; this is their interface.",
+  "calledBy: level script objects (and their entry points) naming the file; params is how many ServerParams they pass (objects by name hash, numbers).",
+  "scriptsReferencedButMissing: named by a level but not on the disc."
+ ],
+ "zscriptFunctions": [
+  "CommandAbility_Disable_ClusterBomb",
+  "CommandAbility_Disable_GasBombardment",
+  "CommandAbility_Disable_GuidedArtillery",
+  "CommandAbility_Disable_MortarBarrage",
+  "CommandAbility_Disable_PrecisionStrike",
+  "CommandAbility_Disable_ReconUAV",
+  "CommandAbility_Disable_Sensor",
+  "CommandAbility_Disable_StrafingRun",
+  "CommandAbility_Enable_ClusterBomb",
+  "CommandAbility_Enable_GasBombardment",
+  "CommandAbility_Enable_GuidedArtillery",
+  "CommandAbility_Enable_MortarBarrage",
+  "CommandAbility_Enable_PrecisionStrike",
+  "CommandAbility_Enable_ReconUAV",
+  "CommandAbility_Enable_Sensor",
+  "CommandAbility_Enable_StrafingRun",
+  "DamageVolume",
+  "DebugPrint",
+  "Game_ChangeTeamScore",
+  "Game_SetGlobalFlag",
+  "Game_SetScoreBleed",
+  "Mission_DisableObjective",
+  "Mission_EnableObjective",
+  "Mission_GetObjectiveControlTeam",
+  "Mission_GetObjectiveOwnerTeam",
+  "Mission_GetObjectiveState",
+  "Mission_GetObjectiveTargetState",
+  "Mission_IsObjectiveCompleted",
+  "Mission_LockObjective",
+  "Mission_SetObjectiveControlTeam",
+  "Mission_SetObjectiveOwnerTeam",
+  "Mission_SetObjectiveState",
+  "PlayObjectiveSequence",
+  "Training_ShowTip"
+ ],
+ "scripts": [
+  {
+   "file": "levels/gametype_256.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_1a",
+      "objective_1b",
+      "objective_2a",
+      "objective_2b",
+      "objective_3a",
+      "objective_3b",
+      "objective_4a",
+      "objective_4b"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/chaining_example.lua",
+   "functions": [
+    {
+     "name": "ChainTwo",
+     "params": [
+      "initial",
+      "final"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_DisableObjective",
+      "Mission_EnableObjective",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/deactivate_ability_example.lua",
+   "functions": [
+    {
+     "name": "DeactivateClusterBomb",
+     "params": [
+      "objective"
+     ],
+     "calls": [
+      "CommandAbility_Disable_ClusterBomb",
+      "CommandAbility_Enable_ClusterBomb",
+      "DebugPrint",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/defender_spawn_control.lua",
+   "functions": [
+    {
+     "name": "SpawnControl",
+     "params": [
+      "objective_1",
+      "objective_2"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/gametype_128.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "obj_1a_spawn",
+      "obj_1a_arrival",
+      "obj_1b_spawn",
+      "obj_1b_arrival",
+      "obj_2a_spawn",
+      "obj_2a_arrival",
+      "obj_2b_spawn",
+      "obj_2b_arrival",
+      "obj_1a_volume",
+      "obj_1b_volume",
+      "obj_2a_volume",
+      "obj_2b_volume"
+     ],
+     "calls": [
+      "DamageVolume",
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_DisableObjective",
+      "Mission_EnableObjective",
+      "Mission_GetObjectiveState",
+      "Mission_LockObjective"
+     ],
+     "constants": [
+      "DamageSourceType.eDamageSourceTypeCrushed",
+      "DamageType.ExternalKinetic",
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#f4fb9caf",
+     "function": "ObjectiveControl",
+     "params": 12
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#2021fb6d",
+     "function": "ObjectiveControl",
+     "params": 12
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#f2315345",
+     "function": "ObjectiveControl",
+     "params": 12
+    }
+   ]
+  },
+  {
+   "file": "objective_control/gametype_128_int.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_interdiction_raven_final",
+     "scriptObject": "#99b48311",
+     "function": "ObjectiveControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_sver_final",
+     "scriptObject": "#e539d645",
+     "function": "ObjectiveControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_valor_final",
+     "scriptObject": "#5789f995",
+     "function": "ObjectiveControl",
+     "params": 3
+    }
+   ]
+  },
+  {
+   "file": "objective_control/gametype_128_spawns.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_main_a",
+      "objective_main_b",
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "objective_d"
+     ],
+     "calls": [
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/gametype_256.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_1a",
+      "objective_1b",
+      "objective_2a",
+      "objective_2b",
+      "objective_3a",
+      "objective_3b",
+      "objective_4a",
+      "objective_4b"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/gametype_256_alt.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "objective_d",
+      "objective_e",
+      "objective_f",
+      "objective_demo_ab",
+      "objective_demo_cd"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated",
+      "ObjectiveState.kObjectiveStateInactive",
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/gametype_256_assault.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/gametype_256_primary.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "objective_d",
+      "objective_e",
+      "objective_f",
+      "objective_g",
+      "objective_h"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#597500c7",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#0d836af6",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#c04cdc12",
+     "function": "ObjectiveControl",
+     "params": 8
+    }
+   ]
+  },
+  {
+   "file": "objective_control/gametype_256_primary_test.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_1",
+      "objective_2",
+      "objective_3",
+      "objective_4"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_IsObjectiveCompleted"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/gametype_256_subprimary.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a1",
+      "objective_a2",
+      "objective_a3",
+      "objective_b1",
+      "objective_b2",
+      "objective_b3",
+      "objective_demo_1",
+      "objective_demo_2"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveControlTowerSet2",
+     "params": [
+      "objective_a2",
+      "objective_b2"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    },
+    {
+     "name": "ObjectiveControlPrimaries",
+     "params": [
+      "objective_a3",
+      "objective_b3"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#02a7f650",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#e635ed27",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#fed7cb6c",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#c49cc82e",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#989b270e",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#c9300756",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#868a2204",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#b2fe9ee9",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#6d42417f",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#59de1396",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#12f9f5d4",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#599c10d3",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#c172fa57",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#92e3a291",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#27556d91",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#0749c429",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#ec4d68b8",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#10b2a1ab",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#455f2e03",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#c628d15f",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#b4c0e782",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#9a0b1f91",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#662fba62",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#801eb62e",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#da228d3a",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#ec081171",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#76877bc4",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#1c19b344",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#92a6db58",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#4160b7fe",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#5e0f596e",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#b8c362bf",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#e512f1d7",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#815b68fc",
+     "function": "ObjectiveControl",
+     "params": 8
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#18c40982",
+     "function": "ObjectiveControlTowerSet2",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#d1cca07b",
+     "function": "ObjectiveControlPrimaries",
+     "params": 2
+    }
+   ]
+  },
+  {
+   "file": "objective_control/gametype_64.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "spawn_a",
+      "spawn_b",
+      "spawn_c",
+      "spawn_d",
+      "dummy_c",
+      "objective_a_sat",
+      "objective_b_sat"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateInactive",
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveControlFinal",
+     "params": [
+      "objective_c"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_cosmodrome_final",
+     "scriptObject": "#6bf9a2a2",
+     "function": "ObjectiveControl",
+     "params": 10
+    },
+    {
+     "level": "mag_cosmodrome_final",
+     "scriptObject": "#9082e8d6",
+     "function": "ObjectiveControlFinal",
+     "params": 1
+    },
+    {
+     "level": "mag_kennicott_final",
+     "scriptObject": "#c96e16ac",
+     "function": "ObjectiveControl",
+     "params": 10
+    },
+    {
+     "level": "mag_kennicott_final",
+     "scriptObject": "#5545c2f5",
+     "function": "ObjectiveControlFinal",
+     "params": 1
+    },
+    {
+     "level": "mag_remote_comms_final",
+     "scriptObject": "#1adacd81",
+     "function": "ObjectiveControl",
+     "params": 10
+    },
+    {
+     "level": "mag_remote_comms_final",
+     "scriptObject": "#c9598ee5",
+     "function": "ObjectiveControlFinal",
+     "params": 1
+    }
+   ]
+  },
+  {
+   "file": "objective_control/gametype_96_escalation.lua",
+   "functions": [
+    {
+     "name": "ObjectiveControl",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "objective_d",
+      "objective_hold"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveControlTeam",
+      "Mission_GetObjectiveOwnerTeam",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "Mission_SetObjectiveControlTeam",
+      "Mission_SetObjectiveState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated",
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveControlInitPrimary",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "objective_d"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveControlTeam",
+      "Mission_GetObjectiveOwnerTeam",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "Mission_SetObjectiveOwnerTeam",
+      "Mission_SetObjectiveState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    },
+    {
+     "name": "ObjectiveControlReset",
+     "params": [
+      "objective_a",
+      "objective_b",
+      "objective_c",
+      "objective_d",
+      "objective_hold"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Game_ChangeTeamScore",
+      "Game_SetScoreBleed",
+      "Mission_GetObjectiveControlTeam",
+      "Mission_GetObjectiveOwnerTeam",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "Mission_SetObjectiveOwnerTeam",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated",
+      "ObjectiveState.kObjectiveStateLocked",
+      "ObjectiveState.kObjectiveStateNeutral"
+     ]
+    },
+    {
+     "name": "HeloSpawnControl",
+     "params": [
+      "spawn_a",
+      "spawn_b"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    },
+    {
+     "name": "ObjectiveAnimationControlRedInit",
+     "params": [
+      "array_a",
+      "array_b",
+      "array_c",
+      "array_d"
+     ],
+     "calls": [
+      "DebugPrint",
+      "PlayObjectiveSequence"
+     ],
+     "constants": []
+    },
+    {
+     "name": "ObjectiveAnimationControlRedReset",
+     "params": [
+      "array_a",
+      "array_b",
+      "array_c",
+      "array_d",
+      "objective_d"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveTargetState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveAnimationControlRedA",
+     "params": [
+      "array_obj",
+      "objective"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveAnimationControlRedB",
+     "params": [
+      "array_obj",
+      "objective"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveAnimationControlRedC",
+     "params": [
+      "array_obj",
+      "objective"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveAnimationControlRedD",
+     "params": [
+      "array_obj",
+      "objective"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_GetObjectiveTargetState",
+      "PlayObjectiveSequence"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_3f_sabotage_sver_final",
+     "scriptObject": "#89b2da26",
+     "function": "ObjectiveControl",
+     "params": 5
+    },
+    {
+     "level": "mag_3f_sabotage_sver_final",
+     "scriptObject": "#ef365de8",
+     "function": "ObjectiveControlReset",
+     "params": 5
+    },
+    {
+     "level": "mag_3f_sabotage_sver_final",
+     "scriptObject": "#018212dd",
+     "function": "ObjectiveControlInitPrimary",
+     "params": 4
+    },
+    {
+     "level": "mag_3f_sabotage_sver_final",
+     "scriptObject": "#f4f6d7b6",
+     "function": "HeloSpawnControl",
+     "params": 2
+    },
+    {
+     "level": "mag_3f_sabotage_sver_final",
+     "scriptObject": "#acae597e",
+     "function": "ObjectiveControl",
+     "params": 5
+    },
+    {
+     "level": "mag_3f_sabotage_sver_final",
+     "scriptObject": "#63150e8d",
+     "function": "ObjectiveControl",
+     "params": 5
+    },
+    {
+     "level": "mag_3fsabotage_raven_final",
+     "scriptObject": "#eff019f4",
+     "function": "ObjectiveControl",
+     "params": 5
+    },
+    {
+     "level": "mag_3fsabotage_raven_final",
+     "scriptObject": "#ff2280ae",
+     "function": "ObjectiveControlReset",
+     "params": 5
+    },
+    {
+     "level": "mag_3fsabotage_raven_final",
+     "scriptObject": "#4d803bb2",
+     "function": "ObjectiveControlInitPrimary",
+     "params": 4
+    },
+    {
+     "level": "mag_3fsabotage_raven_final",
+     "scriptObject": "#84a0a92c",
+     "function": "HeloSpawnControl",
+     "params": 2
+    },
+    {
+     "level": "mag_3fsabotage_valor_final",
+     "scriptObject": "#88fd010f",
+     "function": "ObjectiveControl",
+     "params": 5
+    },
+    {
+     "level": "mag_3fsabotage_valor_final",
+     "scriptObject": "#6f15b04f",
+     "function": "ObjectiveControlReset",
+     "params": 5
+    },
+    {
+     "level": "mag_3fsabotage_valor_final",
+     "scriptObject": "#426c148e",
+     "function": "ObjectiveControlInitPrimary",
+     "params": 4
+    },
+    {
+     "level": "mag_3fsabotage_valor_final",
+     "scriptObject": "#8dc99cc6",
+     "function": "HeloSpawnControl",
+     "params": 2
+    }
+   ]
+  },
+  {
+   "file": "objective_control/gametype_timer_control.lua",
+   "functions": [
+    {
+     "name": "TimerControlHold",
+     "params": [],
+     "calls": [
+      "DebugPrint",
+      "Game_SetGlobalFlag",
+      "Game_SetScoreBleed"
+     ],
+     "constants": [
+      "GlobalFlag.kGF_PulseClock"
+     ]
+    },
+    {
+     "name": "TimerControlStart",
+     "params": [],
+     "calls": [
+      "DebugPrint",
+      "Game_SetGlobalFlag",
+      "Game_SetScoreBleed"
+     ],
+     "constants": [
+      "GlobalFlag.kGF_PulseClock"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_cosmodrome_final",
+     "scriptObject": "#600704b2",
+     "function": "TimerControlStart",
+     "params": 0
+    },
+    {
+     "level": "mag_cosmodrome_final",
+     "scriptObject": "#75bda2c3",
+     "function": "TimerControlHold",
+     "params": 0
+    },
+    {
+     "level": "mag_kennicott_final",
+     "scriptObject": "#f1f8b22a",
+     "function": "TimerControlStart",
+     "params": 0
+    },
+    {
+     "level": "mag_kennicott_final",
+     "scriptObject": "#ee67ad8d",
+     "function": "TimerControlHold",
+     "params": 0
+    },
+    {
+     "level": "mag_remote_comms_final",
+     "scriptObject": "#1ca35aab",
+     "function": "TimerControlStart",
+     "params": 0
+    },
+    {
+     "level": "mag_remote_comms_final",
+     "scriptObject": "#0d0c0c0d",
+     "function": "TimerControlHold",
+     "params": 0
+    }
+   ]
+  },
+  {
+   "file": "objective_control/tactical_asset_control.lua",
+   "functions": [
+    {
+     "name": "MortarControl",
+     "params": [
+      "objective",
+      "platoon"
+     ],
+     "calls": [
+      "CommandAbility_Disable_GasBombardment",
+      "CommandAbility_Disable_GuidedArtillery",
+      "CommandAbility_Disable_MortarBarrage",
+      "CommandAbility_Enable_GasBombardment",
+      "CommandAbility_Enable_GuidedArtillery",
+      "CommandAbility_Enable_MortarBarrage",
+      "DebugPrint",
+      "Mission_GetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    },
+    {
+     "name": "SensorControl",
+     "params": [
+      "objective",
+      "platoon"
+     ],
+     "calls": [
+      "CommandAbility_Disable_Sensor",
+      "CommandAbility_Enable_Sensor",
+      "DebugPrint",
+      "Mission_GetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    },
+    {
+     "name": "AntiaircraftControl",
+     "params": [
+      "objective",
+      "spawn_a",
+      "spawn_b",
+      "spawn_c",
+      "spawn_d",
+      "platoon"
+     ],
+     "calls": [
+      "CommandAbility_Disable_ClusterBomb",
+      "CommandAbility_Disable_PrecisionStrike",
+      "CommandAbility_Disable_ReconUAV",
+      "CommandAbility_Disable_StrafingRun",
+      "CommandAbility_Enable_ClusterBomb",
+      "CommandAbility_Enable_PrecisionStrike",
+      "CommandAbility_Enable_ReconUAV",
+      "CommandAbility_Enable_StrafingRun",
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    },
+    {
+     "name": "AntiaircraftControlAssault",
+     "params": [
+      "objective",
+      "platoon_a",
+      "platoon_b",
+      "spawn_a",
+      "spawn_b",
+      "spawn_c",
+      "spawn_d",
+      "spawn_e",
+      "spawn_f",
+      "spawn_g",
+      "spawn_h"
+     ],
+     "calls": [
+      "CommandAbility_Disable_ClusterBomb",
+      "CommandAbility_Disable_PrecisionStrike",
+      "CommandAbility_Disable_Sensor",
+      "CommandAbility_Disable_StrafingRun",
+      "CommandAbility_Enable_ClusterBomb",
+      "CommandAbility_Enable_PrecisionStrike",
+      "CommandAbility_Enable_Sensor",
+      "CommandAbility_Enable_StrafingRun",
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#7bdac546",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#ddd6db22",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#af759f0c",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#dcee882c",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#418a2dd2",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#332969fc",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#b20bdec8",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#ed681e98",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#967d169d",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#153f93a2",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#7134e868",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#0a21e06d",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#f7930182",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#9ca9b1e1",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#e7bcb9e4",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#80260f37",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#92fc03c9",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#e9e90bcc",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#9527cd6d",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#3d049164",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#4fa7d54a",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#7ffb8060",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#68476f2b",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#1ae42b05",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#5d37efc5",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#bd1f3bb7",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#cfbc7f99",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#b152e1be",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#fa059ea0",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#88a6da8e",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#a78bf9ab",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#ead27c7f",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#98713851",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#4d57b4a6",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#bf918230",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#cd32c61e",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#70992942",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#fd0fddcd",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#8fac99e3",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#d7ad6428",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#61532b3d",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#13f06f13",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#3501f608",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#8cce72b4",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#fe6d369a",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#42b4f8bd",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#829bc09c",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#f03884b2",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#d6638d42",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#fad93534",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#81cc3d31",
+     "function": "SensorControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#7157c028",
+     "function": "AntiaircraftControl",
+     "params": 6
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#6685c3c4",
+     "function": "MortarControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#1d90cbc1",
+     "function": "SensorControl",
+     "params": 2
+    }
+   ]
+  },
+  {
+   "file": "objective_control/tactical_asset_control_128_int.lua",
+   "functions": [
+    {
+     "name": "MortarControl",
+     "params": [
+      "objective",
+      "platoon1",
+      "platoon2"
+     ],
+     "calls": [
+      "CommandAbility_Disable_GasBombardment",
+      "CommandAbility_Disable_GuidedArtillery",
+      "CommandAbility_Disable_MortarBarrage",
+      "CommandAbility_Enable_GasBombardment",
+      "CommandAbility_Enable_GuidedArtillery",
+      "CommandAbility_Enable_MortarBarrage",
+      "DebugPrint",
+      "Mission_GetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_interdiction_raven_final",
+     "scriptObject": "#80748569",
+     "function": "MortarControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_raven_final",
+     "scriptObject": "#660ec259",
+     "function": "MortarControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_sver_final",
+     "scriptObject": "#272d2e39",
+     "function": "MortarControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_sver_final",
+     "scriptObject": "#c1576909",
+     "function": "MortarControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_valor_final",
+     "scriptObject": "#640be224",
+     "function": "MortarControl",
+     "params": 3
+    },
+    {
+     "level": "mag_interdiction_valor_final",
+     "scriptObject": "#8271a514",
+     "function": "MortarControl",
+     "params": 3
+    }
+   ]
+  },
+  {
+   "file": "objective_control/tactical_asset_control_test.lua",
+   "functions": [
+    {
+     "name": "MortarControl",
+     "params": [
+      "objective",
+      "platoon_1",
+      "platoon_2"
+     ],
+     "calls": [
+      "CommandAbility_Disable_GasBombardment",
+      "CommandAbility_Disable_GuidedArtillery",
+      "CommandAbility_Disable_MortarBarrage",
+      "CommandAbility_Enable_GasBombardment",
+      "CommandAbility_Enable_GuidedArtillery",
+      "CommandAbility_Enable_MortarBarrage",
+      "DebugPrint",
+      "Mission_GetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    },
+    {
+     "name": "SensorControl",
+     "params": [
+      "objective",
+      "platoon_1",
+      "platoon_2"
+     ],
+     "calls": [
+      "CommandAbility_Disable_Sensor",
+      "CommandAbility_Enable_Sensor",
+      "DebugPrint",
+      "Mission_GetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    },
+    {
+     "name": "AntiaircraftControl",
+     "params": [
+      "objective",
+      "platoon_1",
+      "platoon_2",
+      "spawn_1",
+      "spawn_2",
+      "spawn_3",
+      "spawn_4",
+      "spawn_5",
+      "spawn_6",
+      "spawn_7",
+      "spawn_8"
+     ],
+     "calls": [
+      "CommandAbility_Disable_ClusterBomb",
+      "CommandAbility_Disable_PrecisionStrike",
+      "CommandAbility_Disable_ReconUAV",
+      "CommandAbility_Disable_StrafingRun",
+      "CommandAbility_Enable_ClusterBomb",
+      "CommandAbility_Enable_PrecisionStrike",
+      "CommandAbility_Enable_ReconUAV",
+      "CommandAbility_Enable_StrafingRun",
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/tertiary_objective_control.lua",
+   "functions": [
+    {
+     "name": "MotorPoolControl",
+     "params": [
+      "objective",
+      "spawn"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#5baccfd0",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#62d46290",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#10253810",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_alaska_subpen_final",
+     "scriptObject": "#75fc0650",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#8abd4202",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#ca5f41f2",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#1b96caf2",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_baku_final",
+     "scriptObject": "#ee4c7ef9",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#e3792152",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#7713f944",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#9fba73da",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_canal_final",
+     "scriptObject": "#6b7bb8c6",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#0e293aaf",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#401fad27",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#1dc2d383",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_panama_military_base_final",
+     "scriptObject": "#0aeab743",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#e4e149b4",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#9244d18e",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#b2a17aad",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_unalaska_final",
+     "scriptObject": "#92047089",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#5be6143a",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#0412a400",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#75b6ddba",
+     "function": "MotorPoolControl",
+     "params": 2
+    },
+    {
+     "level": "mag_voz_final",
+     "scriptObject": "#172ea37d",
+     "function": "MotorPoolControl",
+     "params": 2
+    }
+   ]
+  },
+  {
+   "file": "objective_control/timed_button.lua",
+   "functions": [
+    {
+     "name": "TimedButton",
+     "params": [],
+     "calls": [
+      "DebugPrint",
+      "Mission_GetObjectiveTargetState",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateActivated",
+      "ObjectiveState.kObjectiveStateCompleted",
+      "ObjectiveState.kObjectiveStateDeactivated",
+      "ObjectiveState.kObjectiveStateRetaken"
+     ]
+    }
+   ],
+   "calledBy": []
+  },
+  {
+   "file": "objective_control/training/training_message.lua",
+   "functions": [
+    {
+     "name": "MessageCall",
+     "params": [
+      "index"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Training_ShowTip"
+     ],
+     "constants": []
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#32057de8",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#783bf6a3",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#afd976fb",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#0c8ff052",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#db6d700a",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#8d999540",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#30d5c9ab",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#e73749f3",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#18a5ded8",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#cf475e80",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#8579d5cb",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#0e5f4411",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#f1cdd33a",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#262f5362",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c59597ba",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#b25245f4",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c3b895e3",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c37207eb",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#489e0439",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#ebc88290",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#d684c066",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#5619406e",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#1c27cb25",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#cbc54b7d",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#6893cdd4",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#bf714d8c",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#346af383",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#e38873db",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#62b0e2d6",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#b552628e",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#ff6ce9c5",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#288e699d",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#8bd8ef34",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#5c3a6f6c",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#1fa5f9a2",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#c84779fa",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#cd30474c",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#4c213e11",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#ef77b8b8",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#0f6bc688",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#6fe5ff0f",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#c9c7ccfd",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#0613580c",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3b9763f3",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#53895cc6",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#e09a5e87",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#b2c9bcd6",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#dab93fbb",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#0d5bbfe3",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#4ec4292d",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#9926a975",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#e8cc7962",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3f2ef93a",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#119f3a7f",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#846bdc9e",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#de10d33d",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#09f25365",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#6b87ddd7",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3778dedf",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#050d9806",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#d2ef185e",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#a9c92b21",
+     "function": "MessageCall",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#480a1be4",
+     "function": "MessageCall",
+     "params": 1
+    }
+   ]
+  },
+  {
+   "file": "objective_control/training/training_objectives.lua",
+   "functions": [
+    {
+     "name": "ObjectiveEnable",
+     "params": [
+      "obj"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateDeactivated"
+     ]
+    },
+    {
+     "name": "ObjectiveLock",
+     "params": [
+      "obj"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateLocked"
+     ]
+    },
+    {
+     "name": "ObjectiveComplete",
+     "params": [
+      "obj"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateCompleted"
+     ]
+    },
+    {
+     "name": "ObjectiveInactive",
+     "params": [
+      "obj"
+     ],
+     "calls": [
+      "DebugPrint",
+      "Mission_SetObjectiveState"
+     ],
+     "constants": [
+      "ObjectiveState.kObjectiveStateInactive"
+     ]
+    }
+   ],
+   "calledBy": [
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#32057de8",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#32057de8",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#783bf6a3",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#783bf6a3",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#afd976fb",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#afd976fb",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#0c8ff052",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#0c8ff052",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#db6d700a",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#db6d700a",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#8d999540",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#30d5c9ab",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#30d5c9ab",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#e73749f3",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#e73749f3",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#18a5ded8",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#18a5ded8",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#cf475e80",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#cf475e80",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#8579d5cb",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#8579d5cb",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#0e5f4411",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#0e5f4411",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#f1cdd33a",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#f1cdd33a",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#262f5362",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#262f5362",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c59597ba",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c59597ba",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#b25245f4",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#b25245f4",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c3b895e3",
+     "function": "",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c3b895e3",
+     "function": "ObjectiveComplete",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c37207eb",
+     "function": "ObjectiveComplete",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c37207eb",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#c37207eb",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#489e0439",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#489e0439",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#ebc88290",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#ebc88290",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_raven_final",
+     "scriptObject": "#d684c066",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#5619406e",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#5619406e",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#1c27cb25",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#1c27cb25",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#cbc54b7d",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#cbc54b7d",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#6893cdd4",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#6893cdd4",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#bf714d8c",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#bf714d8c",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#346af383",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#346af383",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#e38873db",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#e38873db",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#62b0e2d6",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#62b0e2d6",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#b552628e",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#b552628e",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#ff6ce9c5",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#ff6ce9c5",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#288e699d",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#288e699d",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#8bd8ef34",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#8bd8ef34",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#5c3a6f6c",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#5c3a6f6c",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#1fa5f9a2",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#1fa5f9a2",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#c84779fa",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#c84779fa",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#cd30474c",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#4c213e11",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#4c213e11",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#ef77b8b8",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#0f6bc688",
+     "function": "ObjectiveComplete",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#0f6bc688",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#6fe5ff0f",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#c9c7ccfd",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_sver_final",
+     "scriptObject": "#0613580c",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3b9763f3",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3b9763f3",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#53895cc6",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#53895cc6",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#e09a5e87",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#e09a5e87",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#b2c9bcd6",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#b2c9bcd6",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#dab93fbb",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#dab93fbb",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#0d5bbfe3",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#0d5bbfe3",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#4ec4292d",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#4ec4292d",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#9926a975",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#9926a975",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#e8cc7962",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#e8cc7962",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3f2ef93a",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3f2ef93a",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#119f3a7f",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#119f3a7f",
+     "function": "ObjectiveInactive",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#846bdc9e",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#846bdc9e",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#de10d33d",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#de10d33d",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#09f25365",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#6b87ddd7",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3778dedf",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#3778dedf",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#050d9806",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#050d9806",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#d2ef185e",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#d2ef185e",
+     "function": "ObjectiveComplete",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#a9c92b21",
+     "function": "ObjectiveEnable",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#a9c92b21",
+     "function": "ObjectiveLock",
+     "params": 1
+    },
+    {
+     "level": "mag_training_valor_final",
+     "scriptObject": "#480a1be4",
+     "function": "ObjectiveEnable",
+     "params": 1
+    }
+   ]
+  }
+ ],
+ "scriptsReferencedButMissing": [
+  "objective_control/gametype_exercise.lua",
+  "objective_control/gametype_training.lua"
+ ]
+}

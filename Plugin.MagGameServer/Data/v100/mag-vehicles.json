@@ -1,0 +1,1874 @@
+{
+ "source": "run/mag/ps3/scripts/vehicles.zpr and vehicle/*.zpr (game.psarc.sdat), by tools/re/vehicles.py",
+ "notes": [
+  "factions: by FactionType value; each a list (the first entry is the one in use; commented-out alternatives are not in the file).",
+  "token: hash of the type name, as spawn points carry it ([C] crc32 lowercase, 0x23c46c).",
+  "Weapons named in turrets are weapons.lua ids (see mag-items.json; vehicle weapons are not in item_list.zpr)."
+ ],
+ "armorTypes": [
+  {
+   "rating": 0.0,
+   "prevention": 1.0,
+   "coverage": [
+    0.91,
+    0.91,
+    0.91,
+    0.91
+   ]
+  },
+  {
+   "rating": 0.0,
+   "prevention": 1.0,
+   "coverage": [
+    0.96,
+    0.96,
+    0.96,
+    0.96
+   ]
+  },
+  {
+   "rating": 0.0,
+   "prevention": 1.0,
+   "coverage": [
+    0.96,
+    0.96,
+    0.96,
+    0.96
+   ]
+  },
+  {
+   "rating": 0.0,
+   "prevention": 1.0,
+   "coverage": [
+    0.97,
+    0.97,
+    0.97,
+    0.97
+   ]
+  },
+  {
+   "rating": 100.0,
+   "prevention": 1.0,
+   "coverage": [
+    0.97,
+    0.97,
+    0.97,
+    0.97
+   ]
+  },
+  {
+   "rating": 100.0,
+   "prevention": 1.0,
+   "coverage": [
+    0.98,
+    0.98,
+    0.98,
+    0.98
+   ]
+  }
+ ],
+ "types": [
+  {
+   "type": "APC",
+   "token": "#4dd03111",
+   "factions": {
+    "0": [
+     {
+      "zrb": "vehicle_stryker",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Infiltrator",
+      "description": "OBJECTIVE_DESCRIPTION_APC",
+      "hudType": "VehicleHudType_LAV",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/stryker.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 20,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "stryker_maingun",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 5,
+       "MaxHitpoints": 150,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": false,
+       "RepairedHealthPct": 100
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ],
+    "1": [
+     {
+      "zrb": "vehicle_mrav",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Brawler",
+      "description": "OBJECTIVE_DESCRIPTION_APC",
+      "hudType": "VehicleHudType_LAV",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/mrav.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1.075,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 20,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "mrav_maingun",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 5,
+       "MaxHitpoints": 150,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_btr80",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_BTR_80",
+      "description": "OBJECTIVE_DESCRIPTION_APC",
+      "hudType": "VehicleHudType_LAV",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/btr_80.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 20,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "btr_maingun",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.16"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 5,
+       "MaxHitpoints": 150,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Truck",
+   "token": "#cdccf30a",
+   "factions": {
+    "0": [
+     {
+      "zrb": "vehicle_hmmwv",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_M1114",
+      "description": "OBJECTIVE_DESCRIPTION_TACTICAL_VEHICLE",
+      "hudType": "VehicleHudType_LTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/m1114_hmmwv_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 4,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 100,
+        "TimeToCool": 6.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "M2HB_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 1,
+       "MaxHitpoints": 400,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ],
+    "1": [
+     {
+      "zrb": "vehicle_fennek",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Hoplite",
+      "description": "OBJECTIVE_DESCRIPTION_TACTICAL_VEHICLE",
+      "hudType": "VehicleHudType_LTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/fennek_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 4,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 50,
+        "TimeToCool": 3.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "xm312_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.1"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 1,
+       "MaxHitpoints": 400,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_panhard",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Raider",
+      "description": "OBJECTIVE_DESCRIPTION_TACTICAL_VEHICLE",
+      "hudType": "VehicleHudType_LTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/panhard_vbr_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 4,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 40,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "Kord_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 1,
+       "MaxHitpoints": 400,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "Helo",
+   "token": "#858f5159",
+   "factions": {
+    "0": [
+     {
+      "zrb": "vehicle_pavehawk",
+      "class": "VehicleClass_Helo",
+      "name": "VEHICLE_MH60G",
+      "description": "OBJECTIVE_DESCRIPTION_SPAWN_VEHICLE",
+      "hudType": "VehicleHudType_Helo",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/mh_60k_pave_hawk.zpr",
+      "kind": "HeloVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1.26,
+      "maxOccupancy": 16,
+      "seats": [
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "turret_02",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 14
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "pave_hawk_turret",
+        "Weapon2": "",
+        "YawLimits": "-1.39 1.39",
+        "PitchLimits": "-0.40 0.52"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 3,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "1": [
+     {
+      "zrb": "vehicle_nh90",
+      "class": "VehicleClass_Helo",
+      "name": "VEHICLE_Golden_Eagle",
+      "description": "OBJECTIVE_DESCRIPTION_SPAWN_VEHICLE",
+      "hudType": "VehicleHudType_Helo",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/nh90.zpr",
+      "kind": "HeloVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1.26,
+      "maxOccupancy": 16,
+      "seats": [
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "turret_02",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 14
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "nh90_turret",
+        "Weapon2": "",
+        "YawLimits": "-1.39 1.39",
+        "PitchLimits": "-0.40 0.52"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 3,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_hind",
+      "class": "VehicleClass_Helo",
+      "name": "VEHICLE_Crocadile",
+      "description": "OBJECTIVE_DESCRIPTION_SPAWN_VEHICLE",
+      "hudType": "VehicleHudType_Helo",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/mi_hind.zpr",
+      "kind": "HeloVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1.26,
+      "maxOccupancy": 16,
+      "seats": [
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 15
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "hind_chin",
+        "Weapon2": "",
+        "YawLimits": "-1.39 1.39",
+        "PitchLimits": "-0.40 0.52"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 3,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "LALO",
+   "token": "#0de46ed2",
+   "factions": {
+    "0": [
+     {
+      "zrb": "vehicle_mc130",
+      "class": "VehicleClass_FixedWing",
+      "name": "VEHICLE_MC130H",
+      "description": "OBJECTIVE_DESCRIPTION_SPAWN_VEHICLE",
+      "hudType": "VehicleHudType_None",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/mc_130h.zpr",
+      "kind": "FixedWingVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 0,
+      "maxOccupancy": null,
+      "seats": [],
+      "turrets": [],
+      "dismountPoints": [],
+      "damage": {},
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "1": [
+     {
+      "zrb": "vehicle_a400m",
+      "class": "VehicleClass_FixedWing",
+      "name": "VEHICLE_Cormorano",
+      "description": "OBJECTIVE_DESCRIPTION_SPAWN_VEHICLE",
+      "hudType": "VehicleHudType_None",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/a400m.zpr",
+      "kind": "FixedWingVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 0,
+      "maxOccupancy": null,
+      "seats": [],
+      "turrets": [],
+      "dismountPoints": [],
+      "damage": {},
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_antonov70",
+      "class": "VehicleClass_FixedWing",
+      "name": "VEHICLE_Calao",
+      "description": "OBJECTIVE_DESCRIPTION_SPAWN_VEHICLE",
+      "hudType": "VehicleHudType_None",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/an_70.zpr",
+      "kind": "FixedWingVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 0,
+      "maxOccupancy": null,
+      "seats": [],
+      "turrets": [],
+      "dismountPoints": [],
+      "damage": {},
+      "smokeScreenCoolDownSeconds": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "DefensiveEmplacement",
+   "token": "#78078fd3",
+   "factions": {
+    "0": [
+     {
+      "zrb": "vehicle_degreen",
+      "class": "VehicleClass_DefensiveEmplacement",
+      "name": "BUNKER_VALOR",
+      "description": "OBJECTIVE_DESCRIPTION_BUNKER",
+      "hudType": "VehicleHudType_DE",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/green_defensive_emplacement.zpr",
+      "kind": "DefensiveEmplacementProperties",
+      "isSpawningVehicle": true,
+      "placementYOffset": 4.6,
+      "maxOccupancy": 12,
+      "seats": [
+       {
+        "Name": "turret_faction_grn",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 12
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "minigun_green",
+        "Weapon2": "def_rocket_green",
+        "YawLimits": "0 0",
+        "PitchLimits": "-0.72 0.47"
+       }
+      ],
+      "dismountPoints": [
+       [
+        -6.5,
+        -2.0,
+        1.0
+       ],
+       [
+        -6.5,
+        -2.2,
+        -2.3
+       ],
+       [
+        -5.0,
+        -2.0,
+        6.9
+       ],
+       [
+        6.5,
+        -2.0,
+        1.0
+       ],
+       [
+        6.5,
+        -2.2,
+        -2.3
+       ],
+       [
+        5.0,
+        -2.0,
+        6.9
+       ]
+      ],
+      "damage": {
+       "ArmorType": 2,
+       "MaxHitpoints": 125,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": true,
+       "RepairedHealthPct": 100.0,
+       "TimeToRepairInSeconds": 40
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "1": [
+     {
+      "zrb": "vehicle_deblack",
+      "class": "VehicleClass_DefensiveEmplacement",
+      "name": "BUNKER_RAVEN",
+      "description": "OBJECTIVE_DESCRIPTION_BUNKER",
+      "hudType": "VehicleHudType_DE",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/black_defensive_emplacement.zpr",
+      "kind": "DefensiveEmplacementProperties",
+      "isSpawningVehicle": true,
+      "placementYOffset": 4.5,
+      "maxOccupancy": 12,
+      "seats": [
+       {
+        "Name": "turret_faction_blk",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 12
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "minigun_black",
+        "Weapon2": "def_rocket_black",
+        "YawLimits": "0 0",
+        "PitchLimits": "-0.72 0.47"
+       }
+      ],
+      "dismountPoints": [
+       [
+        10.5,
+        -3.0,
+        0.0
+       ],
+       [
+        10.5,
+        -3.0,
+        2.8
+       ],
+       [
+        10.5,
+        -3.0,
+        -2.8
+       ],
+       [
+        -7.5,
+        -3.0,
+        0.0
+       ],
+       [
+        -7.5,
+        -3.0,
+        2.8
+       ],
+       [
+        -7.5,
+        -3.0,
+        -2.8
+       ]
+      ],
+      "damage": {
+       "ArmorType": 2,
+       "MaxHitpoints": 125,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": true,
+       "RepairedHealthPct": 100,
+       "TimeToRepairInSeconds": 40
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_dered",
+      "class": "VehicleClass_DefensiveEmplacement",
+      "name": "BUNKER_SVER",
+      "description": "OBJECTIVE_DESCRIPTION_BUNKER",
+      "hudType": "VehicleHudType_DE",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/red_defensive_emplacement.zpr",
+      "kind": "DefensiveEmplacementProperties",
+      "isSpawningVehicle": true,
+      "placementYOffset": 4.6,
+      "maxOccupancy": 12,
+      "seats": [
+       {
+        "Name": "turret_faction_red",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 12
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "minigun_red",
+        "Weapon2": "def_rocket_red",
+        "YawLimits": "0 0",
+        "PitchLimits": "-0.72 0.47"
+       }
+      ],
+      "dismountPoints": [
+       [
+        -6.0,
+        -3.5,
+        -0.7
+       ],
+       [
+        -6.0,
+        -3.5,
+        -3.4
+       ],
+       [
+        -6.0,
+        -3.5,
+        3.4
+       ],
+       [
+        7.2,
+        -3.5,
+        -4.0
+       ],
+       [
+        10.2,
+        -3.5,
+        -2.2
+       ],
+       [
+        10.2,
+        -3.5,
+        2.2
+       ]
+      ],
+      "damage": {
+       "ArmorType": 2,
+       "MaxHitpoints": 125,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": true,
+       "RepairedHealthPct": 100.0,
+       "TimeToRepairInSeconds": 40
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Escort",
+   "token": "#77f0dff4",
+   "factions": {
+    "1": [
+     {
+      "zrb": "vehicle_maultier",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Maultier",
+      "description": "OBJECTIVE_DESCRIPTION_ACQUISITION_TRANSPORT",
+      "hudType": "VehicleHudType_MTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/maultier_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 100,
+        "TimeToCool": 6.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "xm312_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.25"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 4,
+       "MaxHitpoints": 200,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ],
+    "0": [
+     {
+      "zrb": "vehicle_cougar",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Prowler",
+      "description": "OBJECTIVE_DESCRIPTION_ACQUISITION_TRANSPORT",
+      "hudType": "VehicleHudType_MTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/cougar_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 100,
+        "TimeToCool": 6.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "M2HB_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 4,
+       "MaxHitpoints": 200,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_kangaroo",
+      "class": "VehicleClass_Wheeled",
+      "name": "VEHICLE_Kangaroo",
+      "description": "OBJECTIVE_DESCRIPTION_ACQUISITION_TRANSPORT",
+      "hudType": "VehicleHudType_MTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/bushmaster_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 40,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "Kord_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 4,
+       "MaxHitpoints": 200,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestBlack2",
+   "token": "#1493a883",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_black2",
+      "class": "VehicleClass_Wheeled",
+      "name": "mrav",
+      "description": "Black light armored vehicle",
+      "hudType": "VehicleHudType_LAV",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/mrav.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1.075,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 20,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "mrav_maingun",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 5,
+       "MaxHitpoints": 150,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestBlack3",
+   "token": "#63949815",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_black3",
+      "class": "VehicleClass_Wheeled",
+      "name": "Maultier HMG",
+      "description": "Black medium tactical truck with heavy machinegun",
+      "hudType": "VehicleHudType_MTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/maultier_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 100,
+        "TimeToCool": 6.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "xm312_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.25"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 4,
+       "MaxHitpoints": 200,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestBlack4",
+   "token": "#fdf00db6",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_black5",
+      "class": "VehicleClass_Wheeled",
+      "name": "Fennek HMG",
+      "description": "Black light tactical truck with heavy machinegun",
+      "hudType": "VehicleHudType_LTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/fennek_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 4,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 50,
+        "TimeToCool": 3.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "xm312_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.1"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 1,
+       "MaxHitpoints": 400,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestGreen2",
+   "token": "#6d160f73",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_green2",
+      "class": "VehicleClass_Wheeled",
+      "name": "Stryker",
+      "description": "Green light armored vehicle",
+      "hudType": "VehicleHudType_LAV",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/stryker.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 20,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "stryker_maingun",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 5,
+       "MaxHitpoints": 150,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": false,
+       "RepairedHealthPct": 100
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestGreen3",
+   "token": "#1a113fe5",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_green3",
+      "class": "VehicleClass_Wheeled",
+      "name": "Cougar HMG ",
+      "description": "Green medium tactical truck with heavy machinegun",
+      "hudType": "VehicleHudType_MTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/cougar_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 100,
+        "TimeToCool": 6.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "M2HB_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 4,
+       "MaxHitpoints": 200,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestGreen4",
+   "token": "#8475aa46",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_green4",
+      "class": "VehicleClass_Wheeled",
+      "name": "M1114 HMMWV HMG",
+      "description": "Green light tactical truck with heavy machinegun",
+      "hudType": "VehicleHudType_LTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/m1114_hmmwv_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 4,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 100,
+        "TimeToCool": 6.0,
+        "OverheatTime": 4.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "M2HB_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 1,
+       "MaxHitpoints": 400,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestRed2",
+   "token": "#7d722eff",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_red2",
+      "class": "VehicleClass_Wheeled",
+      "name": "Loggerhead",
+      "description": "Sirsat light armored vehicle",
+      "hudType": "VehicleHudType_LAV",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/btr_80.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 20,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "btr_maingun",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.16"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 5,
+       "MaxHitpoints": 150,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestRed3",
+   "token": "#0a751e69",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_red3",
+      "class": "VehicleClass_Wheeled",
+      "name": "Bushmaster HMG",
+      "description": "Sirsat medium tactical truck with heavy machinegun",
+      "hudType": "VehicleHudType_MTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/bushmaster_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 8,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 40,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "Kord_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 4,
+       "MaxHitpoints": 200,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "VehicleType_TestRed4",
+   "token": "#94118bca",
+   "factions": {
+    "2": [
+     {
+      "zrb": "test_red4",
+      "class": "VehicleClass_Wheeled",
+      "name": "Panhard VBR HMG",
+      "description": "Red light tactical truck with heavy machinegun",
+      "hudType": "VehicleHudType_LTT",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/panhard_vbr_hmg.zpr",
+      "kind": "GroundVehicleProperties",
+      "isSpawningVehicle": false,
+      "placementYOffset": 1,
+      "maxOccupancy": 4,
+      "seats": [
+       {
+        "Name": "driver_seat",
+        "SeatType": "VehicleOperatorSeat"
+       },
+       {
+        "Name": "turret_01",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 8
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 40,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "Kord_vehicle",
+        "Weapon2": "",
+        "YawLimits": "0 0",
+        "PitchLimits": "-1 0.2"
+       }
+      ],
+      "dismountPoints": [],
+      "damage": {
+       "ArmorType": 1,
+       "MaxHitpoints": 400,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3
+      },
+      "smokeScreenCoolDownSeconds": 35.0
+     }
+    ]
+   }
+  },
+  {
+   "type": "DefensiveEmplacementNoTurret",
+   "token": "#87f6ff38",
+   "factions": {
+    "0": [
+     {
+      "zrb": "vehicle_degreen",
+      "class": "VehicleClass_DefensiveEmplacement",
+      "name": "Green-Defensive-Emplacement",
+      "description": "Green defensive emplacement",
+      "hudType": "VehicleHudType_DE",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/green_defensive_emplacement.zpr",
+      "kind": "DefensiveEmplacementProperties",
+      "isSpawningVehicle": true,
+      "placementYOffset": 4.6,
+      "maxOccupancy": 12,
+      "seats": [
+       {
+        "Name": "turret_faction_grn",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 12
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "minigun_green",
+        "Weapon2": "def_rocket_green",
+        "YawLimits": "0 0",
+        "PitchLimits": "-0.72 0.47"
+       }
+      ],
+      "dismountPoints": [
+       [
+        -6.5,
+        -2.0,
+        1.0
+       ],
+       [
+        -6.5,
+        -2.2,
+        -2.3
+       ],
+       [
+        -5.0,
+        -2.0,
+        6.9
+       ],
+       [
+        6.5,
+        -2.0,
+        1.0
+       ],
+       [
+        6.5,
+        -2.2,
+        -2.3
+       ],
+       [
+        5.0,
+        -2.0,
+        6.9
+       ]
+      ],
+      "damage": {
+       "ArmorType": 2,
+       "MaxHitpoints": 125,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": true,
+       "RepairedHealthPct": 100.0,
+       "TimeToRepairInSeconds": 40
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "1": [
+     {
+      "zrb": "vehicle_deblack",
+      "class": "VehicleClass_DefensiveEmplacement",
+      "name": "Black-Defensive-Emplacement",
+      "description": "Black defensive emplacement",
+      "hudType": "VehicleHudType_DE",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/black_defensive_emplacement.zpr",
+      "kind": "DefensiveEmplacementProperties",
+      "isSpawningVehicle": true,
+      "placementYOffset": 4.5,
+      "maxOccupancy": 12,
+      "seats": [
+       {
+        "Name": "turret_faction_blk",
+        "SeatType": "TurretOperatorSeat",
+        "TurretIndex": 0
+       },
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 12
+       }
+      ],
+      "turrets": [
+       {
+        "ShotsToOverheat": 80,
+        "TimeToCool": 2.0,
+        "OverheatTime": 5.0,
+        "ChargesToScramble": 20,
+        "TimeToUnscramble": 12.0,
+        "ScrambleTime": 10.0,
+        "Weapon1": "minigun_black",
+        "Weapon2": "def_rocket_black",
+        "YawLimits": "0 0",
+        "PitchLimits": "-0.72 0.47"
+       }
+      ],
+      "dismountPoints": [
+       [
+        10.5,
+        -3.0,
+        0.0
+       ],
+       [
+        10.5,
+        -3.0,
+        2.8
+       ],
+       [
+        10.5,
+        -3.0,
+        -2.8
+       ],
+       [
+        -7.5,
+        -3.0,
+        0.0
+       ],
+       [
+        -7.5,
+        -3.0,
+        2.8
+       ],
+       [
+        -7.5,
+        -3.0,
+        -2.8
+       ]
+      ],
+      "damage": {
+       "ArmorType": 2,
+       "MaxHitpoints": 125,
+       "DestroyDamageValue": 300,
+       "DestroyDamageFullRadius": 8,
+       "DestroyDamageHalfRadius": 7,
+       "DamageCriticalHealthLossRate": 3,
+       "CanBeRepairedFromDestroyed": true,
+       "RepairedHealthPct": 100,
+       "TimeToRepairInSeconds": 40
+      },
+      "smokeScreenCoolDownSeconds": null
+     }
+    ],
+    "2": [
+     {
+      "zrb": "vehicle_dered_no_turret",
+      "class": "VehicleClass_DefensiveEmplacement",
+      "name": "Red-Defensive-Emplacement",
+      "description": "Red defensive emplacement",
+      "hudType": "VehicleHudType_DE",
+      "modifierLevel": 0,
+      "propertiesFile": "vehicle/red_defensive_emplacement_no_turret.zpr",
+      "kind": "DefensiveEmplacementProperties",
+      "isSpawningVehicle": true,
+      "placementYOffset": 0.0,
+      "maxOccupancy": null,
+      "seats": [
+       {
+        "Name": "",
+        "SeatType": "PassengerSeat",
+        "SeatCount": 9
+       }
+      ],
+      "turrets": [],
+      "dismountPoints": [
+       [
+        -5.0,
+        0.0,
+        -6.0
+       ],
+       [
+        0.0,
+        0.0,
+        -9.0
+       ],
+       [
+        9.0,
+        0.0,
+        -6.0
+       ],
+       [
+        0.0,
+        0.0,
+        11.0
+       ],
+       [
+        9.0,
+        0.0,
+        4.0
+       ],
+       [
+        2.0,
+        0.0,
+        4.0
+       ],
+       [
+        -4.0,
+        0.0,
+        6.0
+       ],
+       [
+        -8.0,
+        0.0,
+        0.0
+       ]
+      ],
+      "damage": {},
+      "smokeScreenCoolDownSeconds": null
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,6204 @@
+{
+ "mag_3f_sabotage_sver_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 2,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 20,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  }
+ ],
+ "mag_3fsabotage_raven_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 2,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 20,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  }
+ ],
+ "mag_3fsabotage_valor_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 2,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 20,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  }
+ ],
+ "mag_alaska_subpen_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 18,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 19,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 20,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 24,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 25,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 27,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 26,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 28,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 30,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 31,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 33,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 34,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 36,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 35,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 37,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 39,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 35,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 40,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 41,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 42,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 43,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 44,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 45,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 46,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 47,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 48,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 49,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 50,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 51,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 52,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 53,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 54,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 55,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 56,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 57,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 58,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 59,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 60,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 61,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 62,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 63,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ]
+   ]
+  }
+ ],
+ "mag_baku_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 2,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 4,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 8,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 14,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 15,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 16,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 20,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 21,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 22,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 2,
+   "squads": [
+    [
+     {
+      "index": 24,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 26,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 28,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 27,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 28,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 30,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 32,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 33,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 35,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19,
+     20,
+     21
+    ],
+    [
+     19,
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 3,
+   "squads": [
+    [
+     {
+      "index": 36,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 38,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 40,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 39,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 41,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 40,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 42,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 44,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 43,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 45,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 47,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 43,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     27,
+     28,
+     29
+    ],
+    [
+     27,
+     28,
+     29
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 48,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 49,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 50,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 51,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 52,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 53,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 54,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 55,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 56,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 57,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 58,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 59,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 60,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 61,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 62,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 63,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 64,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 65,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 66,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 67,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 68,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 69,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 70,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 71,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 2,
+   "squads": [
+    [
+     {
+      "index": 72,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 73,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 74,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 75,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 76,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 77,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 78,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 79,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 80,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 81,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 82,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 83,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19,
+     20,
+     21
+    ],
+    [
+     19,
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 3,
+   "squads": [
+    [
+     {
+      "index": 84,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 85,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 86,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 87,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 88,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 89,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 90,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 91,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 92,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 93,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 94,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 95,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     27,
+     28,
+     29
+    ],
+    [
+     27,
+     28,
+     29
+    ]
+   ]
+  }
+ ],
+ "mag_canal_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 2,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 4,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 8,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 14,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 15,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 20,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 21,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 2,
+   "squads": [
+    [
+     {
+      "index": 24,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 26,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 25,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 27,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 28,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 30,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 32,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 33,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 35,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 34,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19,
+     20,
+     21
+    ],
+    [
+     19,
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 3,
+   "squads": [
+    [
+     {
+      "index": 36,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 38,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 37,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 39,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 41,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 37,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 42,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 44,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 43,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 45,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 47,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 43,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     27,
+     28,
+     29
+    ],
+    [
+     27,
+     28,
+     29
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 48,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 49,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 50,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 51,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 52,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 53,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 54,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 55,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 56,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 57,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 58,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 59,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 60,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 61,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 62,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 63,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 64,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 65,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 66,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 67,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 68,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 69,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 70,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 71,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 2,
+   "squads": [
+    [
+     {
+      "index": 72,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 73,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 74,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 75,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 76,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 77,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 78,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 79,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 80,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 81,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 82,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 83,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19,
+     20,
+     21
+    ],
+    [
+     19,
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 3,
+   "squads": [
+    [
+     {
+      "index": 84,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 85,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 86,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 87,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 88,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 89,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 90,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 91,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 92,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 93,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 94,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 95,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     27,
+     28,
+     29
+    ],
+    [
+     27,
+     28,
+     29
+    ]
+   ]
+  }
+ ],
+ "mag_cosmodrome_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 2,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 4,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 8,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "mag_interdiction_raven_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 20,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 24,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 25,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 26,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 27,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 28,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 30,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "mag_interdiction_sver_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 20,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 24,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 25,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 26,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 27,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 28,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 30,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "mag_interdiction_valor_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 20,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 24,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 25,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 26,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 27,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 28,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 29,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 30,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "mag_kennicott_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 2,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 4,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 8,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "mag_panama_military_base_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 11,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 12,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 16,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 17,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 18,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 20,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 22,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 23,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 25,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 30,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 26,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 28,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 29,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 30,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 32,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 33,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 34,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 35,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 36,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 37,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 38,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 39,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 40,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 41,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 42,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 43,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 44,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 45,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 46,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 47,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 48,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 49,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 50,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 51,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 52,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 53,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 54,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 55,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  }
+ ],
+ "mag_raven_sup_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "mag_remote_comms_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 2,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 4,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 8,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 9,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 18,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "mag_sver_sup_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "mag_training_raven_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "mag_training_sver_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     20
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 3,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "mag_training_valor_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     19
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 1,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 1,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 1,
+      "category": "Insertion",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 1,
+      "category": "Insertion",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "mag_unalaska_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 16,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 18,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 17,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 19,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 20,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 22,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 24,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 23,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 25,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 27,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 26,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19,
+     20,
+     21
+    ],
+    [
+     19,
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 28,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 30,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 32,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 31,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 33,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 32,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 34,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 36,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 35,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 37,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 39,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 35,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     27,
+     28,
+     29
+    ],
+    [
+     27,
+     28,
+     29
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 2,
+   "squads": [
+    [
+     {
+      "index": 40,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 42,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 41,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 43,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 45,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 44,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 46,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 48,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 47,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 49,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 51,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 50,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     32,
+     33,
+     34
+    ],
+    [
+     32,
+     33,
+     34
+    ],
+    [
+     35,
+     36,
+     37
+    ],
+    [
+     35,
+     36,
+     37
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 3,
+   "squads": [
+    [
+     {
+      "index": 52,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 54,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 56,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 55,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 57,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 56,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 58,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 60,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 62,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 61,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 63,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 62,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     40,
+     41,
+     42
+    ],
+    [
+     40,
+     41,
+     42
+    ],
+    [
+     43,
+     44,
+     45
+    ],
+    [
+     43,
+     44,
+     45
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 64,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 65,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 66,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 67,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 68,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 69,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 70,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 71,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 72,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 73,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 74,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 75,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19,
+     20,
+     21
+    ],
+    [
+     19,
+     20,
+     21
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 76,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 77,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 78,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 79,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 80,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 81,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 82,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 83,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 84,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 85,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 86,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 87,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     24,
+     25,
+     26
+    ],
+    [
+     27,
+     28,
+     29
+    ],
+    [
+     27,
+     28,
+     29
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 2,
+   "squads": [
+    [
+     {
+      "index": 88,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 89,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 90,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 91,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 92,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 93,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 94,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 95,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 96,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 97,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 98,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 99,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     32,
+     33,
+     34
+    ],
+    [
+     32,
+     33,
+     34
+    ],
+    [
+     35,
+     36,
+     37
+    ],
+    [
+     35,
+     36,
+     37
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 3,
+   "squads": [
+    [
+     {
+      "index": 100,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 101,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 102,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 103,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 104,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 105,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 106,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 107,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 108,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 109,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 110,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 111,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     40,
+     41,
+     42
+    ],
+    [
+     40,
+     41,
+     42
+    ],
+    [
+     43,
+     44,
+     45
+    ],
+    [
+     43,
+     44,
+     45
+    ]
+   ]
+  }
+ ],
+ "mag_valour_sup_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 0,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 1,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 2,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 3,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 4,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 5,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 6,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 7,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 9,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 10,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 11,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 12,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Alternate",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "mag_voz_final": [
+  {
+   "team": 0,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 8,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 10,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 12,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 11,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 13,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 12,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 14,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 16,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 17,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 19,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 15,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 0,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 20,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 22,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 21,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 23,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 25,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 24,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 26,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 28,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 27,
+      "category": "Forward",
+      "active": false
+     }
+    ],
+    [
+     {
+      "index": 29,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 31,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 30,
+      "category": "Forward",
+      "active": false
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 0,
+   "squads": [
+    [
+     {
+      "index": 32,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 33,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 34,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 35,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 36,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 37,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 38,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 39,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 40,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 41,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 42,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 43,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "team": 1,
+   "platoon": 1,
+   "squads": [
+    [
+     {
+      "index": 44,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 45,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 46,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 47,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 48,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 49,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 50,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 51,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 52,
+      "category": "Forward",
+      "active": true
+     }
+    ],
+    [
+     {
+      "index": 53,
+      "category": "Insertion",
+      "active": true
+     },
+     {
+      "index": 54,
+      "category": "Alternate",
+      "active": true
+     },
+     {
+      "index": 55,
+      "category": "Forward",
+      "active": true
+     }
+    ]
+   ],
+   "squadObjectives": [
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  }
+ ]
+}

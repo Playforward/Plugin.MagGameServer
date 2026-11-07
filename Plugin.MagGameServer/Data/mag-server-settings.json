@@ -1,0 +1,262 @@
+{
+ "source": "run/mag/ps3/settings/server.zpr, magrootsettings.lua, mag_game_settings.lua, clans.zpr, scripts/mag_squad_matchmaking_properties.zpr, character_gameplay.zpr, mag_level_id_maps.zpr, localized_mapnames.zpr, training_missions.zpr, level_boundary.zpr, settings/translated_text.csv (game.psarc.sdat), by tools/re/serversettings.py",
+ "notes": [
+  "levelIds: the order of mag_level_id_maps.zpr [guess: the index is the level id the client and stats use]. It names levels without the _final suffix.",
+  "gameRules (mag_game_settings.lua) are defaults; gameproperties.zpr has the per game type rules (Data/mag-game-types.json).",
+  "Team 0 is the attacker, team 1 the defender (mag_game_settings.lua comment)."
+ ],
+ "server": {
+  "SimCharacter": {
+   "EnforceKillBox": true,
+   "KillFloorYVal": -300,
+   "KillBoxX": 2048,
+   "KillBoxZ": 2048,
+   "FallingDamageFactor": 2,
+   "FallingDamageMinHeight": 5.5,
+   "VehicleCollisionDamageMinVelocity": 5,
+   "VehicleCollisionDamageFactor": 35,
+   "DemoCharacterName1": "",
+   "DemoCharacterName2": "",
+   "DemoCharacterName3": "",
+   "DemoCharacterName4": ""
+  },
+  "SimVehicle": {
+   "MaxUnoccupiedOwnerDistance": 100
+  },
+  "GameServer": {
+   "MiningLogCreator": "",
+   "MiningLogBytes": 10000000,
+   "EnableServerSideReplay": false,
+   "ServerSideReplayRateMultipler": 0,
+   "EnableDatamining": false,
+   "MiningFramerateInterval": 1,
+   "VotingMajorityThreshold": 51,
+   "VotingTTL": 90,
+   "VotingMinSquadSize": 4,
+   "VotingLeaderMultiplier": 2,
+   "ImmediateAutoDisconnect": false,
+   "EnableSlowFrameProfiling": true,
+   "SlowFrameThreshold": 10,
+   "SlowFrameIntervalMin": 1,
+   "ServerGravity": "0 -12 0",
+   "ClientDataReportDefaultInterval": 5,
+   "ClientDataReportDefaultChance": 1,
+   "ClientDataReportingEnabled": true,
+   "ProximityChatEnabled": true,
+   "ProximityChatRadius": 20,
+   "ProximityChatIncludeEnemies": true,
+   "AutoDisconnectTime_seconds": 10,
+   "MaxAllowedFriendlyKillsWeaponDirect": 10,
+   "MaxAllowedFriendlyKillsWeaponExplosive": 0,
+   "MaxAllowedFriendlyKillsVehicle": 10,
+   "MaxAllowedFriendlyKillsAirstrike": 0
+  }
+ },
+ "root": {
+  "MAGGameServer": {
+   "TeamBalance": true,
+   "TeamBalanceMaxDifference": 1,
+   "TeamBalanceMinPlayers": 0,
+   "StagingDelay": 0
+  },
+  "MAGGameRules": {
+   "DisableValidation": true
+  },
+  "MAGCharacterRecordCreationSettings": {
+   "UnlockAllItems": false,
+   "StartingLevel": 1,
+   "AdditionalSkillPoints": 0,
+   "AdditionalLeadershipPoints": 0,
+   "AdditionalRespecPoints": 0,
+   "StartingVeteranLevel": 0
+  },
+  "MAGCharacterStats": {
+   "AssistTimeoutMs": 5000
+  },
+  "MAGMUMPlugin": {
+   "TweakerPort": 50484,
+   "CreateGameInterval": 30,
+   "CheckQueueInterval": 2,
+   "SpawnInitialGame": false,
+   "InitialGameDefender": "FactionTypeGreen",
+   "InitialGameAttacker": "FactionTypeBlack",
+   "InitialGameType": "GameType256"
+  },
+  "MAGMLSPlugin": {
+   "RequestQueueMaintenanceInterval": 15
+  },
+  "MAGTestServer": {
+   "ListenQueue": 255,
+   "MaxPeers": 256,
+   "TCPPort": 10060,
+   "UDPPort": 10061,
+   "PeerTimeoutMs": 180000,
+   "ConnectTimeoutMs": 30000,
+   "MaxMessagesPerPeerUpdate": 10,
+   "TweakerPage": "Network/NetTransport_Socket",
+   "TweakerPort": 8081
+  },
+  "MAGDMEServer": {
+   "TweakerPort": 8080
+  },
+  "MAGVehicle": {
+   "ServerCreateVehicles": true,
+   "CreateVehicles": false,
+   "VehicleDebugDisplay": false,
+   "VehicleName": "VehicleType_btr_80",
+   "VehicleName1": "VehicleType_btr_80"
+  },
+  "MAGGameVoice": {
+   "VoicePlaybackPreDelayMS": 500
+  }
+ },
+ "gameRules": {
+  "StartingPointsTeam0": 1800,
+  "StartingPointsTeam1": 1000,
+  "PointsLostPerDeathTeam0": 0,
+  "PointsLostPerDeathTeam1": 0,
+  "SpawnIntervalTeam0": 20000,
+  "SpawnIntervalTeam1": 20000,
+  "SpawnInitialDelayTeam0": 15000,
+  "SpawnInitialDelayTeam1": 5000,
+  "EndGameDelay": 5000,
+  "FriendlyFireDamageMultiplier": 0.5,
+  "Team0_LightReinforcementPercent": 25,
+  "Team0_LightReinforcementCost": 0,
+  "Team0_MediumReinforcementPercent": 50,
+  "Team0_MediumReinforcementCost": 0,
+  "Team0_HeavyReinforcementPercent": 100,
+  "Team0_HeavyReinforcementCost": 0,
+  "Team1_LightReinforcementPercent": 25,
+  "Team1_LightReinforcementCost": 0,
+  "Team1_MediumReinforcementPercent": 50,
+  "Team1_MediumReinforcementCost": 0,
+  "Team1_HeavyReinforcementPercent": 100,
+  "Team1_HeavyReinforcementCost": 0,
+  "MajorVictoryPercent": 75
+ },
+ "testServerFactions": {
+  "attacking": 2,
+  "defending": 1
+ },
+ "clans": {
+  "MaxClanSize": 256,
+  "MinLevelForCreation": 1
+ },
+ "squadMatchmaking": {
+  "PartitionMatchmakingOnLanguage": true,
+  "Level_1_Threshold": 10,
+  "Level_2_Threshold": 20,
+  "Level_3_Threshold": 40,
+  "Level_4_Threshold": 60,
+  "LateJoinersRefreshCounter": 5,
+  "SquadLeader_LevelWeight": 1.0,
+  "SquadLeader_MSLCWeight": 5.0,
+  "PlatoonLeader_LevelWeight": 2.0,
+  "PlatoonLeader_MSLCWeight": 1.0,
+  "TeamLeader_LevelWeight": 2.0,
+  "TeamLeader_MSLCWeight": 1.0
+ },
+ "characterGameplay": {
+  "fIncapacitatedDamageThreshold": 100,
+  "fIncapacitatedTime": 30,
+  "fRespawnTime": 2.5,
+  "bRespawnWaitsForButtonPress": false
+ },
+ "levelBoundary": {
+  "warningDistance": 15.0
+ },
+ "levelIds": [
+  "mag_kennicott",
+  "mag_remote_comms",
+  "mag_cosmodrome",
+  "mag_alaska_subpen",
+  "mag_panama_military_base",
+  "mag_voz_island",
+  "mag_unalaska",
+  "mag_panama_canal",
+  "mag_baku"
+ ],
+ "maps": [
+  {
+   "level": "mag_alaska_subpen_final",
+   "tag": "tag_elk_bay_uc",
+   "name": "ELK BAY LOGISTICS"
+  },
+  {
+   "level": "mag_baku_final",
+   "tag": "tag_absheron_refinery_uc",
+   "name": "ABSHERON REFINERY"
+  },
+  {
+   "level": "mag_canal_final",
+   "tag": "tag_flores_basin_uc",
+   "name": "FLORES BASIN TRANSFER"
+  },
+  {
+   "level": "mag_cosmodrome_final",
+   "tag": "tag_syr_darya_uc",
+   "name": "SYR DARYA UPLINK"
+  },
+  {
+   "level": "mag_kennicott_final",
+   "tag": "tag_copper_hills_uc",
+   "name": "COPPER HILLS RELAY"
+  },
+  {
+   "level": "mag_panama_military_base_final",
+   "tag": "tag_corvus_research_uc",
+   "name": "CORVUS RESEARCH"
+  },
+  {
+   "level": "mag_raven_sup_final",
+   "tag": "tag_raven_suppression_uc",
+   "name": "RAVEN SUPPRESSION"
+  },
+  {
+   "level": "mag_remote_comms_final",
+   "tag": "tag_darien_network_uc",
+   "name": "DARIEN NETWORK"
+  },
+  {
+   "level": "mag_sver_sup_final",
+   "tag": "tag_sver_suppression_uc",
+   "name": "S.V.E.R. SUPPRESSION"
+  },
+  {
+   "level": "mag_training_raven_final",
+   "tag": "tag_training_uc",
+   "name": "TRAINING"
+  },
+  {
+   "level": "mag_training_sver_final",
+   "tag": "tag_training_uc",
+   "name": "TRAINING"
+  },
+  {
+   "level": "mag_training_valor_final",
+   "tag": "tag_training_uc",
+   "name": "TRAINING"
+  },
+  {
+   "level": "mag_unalaska_final",
+   "tag": "tag_alyeska_terminus_uc",
+   "name": "ALYESKA TERMINUS"
+  },
+  {
+   "level": "mag_valour_sup_final",
+   "tag": "tag_valor_suppression_uc",
+   "name": "VALOR SUPPRESSION"
+  },
+  {
+   "level": "mag_voz_final",
+   "tag": "tag_aralkum_mechanical_uc",
+   "name": "ARALKUM MECHANICAL"
+  }
+ ],
+ "trainingLevels": {
+  "1": "mag_training_raven_final",
+  "0": "mag_training_valor_final",
+  "2": "mag_training_sver_final"
+ }
+}

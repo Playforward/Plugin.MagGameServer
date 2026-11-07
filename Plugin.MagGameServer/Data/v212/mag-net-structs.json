@@ -1,0 +1,115 @@
+{
+  "source": "mage_g.elf 2.12 (BCUS98110, ABmagprod493603), by tools/re/netstructs.py",
+  "structs": {
+    "NetDataCharacterInfo": [
+      {
+        "type": "ranged_int",
+        "min": 0,
+        "max": 2,
+        "bits": 2,
+        "registeredAt": "0x3cd9e8"
+      },
+      {
+        "type": "enum",
+        "name": "FactionType",
+        "registeredAt": "0x3cda60"
+      },
+      {
+        "type": "enum",
+        "name": "CharacterClassType",
+        "registeredAt": "0x3cdad4"
+      },
+      {
+        "type": "string",
+        "registeredAt": "0x3cdb48"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x3cdbc8"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x3cdc3c"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x3cdc80"
+      },
+      {
+        "type": "struct",
+        "name": "NetNpId",
+        "registeredAt": "0x3cdcf4"
+      }
+    ],
+    "NetDataMAGDamageModel": [
+      {
+        "type": "u8",
+        "registeredAt": "0x3bfb74"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x3bfbc8"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x3bfc20"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x3bfc70"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x3bfcbc"
+      }
+    ],
+    "NetFieldStateActor": [
+      {
+        "type": "u8",
+        "registeredAt": "0x3bf198"
+      },
+      {
+        "type": "u32",
+        "registeredAt": "0x3bf1dc"
+      },
+      {
+        "type": "u16",
+        "registeredAt": "0x3bf250"
+      },
+      {
+        "type": "u8",
+        "registeredAt": "0x3bf2cc"
+      },
+      {
+        "type": "u8",
+        "registeredAt": "0x3bf33c"
+      }
+    ]
+  },
+  "otherBuilders": {
+    "NetDataMAGDamageModel": [
+      [
+        {
+          "type": "u8",
+          "registeredAt": "0x3cd554"
+        },
+        {
+          "type": "u16",
+          "registeredAt": "0x3cd5cc"
+        },
+        {
+          "type": "u32",
+          "registeredAt": "0x3cd64c"
+        },
+        {
+          "type": "u32",
+          "registeredAt": "0x3cd6c0"
+        },
+        {
+          "type": "u32",
+          "registeredAt": "0x3cd70c"
+        }
+      ]
+    ]
+  }
+}
