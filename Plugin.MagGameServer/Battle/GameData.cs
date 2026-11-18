@@ -36,6 +36,8 @@ public sealed class GameData
     public ObjectiveStates ObjectiveStates { get; }
     /// <summary>The build's vehicle types (from its scripts).</summary>
     public VehicleTable Vehicles { get; }
+    /// <summary>Medals and ribbons (character_awards.zpr; tools/re/awards.py).</summary>
+    public CharacterAwards Awards { get; }
 
     private GameData(MagClientVersion version)
     {
@@ -52,6 +54,7 @@ public sealed class GameData
         PlayerStates = Load<PlayerStates>(version, "mag-player-states.json");
         ObjectiveStates = Load<ObjectiveStates>(version, "mag-objective-states.json");
         Vehicles = Load<VehicleTable>(version, "mag-vehicles.json");
+        Awards = Load<CharacterAwards>(version, "mag-awards.json");
     }
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, GameData> Loaded = new();

@@ -15,6 +15,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Plugin.MagGameServer/Plugin.MagGameServer.csproj" />
+    <!-- To build navigation meshes for the bot tests (M11). -->
+    <ProjectReference Include="../../BotBrain/BotBrain.MapTool/BotBrain.MapTool.csproj" />
     <ProjectReference Include="../../Plugin.Medius/Plugin.Medius/Plugin.Medius.csproj" />
     <ProjectReference Include="../../Plugin.Medius/Plugin.Medius.Tests/Plugin.Medius.Tests.csproj" />
   </ItemGroup>

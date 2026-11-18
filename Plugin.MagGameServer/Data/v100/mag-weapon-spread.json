@@ -1,0 +1,1783 @@
+{
+ "source": "run/mag/ps3/scripts/weapons.lua, by tools/re/weaponspread.py",
+ "notes": [
+  "are MAG's. How the client turns them into a bullet's",
+  "direction was NOT read from its code. The bot body reads them as [guess]:",
+  "a spread level 0..1 that each shot raises by SpreadFire, that falls by",
+  "SpreadReturn per second, and that moving holds up at SpreadMove (reached at",
+  "MoveSpreadReturn per second); the cone's full width is cone_width_range",
+  "min..max at that level, in degrees, times cone_width_rangeScale when aiming",
+  "down the sight; shots land anywhere in the cone, evenly."
+ ],
+ "weapons": {
+  "M9": {
+   "item": "WEAPON_M9",
+   "refireTime": 0.3,
+   "aimConeScale": 0.95,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.0,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "fn57": {
+   "item": "WEAPON_F57",
+   "refireTime": 0.3,
+   "aimConeScale": 0.95,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.0,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "yarygin_pya": {
+   "item": "WEAPON_MP_443",
+   "refireTime": 0.3,
+   "aimConeScale": 0.95,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.0,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.3,
+    "spreadMove": 0.2,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "steyr_tmp": {
+   "item": "WEAPON_STG_MP",
+   "refireTime": 0.08,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.0,
+    "spreadFire": 0.08,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.175,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.15,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "mp7": {
+   "item": "WEAPON_HK7",
+   "refireTime": 0.075,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.0,
+    "spreadFire": 0.08,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.07,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.06,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "kriss": {
+   "item": "WEAPON_Kurtis_45ACP",
+   "refireTime": 0.09,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.175,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.15,
+    "spreadMove": 0.1,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "mp5n": {
+   "item": "WEAPON_HK5",
+   "refireTime": 0.085,
+   "aimConeScale": 0.95,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.1,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.08,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.4,
+    "coneMax": 2.4,
+    "spreadFire": 0.06,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "p90": {
+   "item": "WEAPON_F90",
+   "refireTime": 0.08,
+   "aimConeScale": 0.95,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.09,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.08,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.4,
+    "coneMax": 2.4,
+    "spreadFire": 0.06,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "bizon": {
+   "item": "WEAPON_Bizon_2",
+   "refireTime": 0.09,
+   "aimConeScale": 0.95,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 2.8,
+    "spreadFire": 0.1,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.08,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.4,
+    "coneMax": 2.4,
+    "spreadFire": 0.06,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "mossberg590": {
+   "item": "WEAPON_12_Gauge_Pump",
+   "refireTime": 0.6,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "benelli_nova": {
+   "item": "WEAPON_Boudini_12_gauge",
+   "refireTime": 0.5,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "toz_195": {
+   "item": "WEAPON_T_195",
+   "refireTime": 0.55,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 5.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 1.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "m4a1": {
+   "item": "WEAPON_M4A1",
+   "refireTime": 0.085,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.15,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.13,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "steyr_aug_a3": {
+   "item": "WEAPON_STG_A3",
+   "refireTime": 0.09,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.15,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.13,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "ak_74u": {
+   "item": "WEAPON_AK_74U",
+   "refireTime": 0.09,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.15,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.13,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.2,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "scar_l": {
+   "item": "WEAPON_SFCR_LW",
+   "refireTime": 0.085,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.4,
+    "coneMax": 2.4,
+    "spreadFire": 0.12,
+    "spreadMove": 0.25,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.1,
+    "coneMax": 2.1,
+    "spreadFire": 0.1,
+    "spreadMove": 0.25,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 0.8,
+    "coneMax": 1.8,
+    "spreadFire": 0.08,
+    "spreadMove": 0.3,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "f2000": {
+   "item": "WEAPON_ATAC_2000",
+   "refireTime": 0.075,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.4,
+    "coneMax": 2.4,
+    "spreadFire": 0.11,
+    "spreadMove": 0.23,
+    "spreadReturn": 4.5,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.1,
+    "coneMax": 2.1,
+    "spreadFire": 0.09,
+    "spreadMove": 0.23,
+    "spreadReturn": 4.5,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 0.8,
+    "coneMax": 1.8,
+    "spreadFire": 0.07,
+    "spreadMove": 0.23,
+    "spreadReturn": 4.5,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "an_94": {
+   "item": "WEAPON_AK_94",
+   "refireTime": 0.095,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.4,
+    "coneMax": 2.4,
+    "spreadFire": 0.12,
+    "spreadMove": 0.25,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 5.0
+   },
+   "crouch": {
+    "coneMin": 1.1,
+    "coneMax": 2.1,
+    "spreadFire": 0.1,
+    "spreadMove": 0.25,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 0.8,
+    "coneMax": 1.8,
+    "spreadFire": 0.08,
+    "spreadMove": 0.3,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 5.0
+   }
+  },
+  "scar_h": {
+   "item": "WEAPON_SFCR_HW",
+   "refireTime": 0.095,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.17,
+    "spreadMove": 0.35,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.13,
+    "spreadMove": 0.35,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.35,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "sig_sapr": {
+   "item": "WEAPON_R_553",
+   "refireTime": 0.09,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.15,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.13,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.3,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "ak103": {
+   "item": "WEAPON_AK_103",
+   "refireTime": 0.1,
+   "aimConeScale": 0.8,
+   "stand": {
+    "coneMin": 1.6,
+    "coneMax": 2.6,
+    "spreadFire": 0.2,
+    "spreadMove": 0.35,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.17,
+    "spreadMove": 0.35,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 5.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.13,
+    "spreadMove": 0.35,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "mk14_mod0": {
+   "item": "WEAPON_MK_14_mod_0_EBR",
+   "refireTime": 0.25,
+   "aimConeScale": 0.7,
+   "stand": {
+    "coneMin": 1.5,
+    "coneMax": 2.5,
+    "spreadFire": 0.5,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.4,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "msg_90": {
+   "item": "WEAPON_H_M_90",
+   "refireTime": 0.25,
+   "aimConeScale": 0.7,
+   "stand": {
+    "coneMin": 1.5,
+    "coneMax": 2.5,
+    "spreadFire": 0.5,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.4,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "dragunov": {
+   "item": "WEAPON_SASR",
+   "refireTime": 0.2,
+   "aimConeScale": 0.7,
+   "stand": {
+    "coneMin": 1.5,
+    "coneMax": 2.5,
+    "spreadFire": 0.5,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 1.3,
+    "coneMax": 2.3,
+    "spreadFire": 0.4,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.5,
+    "spreadReturn": 1.5,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "l96a1": {
+   "item": "WEAPON_L96AW",
+   "refireTime": 1.0,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "mini_hecate": {
+   "item": "WEAPON_Janus_SWS",
+   "refireTime": 1.0,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "sv_98": {
+   "item": "WEAPON_SV_98",
+   "refireTime": 1.0,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "cheytac": {
+   "item": "WEAPON_M200_LRRS",
+   "refireTime": 1.5,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "as50": {
+   "item": "WEAPON_AM50",
+   "refireTime": 0.5,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "ksvk": {
+   "item": "WEAPON_AGVK",
+   "refireTime": 1.5,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "crouch": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   },
+   "prone": {
+    "coneMin": 5.0,
+    "coneMax": 10.0,
+    "spreadFire": 1.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 3.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "mk46_mod0": {
+   "item": "WEAPON_MK46_Mod0",
+   "refireTime": 0.09,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 3.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.4,
+    "coneMax": 2.5,
+    "spreadFire": 0.15,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "ultimax_100": {
+   "item": "WEAPON_APEX_100",
+   "refireTime": 0.085,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 3.0,
+    "spreadFire": 0.18,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.4,
+    "coneMax": 2.5,
+    "spreadFire": 0.14,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "rpk_74": {
+   "item": "WEAPON_RTK_74",
+   "refireTime": 0.095,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 3.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.4,
+    "coneMax": 2.5,
+    "spreadFire": 0.15,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "mk43_mod1": {
+   "item": "WEAPON_MK43_Mod1",
+   "refireTime": 0.1,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.5,
+    "spreadFire": 0.24,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.7,
+    "coneMax": 3.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.3,
+    "coneMax": 2.5,
+    "spreadFire": 0.16,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "mg45": {
+   "item": "WEAPON_HK45_MG",
+   "refireTime": 0.095,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.5,
+    "spreadFire": 0.2,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.7,
+    "coneMax": 3.0,
+    "spreadFire": 0.16,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.3,
+    "coneMax": 2.5,
+    "spreadFire": 0.12,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "pecheneg": {
+   "item": "WEAPON_PKP_MG",
+   "refireTime": 0.11,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 2.0,
+    "coneMax": 3.5,
+    "spreadFire": 0.25,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.7,
+    "coneMax": 3.0,
+    "spreadFire": 0.22,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.3,
+    "coneMax": 2.5,
+    "spreadFire": 0.18,
+    "spreadMove": 0.5,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "m320": {
+   "item": "ATTACH_M320_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "gp_30": {
+   "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "m203": {
+   "item": "ATTACH_M203_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "f2000gl": {
+   "item": "ATTACH_ATAC2000_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.9,
+    "coneMax": 2.5,
+    "spreadFire": 0.15,
+    "spreadMove": 0.7,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 8.0
+   },
+   "crouch": {
+    "coneMin": 0.7,
+    "coneMax": 2.1,
+    "spreadFire": 0.13,
+    "spreadMove": 0.7,
+    "spreadReturn": 9.0,
+    "moveSpreadReturn": 9.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.8,
+    "spreadFire": 0.09,
+    "spreadMove": 0.7,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   }
+  },
+  "btr_maingun": {
+   "item": "WEAPON_KPVT_MG",
+   "refireTime": 0.3,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "btr_secondary": {
+   "item": "WEAPON_PKT_MG",
+   "refireTime": 0.085,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 0.0,
+    "moveSpreadReturn": 0.0
+   },
+   "crouch": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 0.0,
+    "moveSpreadReturn": 0.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 0.0,
+    "moveSpreadReturn": 0.0
+   }
+  },
+  "xm312_vehicle": {
+   "item": "WEAPON_M312_MG",
+   "refireTime": 0.1,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   },
+   "crouch": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   }
+  },
+  "M2HB_vehicle": {
+   "item": "WEAPON_M2HB_MG",
+   "refireTime": 0.1,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   },
+   "crouch": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   }
+  },
+  "Kord_vehicle": {
+   "item": "WEAPON_Kord_MG",
+   "refireTime": 0.1,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   },
+   "crouch": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 1.0,
+    "spreadFire": 0.0,
+    "spreadMove": 0.0,
+    "spreadReturn": 10.0,
+    "moveSpreadReturn": 10.0
+   }
+  },
+  "minigun_green": {
+   "item": "WEAPON_M134_Minigun",
+   "refireTime": 0.065,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.12,
+    "spreadMove": 0.7,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.11,
+    "spreadMove": 0.7,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.7,
+    "spreadReturn": 6.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "minigun_black": {
+   "item": "WEAPON_M214_Minigun",
+   "refireTime": 0.065,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.12,
+    "spreadMove": 0.7,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.11,
+    "spreadMove": 0.7,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.7,
+    "spreadReturn": 6.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "minigun_red": {
+   "item": "WEAPON_GShG_Minigun",
+   "refireTime": 0.065,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.12,
+    "spreadMove": 0.7,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.11,
+    "spreadMove": 0.7,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.7,
+    "spreadReturn": 6.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "hind_chin": {
+   "item": "WEAPON_YaKB_Minigun",
+   "refireTime": 0.15,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.12,
+    "spreadMove": 0.7,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.11,
+    "spreadMove": 0.7,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.7,
+    "spreadReturn": 6.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "pave_hawk_turret": {
+   "item": "WEAPON_M134_Minigun",
+   "refireTime": 0.065,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.12,
+    "spreadMove": 0.7,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.11,
+    "spreadMove": 0.7,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.7,
+    "spreadReturn": 6.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "nh90_turret": {
+   "item": "WEAPON_M214_Minigun",
+   "refireTime": 0.08,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.12,
+    "spreadMove": 0.7,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.11,
+    "spreadMove": 0.7,
+    "spreadReturn": 5.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 1.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.7,
+    "spreadReturn": 6.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "m203_scarl": {
+   "item": "ATTACH_M203_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "m203_scarh": {
+   "item": "ATTACH_M203_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "m320_sig": {
+   "item": "ATTACH_M320_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "gp_30_type03": {
+   "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "gp_30_ak103": {
+   "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 2.5
+   },
+   "prone": {
+    "coneMin": 0.5,
+    "coneMax": 3.0,
+    "spreadFire": 5.0,
+    "spreadMove": 0.5,
+    "spreadReturn": 8.0,
+    "moveSpreadReturn": 3.0
+   }
+  },
+  "mrav_maingun": {
+   "item": "WEAPON_M312_MG",
+   "refireTime": 0.2,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "stryker_maingun": {
+   "item": "WEAPON_M2HB_MG",
+   "refireTime": 0.25,
+   "aimConeScale": 1.0,
+   "stand": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "crouch": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   },
+   "prone": {
+    "coneMin": 0.3,
+    "coneMax": 1.0,
+    "spreadFire": 0.01,
+    "spreadMove": 0.07,
+    "spreadReturn": 4.0,
+    "moveSpreadReturn": 4.0
+   }
+  },
+  "mk46_mod0_dlc": {
+   "item": "WEAPON_MK46_Mod0",
+   "refireTime": 0.09,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 3.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.4,
+    "coneMax": 2.5,
+    "spreadFire": 0.15,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "ultimax_100_dlc": {
+   "item": "WEAPON_APEX_100",
+   "refireTime": 0.085,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 3.0,
+    "spreadFire": 0.18,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.4,
+    "coneMax": 2.5,
+    "spreadFire": 0.14,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  },
+  "rpk_74_dlc": {
+   "item": "WEAPON_RTK_74",
+   "refireTime": 0.095,
+   "aimConeScale": 0.9,
+   "stand": {
+    "coneMin": 1.8,
+    "coneMax": 3.0,
+    "spreadFire": 0.2,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "crouch": {
+    "coneMin": 1.4,
+    "coneMax": 2.5,
+    "spreadFire": 0.15,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   },
+   "prone": {
+    "coneMin": 1.0,
+    "coneMax": 2.0,
+    "spreadFire": 0.1,
+    "spreadMove": 0.4,
+    "spreadReturn": 2.0,
+    "moveSpreadReturn": 2.0
+   }
+  }
+ }
+}

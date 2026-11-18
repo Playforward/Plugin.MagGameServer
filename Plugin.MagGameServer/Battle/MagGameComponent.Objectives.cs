@@ -135,6 +135,34 @@ public sealed partial class MagGameComponent
         AdvanceGame(game);
     }
 
+    /// <summary>
+    /// Takes each due team's spawn wave cost from its points (<see cref="GameLevelData.Reinforcement"/>).
+    /// The spawn manager (1.00 0x85e9a8) spawns whoever waits, then calls
+    /// OnPlayerSpawnWave(team, spawned) for every wave that comes due, even one
+    /// nobody spawned in [C]. A team already at 0 isn't charged (2.12 0x697dbc) [C].
+    /// </summary>
+    /// <param name="spawned">How many spawned in each due team's wave, by team.</param>
+    private void ChargeWaves(MagGame game, IReadOnlyDictionary<int, int> spawned)
+    {
+        foreach ((int team, int count) in spawned)
+        {
+            if (game.Score.Points[team] == 0)
+                continue;
+            int teamSize = game.PlayersOn(team);
+            (int cost, byte reason) = game.LevelData.Reinforcement(team, count, teamSize);
+            Log.Debug("{Tag}: game {Game}: team {Team}'s wave spawned {Count} of {Size}; reinforcement cost {Cost} (reason {Reason})",
+                Tag, game.Id, team, count, teamSize, cost, reason);
+            ChangePoints(game, team, -cost, reason);
+        }
+    }
+
+    /// <summary>A death costs the victim's team its PointsLostPerDeath (<see cref="GameLevelData.PointsLostPerDeath"/>).</summary>
+    private void ChargeDeath(MagReservation victim)
+    {
+        if (victim.Game.LevelData.PointsLostPerDeath(victim.Team) is var lost and > 0)
+            ChangePoints(victim.Game, victim.Team, -lost, ScoreChangeReasons.Death);
+    }
+
     private void TellScore(MagGame game, PointsChange change)
     {
         byte[] message = new NetScoreChange(change.Team, change.Points, change.Reason).Write(ids, data.NetStructs.CharacterInfoTeamBits);
@@ -184,6 +212,9 @@ public sealed partial class MagGameComponent
         MagGame game = seat.Game;
         if (seat.Connection is not { } connection || !seat.GameStateActivated || game.Score.Phase != GameStateObject.PhasePostGame)
             return;
+        // the player's own ribbons first, as the game server's 0x73bfa4 did before their stats
+        if (seat.Ribbons is { Count: > 0 } ribbons)
+            Reply(connection, GameWriters.CharacterGameAwards(ids, ribbons));
         foreach (MagReservation player in game.Seats)
             if (player.CharacterCreated)
                 Reply(connection, StatsMessage(player));

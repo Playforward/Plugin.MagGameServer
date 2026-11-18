@@ -10,6 +10,24 @@ public sealed class GameScoreTests
     private static GameLevelData Sabotage(string level) =>
         GameData.For(MagClientVersion.Patch212).GameTypes.Find(MagGameTypes.Sabotage)!.Levels.Single(l => l.Level == level);
 
+    [Theory]
+    // 2.12 Suppression (Faction Exercise): 10% / 25% / 50%, costing 17 / 34 / 51 a wave.
+    [InlineData(0, 32, 17, ScoreChangeReasons.LightReinforcement)]    // a wave nobody spawns in still costs the light cost
+    [InlineData(3, 32, 17, ScoreChangeReasons.LightReinforcement)]
+    [InlineData(4, 40, 34, ScoreChangeReasons.MediumReinforcement)]   // exactly 10% is medium: 10 × 0.01f is just under 0.1f, in the game's single-precision maths too
+    [InlineData(5, 40, 34, ScoreChangeReasons.MediumReinforcement)]
+    [InlineData(8, 32, 34, ScoreChangeReasons.MediumReinforcement)]   // exactly 25% is medium
+    [InlineData(9, 32, 51, ScoreChangeReasons.HeavyReinforcement)]
+    [InlineData(32, 32, 51, ScoreChangeReasons.HeavyReinforcement)]   // past the heavy share is still heavy
+    [InlineData(1, 0, 17, ScoreChangeReasons.LightReinforcement)]     // no team to share: light
+    public void A_suppression_wave_costs_by_the_share_of_the_team_spawning(int spawning, int teamSize, int cost, byte reason)
+    {
+        GameLevelData level = GameData.For(MagClientVersion.Patch212).GameTypes.Find(MagGameTypes.Suppression)!.Levels.First();
+        Assert.Equal((cost, reason), level.Reinforcement(0, spawning, teamSize));
+        Assert.Equal((cost, reason), level.Reinforcement(1, spawning, teamSize));
+        Assert.Equal(0, level.PointsLostPerDeath(0));
+    }
+
     [Fact]
     public void The_clock_bleeds_a_point_each_interval_and_holds_at_zero()
     {

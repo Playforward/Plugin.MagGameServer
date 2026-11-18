@@ -162,6 +162,8 @@ public sealed record MagReservation(string AccessKey, int AccountId, string Acco
     public GameResult? Result { get; set; }
     /// <summary>The player's experience with the end-of-game bonuses, once the game has ended.</summary>
     public GameExperience? FinalExperience { get; set; }
+    /// <summary>The ribbons the player won, by index (<see cref="CharacterAwards.RibbonsWon"/>), once the game has ended.</summary>
+    public IReadOnlyList<int>? Ribbons { get; set; }
     /// <summary>Whether the player's stats for this game went to the lobby.</summary>
     public bool StatsRecorded { get; set; }
     /// <summary>Kills since the last death, and the most this game.</summary>
@@ -173,6 +175,12 @@ public sealed record MagReservation(string AccessKey, int AccountId, string Acco
 
     /// <summary>Whether the player's character has been created on the clients (theirs and everyone else's in the game).</summary>
     public bool CharacterCreated { get; set; }
+
+    /// <summary>
+    /// A computer-controlled player (<see cref="BotGame"/>): a seat with no
+    /// connection, whose character the game server moves itself.
+    /// </summary>
+    public bool IsBot { get; init; }
 }
 
 /// <summary>A heal being given out: <paramref name="Rate"/> health a second until <paramref name="Left"/> is used up, from <paramref name="Healer"/>, last given at <paramref name="LastAt"/> (server ms).</summary>
@@ -205,6 +213,7 @@ public sealed class MagBattleServer : IMagGameServer
     private readonly MagMatchmakingSettings _matchmaking;
     private readonly Func<MagJoinRequest, bool> _stillWaiting;
     private readonly Func<string, bool> _hostable;
+    private readonly Func<bool> _botsFill;
     private readonly Random _random;
     private uint _lastGameId;
     private long _lastTicket;
@@ -221,9 +230,11 @@ public sealed class MagBattleServer : IMagGameServer
     /// </param>
     /// <param name="hostable">Whether a level can be run; by default, whether its spawn points are in the server's data.</param>
     /// <param name="random">Picks maps for game types with random map selection.</param>
+    /// <param name="botsFill">Whether bots will fill the seats people leave (then one PMC can play a two-PMC mode against bots); never by default.</param>
     public MagBattleServer(GameTypes? gameTypes = null, MagMatchmakingSettings? matchmaking = null, Func<MagJoinRequest, bool>? stillWaiting = null,
-        Func<string, bool>? hostable = null, Random? random = null)
+        Func<string, bool>? hostable = null, Random? random = null, Func<bool>? botsFill = null)
     {
+        _botsFill = botsFill ?? (() => false);
         GameTypes = gameTypes ?? GameData.For(MagClientVersion.Patch212).GameTypes;
         _matchmaking = matchmaking ?? new MagMatchmakingSettings();
         _stillWaiting = stillWaiting ?? (_ => true);
@@ -328,7 +339,7 @@ public sealed class MagBattleServer : IMagGameServer
                 .Where(g => g.Rules == rules && !g.Ended)
                 .Select(g => (Game: g, Team: g.TeamFor(player.Faction)))
                 .Where(c => c.Team is not null)
-                .OrderByDescending(c => c.Game.PlayerCount)
+                .OrderByDescending(c => c.Game.PeopleCount) // people want people: bots make way
                 .ThenBy(c => c.Game.Id)
                 .Select(c => ((MagGame, int)?)(c.Game, c.Team!.Value))
                 .FirstOrDefault();
@@ -337,7 +348,7 @@ public sealed class MagBattleServer : IMagGameServer
         }
 
         while (MagMatchmaker.NextGame(rules, [.. _queue.Where(p => IsFor(p, rules))], MinPlayers(rules),
-                   _hostable, level => _games.Count(g => g.Level == level), _random) is { } plan)
+                   _hostable, level => _games.Count(g => g.Level == level), _random, _botsFill()) is { } plan)
         {
             MagGame game = new(++_lastGameId, rules, plan.Level, plan.AttackingFaction, plan.DefendingFaction, Now, plan.ThirdFaction);
             _games.Add(game);

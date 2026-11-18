@@ -26,7 +26,9 @@ public sealed class MagGameServerPlugin : ServerPlugin
     {
         // A queued player can only be answered while their lobby session is up.
         MagBattleServer server = new(gameTypes: GameData.For(context.Settings.Version).GameTypes, matchmaking: context.Settings.Matchmaking,
-            stillWaiting: request => request.Lobby.Client is { IsLoggedIn: true, Connection: not null });
+            stillWaiting: request => request.Lobby.Client is { IsLoggedIn: true, Connection: not null },
+            // With bots on, one person can start any mode: bots are the other PMC.
+            botsFill: () => context.Settings.Bots.Enabled);
         return (server, [new MagGameComponent(context.Medius, context.Settings, server, context.AwardExperience, context.RecordGame,
             context.BonusRates, context.RecordWin)]);
     }

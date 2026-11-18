@@ -65,7 +65,7 @@ public sealed partial class MagGameComponent : MediusComponent
         this.recordGame = recordGame;
         this.bonusRates = bonusRates;
         this.recordWin = recordWin;
-        _waves = new Timer(_ => { RunWaves(); RunGrenades(); RunHeals(); RunBleedOuts(); RunObjectives(); }, null, WaveCheckInterval, WaveCheckInterval);
+        _waves = new Timer(_ => { RunWaves(); RunGrenades(); RunHeals(); RunBleedOuts(); RunObjectives(); RunBots(); }, null, WaveCheckInterval, WaveCheckInterval);
     }
 
     public override string Name => ComponentName;
@@ -377,7 +377,7 @@ public sealed partial class MagGameComponent : MediusComponent
     {
         if (seat.Connection is not { } connection)
             return;
-        List<MagReservation> others = [.. seat.Game.Seats.Where(s => s != seat && s.CharacterCreated && s.Connection is not null)];
+        List<MagReservation> others = [.. seat.Game.Seats.Where(s => s != seat && s.CharacterCreated && (s.Connection is not null || s.IsBot))];
         foreach (MagReservation other in others)
         {
             Show(seat, connection, other);
@@ -592,8 +592,11 @@ public sealed partial class MagGameComponent : MediusComponent
             return;
         }
         MagReservation? victim = shooter.Game.Seats.FirstOrDefault(s => s.CharacterIndex == hit.TargetIndex && s.CharacterCreated);
-        if (victim is not { Alive: true } || victim.Connection is not { } victimConnection)
+        // A bot has no connection; nothing below needs the victim's.
+        if (victim is not { Alive: true } || (victim.Connection is null && !victim.IsBot))
             return;
+        ScertConnection? victimConnection = victim.Connection;
+        BotsOf(shooter.Game)?.OnHumanShot(shooter);
         int item = GunnerItem(shooter, hit.Unknown14)
             ?? (shooter.Carried is { } carried && hit.Unknown14 < carried.Items.Length ? carried.Items[hit.Unknown14] : -1);
         string? ammoId = data.Items.Find(item)?.Details?.Ammo;
@@ -683,10 +686,11 @@ public sealed partial class MagGameComponent : MediusComponent
     /// goes down [guess]. Damage to a downed character adds up instead, and
     /// at the threshold finishes it off.
     /// </summary>
-    private void Hurt(ScertConnection connection, MagReservation seat, float damage, MagReservation? attacker)
+    private void Hurt(ScertConnection? connection, MagReservation seat, float damage, MagReservation? attacker)
     {
         if (attacker is not null && attacker != seat)
             seat.Attackers.Add(attacker);
+        BotsOf(seat.Game)?.OnHurt(seat, attacker, damage);
         IncapacitationSettings incapacitation = data.BattleRules.Incapacitation;
         if (seat.Incapacitated)
         {
@@ -754,6 +758,7 @@ public sealed partial class MagGameComponent : MediusComponent
         foreach (MagReservation seat in victim.Game.Seats)
             if (seat.Connection is { } connection && seat.CharacterCreated)
                 Reply(connection, message);
+        ChargeDeath(victim);
     }
 
     /// <summary>
@@ -1041,6 +1046,8 @@ public sealed partial class MagGameComponent : MediusComponent
             stats[bonus] = value;
         if (player.EnteredAt is { } entered && (int)(until - entered) > 0)
             stats["TimePlayedSec"] = (until - entered) / 1000;
+        if (player.Ribbons is { Count: > 0 } ribbons)
+            stats["RibbonCount"] = ribbons.Count;
         if (player.Result is { } result)
         {
             bool won = result is GameResult.MajorVictory or GameResult.MinorVictory;
@@ -1100,8 +1107,20 @@ public sealed partial class MagGameComponent : MediusComponent
                 IReadOnlyList<int> due = game.AdvanceWaves(server.Now);
                 if (due.Count == 0)
                     continue;
+                Dictionary<int, int> spawned = due.ToDictionary(team => team, _ => 0);
                 foreach (MagReservation seat in game.Seats)
                 {
+                    if (seat.IsBot)
+                    {
+                        // No client to tell the wave time: just the respawn, for everyone else to see.
+                        if (seat.RespawnRequested && !seat.Incapacitated && due.Contains(seat.Team))
+                        {
+                            Respawn(null, seat);
+                            if (seat.Alive)
+                                spawned[seat.Team]++;
+                        }
+                        continue;
+                    }
                     if (seat.Connection is not { } connection || !seat.GameStateActivated)
                         continue;
                     GameStateObject state = GameStateOf(game);
@@ -1110,8 +1129,13 @@ public sealed partial class MagGameComponent : MediusComponent
                         .Object(types.GameState, GameStateObject.Index, fields => state.Write(fields, activate: false))));
                     // A downed player waits to bleed out or be revived first.
                     if (seat.RespawnRequested && !seat.Incapacitated && due.Contains(seat.Team))
+                    {
                         Respawn(connection, seat);
+                        if (seat.Alive)
+                            spawned[seat.Team]++;
+                    }
                 }
+                ChargeWaves(game, spawned);
             }
         }
         catch (Exception exception)
@@ -1124,7 +1148,7 @@ public sealed partial class MagGameComponent : MediusComponent
     /// Respawns the player's character, on every client in the game, at their
     /// chosen spawn point, level, with their class's health.
     /// </summary>
-    private void Respawn(ScertConnection connection, MagReservation seat)
+    private void Respawn(ScertConnection? connection, MagReservation seat)
     {
         seat.RespawnRequested = false;
         ushort point = SpawnPoints.ForTeam(seat.Level, seat.Team, seat.SpawnPoint, SquadSpawns.DefaultOf(seat.Level, seat.SquadIndex, types), seat.Game.SpawnPointsActive);
@@ -1303,6 +1327,10 @@ public sealed partial class MagGameComponent : MediusComponent
             seat.FinalExperience.Bonuses.Count == 0 ? "no bonus" : string.Join(" + ", seat.FinalExperience.Bonuses.Select(b => $"{b.Value} {b.Key}")),
             seat.FinalExperience.Total);
         AwardExperience(seat);
+        seat.Ribbons = data.Awards.RibbonsWon(MatchStats(seat));
+        if (seat.Ribbons.Count > 0)
+            Log.Information("{Tag}: {Account} won {Ribbons} ({Cash} CP)", Tag, seat.AccountName,
+                string.Join(", ", seat.Ribbons.Select(i => data.Awards.Ribbons[i]!.Name)), data.Awards.CashFor(seat.Ribbons));
         RecordStats(seat);
     }
 
@@ -1312,7 +1340,8 @@ public sealed partial class MagGameComponent : MediusComponent
         if (seat.StatsRecorded || !seat.CharacterCreated)
             return;
         seat.StatsRecorded = true;
-        recordGame?.Invoke(new MagGameRecord(seat.AccountId, seat.Game.GameType, seat.Result?.ToString(), MatchStats(seat)));
+        recordGame?.Invoke(new MagGameRecord(seat.AccountId, seat.Game.GameType, seat.Result?.ToString(), MatchStats(seat),
+            seat.Ribbons, data.Awards.CashFor(seat.Ribbons ?? [])));
     }
 
     private void Reply(ScertConnection connection, byte[] stream) =>

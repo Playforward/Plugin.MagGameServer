@@ -42,6 +42,23 @@ public static class GameWriters
     }
 
     /// <summary>
+    /// NetMessageCharacterGameAwards (1.00 0x245, 2.12 0x25d): five u32
+    /// (marshal 2.12 0x712334, the 32-bit writer 0xf7448; 1.00 0x8c4f58). The
+    /// constructor (0x7123bc) zeroes all five; the game server's send to each
+    /// player (0x73bfa4) copies its MagCharacterStats +0x74..+0x80, the
+    /// ribbons won, into the last four and leaves the first 0 [C].
+    /// </summary>
+    public static byte[] CharacterGameAwards(MagMessageIds ids, IEnumerable<int> ribbons)
+    {
+        ZipperBitWriter writer = new();
+        writer.WriteU16(ids.CharacterGameAwards);
+        writer.WriteU32(0);
+        foreach (uint word in Battle.CharacterAwards.RibbonWords(ribbons))
+            writer.WriteU32(word);
+        return writer.ToArray();
+    }
+
+    /// <summary>
     /// NetMessageClockEndGameTime (2.12 0x20E): one u32 (marshal 0x10b690),
     /// when the game's clock runs out on the server clock; the HUD's
     /// NetClockEndGameTimer counts down to it in seconds (0x4a301c) [C]. 1.00

@@ -121,6 +121,34 @@ public sealed class GameLevelData
     /// <summary>StartingPointsTeam{n}: the points a team starts with (sent in ClientGameInfo).</summary>
     public ushort StartingPoints(int team) => (ushort)Rule($"StartingPointsTeam{team}");
 
+    /// <summary>PointsLostPerDeathTeam{n}: what each death costs the victim's team (SimGameState's death scoring, 1.00 0x7e8a04: ChangeTeamPoints(team, -lost, kScoreChangeDeath)) [C]. 0 in every 2.12 rule set.</summary>
+    public int PointsLostPerDeath(int team) => (int)Rule($"PointsLostPerDeathTeam{team}");
+
+    /// <summary>
+    /// What a spawn wave costs a team, and the score change reason that goes with it
+    /// (SimGameState::OnPlayerSpawnWave, 1.00 0x7e8e3c, 2.12 0x697dbc) [C]. The share
+    /// of the team spawning in the wave is checked against
+    /// Team{n}_LightReinforcementPercent, then _MediumReinforcementPercent (× 0.01).
+    /// Up to the light share costs the Light cost, up to the medium share the
+    /// Medium cost, and anything more the Heavy cost. _HeavyReinforcementPercent
+    /// isn't read. A wave nobody spawns in, or a team with no players, costs the
+    /// Light cost. The game scales the cost by 1 + a per-team modifier
+    /// (MagSimGameState +0x68, read by 1.00 0x941504), which is taken as 0 here
+    /// [guess: what sets it isn't known].
+    /// </summary>
+    /// <param name="team">The team whose wave it is.</param>
+    /// <param name="spawning">How many of the team spawn in the wave.</param>
+    /// <param name="teamSize">How many players the team has.</param>
+    public (int Cost, byte Reason) Reinforcement(int team, int spawning, int teamSize)
+    {
+        float share = teamSize > 0 ? (float)spawning / teamSize : 0f;
+        if (share <= Rule($"Team{team}_LightReinforcementPercent") * 0.01f)
+            return ((int)Rule($"Team{team}_LightReinforcementCost"), ScoreChangeReasons.LightReinforcement);
+        if (share <= Rule($"Team{team}_MediumReinforcementPercent") * 0.01f)
+            return ((int)Rule($"Team{team}_MediumReinforcementCost"), ScoreChangeReasons.MediumReinforcement);
+        return ((int)Rule($"Team{team}_HeavyReinforcementCost"), ScoreChangeReasons.HeavyReinforcement);
+    }
+
     /// <summary>MajorVictoryPercent: the share of its starting points the winner must keep for a major victory (SimGameState::EndGame 1.00 0x7e644c, the table's byte +8 × 0.01) [C].</summary>
     public int MajorVictoryPercent => (int)Rule("MajorVictoryPercent");
 

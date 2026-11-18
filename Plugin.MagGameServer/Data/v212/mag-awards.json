@@ -1,5 +1,5 @@
 {
- "source": "run/mag/ps3/scripts/character_stats.zpr, character_awards.zpr, trophies.zpr, shadowwar_contract_bonuses.zpr (game.psarc.sdat), by tools/re/awards.py",
+ "source": "run/mag/ps3/scripts/character_stats.zpr, character_awards.zpr, trophies.zpr, shadowwar_contract_bonuses.zpr (patch 2.12 tpps.psarc.sdat over game.psarc.sdat), by tools/re/awards.py",
  "notes": [
   "stats: in file order (the order the stats screen lists them; dividers have stat 0 = kCharStatNone).",
   "medals / ribbons: index = award index (null = removed award).",
@@ -211,6 +211,42 @@
    "display": 1
   },
   {
+   "name": "STATS_Faction_Kills_Green",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Faction_Kills_Red",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Faction_Kills_Black",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Escalation_Min_Kills_Both_Teams",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Escalation_Enemy_Faction_Killer",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Escalation_EFK_Ribbons",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
    "name": "STATS_Divider",
    "stat": 0,
    "update": 0,
@@ -397,6 +433,12 @@
    "display": 0
   },
   {
+   "name": "STATS_Remote_Mine_Kills",
+   "stat": 114,
+   "update": 1,
+   "display": 0
+  },
+  {
    "name": "STATS_Anti_Tank_Mine_Kills",
    "stat": 113,
    "update": 1,
@@ -429,6 +471,12 @@
   {
    "name": "STATS_Vehicle_Kills",
    "stat": 122,
+   "update": 1,
+   "display": 1
+  },
+  {
+   "name": "STATS_Enemy_Vehicle_Assists",
+   "stat": null,
    "update": 1,
    "display": 1
   },
@@ -493,10 +541,34 @@
    "display": 1
   },
   {
+   "name": "STATS_Secondary_Objectives_Completed",
+   "stat": 40,
+   "update": 1,
+   "display": 0
+  },
+  {
    "name": "STATS_Primary_Objectives_Secured",
    "stat": 38,
    "update": 1,
    "display": 1
+  },
+  {
+   "name": "STATS_Interdiction_Objectives_Secured",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Escalation_Primary_Objectives_Secured",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Escalation_Primary_Objectives_Desecured",
+   "stat": null,
+   "update": 1,
+   "display": 0
   },
   {
    "name": "STATS_Tagged_Objectives_Completed",
@@ -543,6 +615,12 @@
   {
    "name": "STATS_Enemy_Turrets_Destroyed",
    "stat": 20,
+   "update": 1,
+   "display": 1
+  },
+  {
+   "name": "STATS_Enemy_Turret_Assists",
+   "stat": null,
    "update": 1,
    "display": 1
   },
@@ -796,13 +874,13 @@
   {
    "name": "STATS_Battle_Experience",
    "stat": 2,
-   "update": 0,
+   "update": 1,
    "display": 0
   },
   {
    "name": "STATS_Total_Experience",
    "stat": 1,
-   "update": 2,
+   "update": 3,
    "display": 1
   },
   {
@@ -854,7 +932,7 @@
    "display": 1
   },
   {
-   "name": "STATS_Directive_Matches_Won",
+   "name": "STATS_Multiqueue_Matches_Won",
    "stat": 87,
    "update": 1,
    "display": 1
@@ -876,6 +954,12 @@
    "stat": 85,
    "update": 1,
    "display": 1
+  },
+  {
+   "name": "STATS_Escalation_Quick_Victory",
+   "stat": null,
+   "update": 1,
+   "display": 0
   },
   {
    "name": "STATS_Divider",
@@ -900,6 +984,18 @@
    "stat": 83,
    "update": 1,
    "display": 1
+  },
+  {
+   "name": "STATS_Interdiction_MVP_Count",
+   "stat": null,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Escalation_MVP_Count",
+   "stat": null,
+   "update": 1,
+   "display": 0
   },
   {
    "name": "STATS_Squad_MVP",
@@ -938,14 +1034,32 @@
    "display": 1
   },
   {
-   "name": "STATS_Directive_Bonus",
+   "name": "STATS_Queue_Bonus",
    "stat": 6,
-   "update": 1,
-   "display": 1
+   "update": 0,
+   "display": 0
   },
   {
    "name": "STATS_Veteran_Level_Bonus",
    "stat": 9,
+   "update": 1,
+   "display": 0
+  },
+  {
+   "name": "STATS_Happy_Hour_Bonus",
+   "stat": null,
+   "update": 0,
+   "display": 0
+  },
+  {
+   "name": "STATS_Total_Awarded_Cash",
+   "stat": null,
+   "update": 1,
+   "display": 1
+  },
+  {
+   "name": "STATS_MultiQueue_Bonus",
+   "stat": null,
    "update": 0,
    "display": 0
   },
@@ -979,32 +1093,42 @@
    "name": "MEDALS_Grim_Reaper",
    "description": "MEDALS_Grim_Reaper_DES",
    "stat": 10,
-   "value": 2000
+   "statName": "kCharStatEnemiesKilled",
+   "value": 2000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Purple_Heart",
    "description": "MEDALS_Purple_Heart_DES",
    "stat": 12,
-   "value": 1000
+   "statName": "kCharStatDeaths",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Vanguard",
    "description": "MEDALS_Vanguard_DES",
    "stat": 39,
-   "value": 100
+   "statName": "kCharStatPrimaryObjectivesCompleted",
+   "value": 100,
+   "cashAward": 0
   },
   null,
   {
    "name": "MEDALS_Mr._Badwrench",
    "description": "MEDALS_Mr._Badwrench_DES",
    "stat": 18,
-   "value": 500
+   "statName": "kCharStatEnemyVehiclesDestroyed",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Butterfinger",
    "description": "MEDALS_Butterfinger_DES",
    "stat": 13,
-   "value": 100
+   "statName": "kCharStatSuicides",
+   "value": 50,
+   "cashAward": 0
   },
   null,
   null,
@@ -1014,56 +1138,74 @@
    "name": "MEDALS_Bunker_Buster",
    "description": "MEDALS_Bunker_Buster_DES",
    "stat": 42,
-   "value": 200
+   "statName": "kCharStatDefensiveEmplacementsDestroyed",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Gold_Field_Engineer",
    "description": "MEDALS_Gold_Field_Engineer_DES",
    "stat": 43,
-   "value": 200
+   "statName": "kCharStatDefensiveEmplacementsRepaired",
+   "value": 25,
+   "cashAward": 0
   },
   null,
   {
    "name": "MEDALS_Silver_Field_Engineer",
    "description": "MEDALS_Silver_Field_Engineer_DES",
    "stat": 45,
-   "value": 100
+   "statName": "kCharStatBridgesRepaired",
+   "value": 10,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Wrecking_Crew",
    "description": "MEDALS_Wrecking_Crew_DES",
    "stat": 46,
-   "value": 200
+   "statName": "kCharStatFortificationsDestroyed",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Bronze_Field_Engineer",
    "description": "MEDALS_Bronze_Field_Engineer_DES",
    "stat": 47,
-   "value": 200
+   "statName": "kCharStatFortificationsRepaired",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Party_Crasher",
    "description": "MEDALS_Party_Crasher_DES",
    "stat": 48,
-   "value": 200
+   "statName": "kCharStatGatesDestroyed",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Gate_Keeper",
    "description": "MEDALS_Gate_Keeper_DES",
    "stat": 49,
-   "value": 200
+   "statName": "kCharStatGatesRepaired",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Mortar_Demolition",
    "description": "MEDALS_Mortar_Demolition_DES",
    "stat": 50,
-   "value": 200
+   "statName": "kCharStatMortarsDestroyed",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Mortar_Support",
    "description": "MEDALS_Mortar_Support_DES",
    "stat": 51,
-   "value": 200
+   "statName": "kCharStatMortarsRepaired",
+   "value": 25,
+   "cashAward": 0
   },
   null,
   null,
@@ -1073,267 +1215,419 @@
    "name": "MEDALS_Total_Blackout",
    "description": "MEDALS_Total_Blackout_DES",
    "stat": 52,
-   "value": 200
+   "statName": "kCharStatSensorNetworksDestroyed",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Network_Support",
    "description": "MEDALS_Network_Support_DES",
    "stat": 53,
-   "value": 200
+   "statName": "kCharStatSensorNetworksRepaired",
+   "value": 25,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Marauder",
    "description": "MEDALS_Marauder_DES",
    "stat": 60,
-   "value": 500
+   "statName": "kCharStatChargesPlanted",
+   "value": 200,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Bomb_Squad",
    "description": "MEDALS_Bomb_Squad_DES",
    "stat": 62,
-   "value": 250
+   "statName": "kCharStatChargesDefused",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Master_Engineer",
    "description": "MEDALS_Master_Engineer_DES",
    "stat": 35,
-   "value": 10000
+   "statName": "kCharStatRepairUnits",
+   "value": 10000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Silver_Cross",
    "description": "MEDALS_Silver_Cross_DES",
    "stat": 32,
-   "value": 10000
+   "statName": "kCharStatAmountHealedOther",
+   "value": 10000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Leader_of_Men",
    "description": "MEDALS_Leader_of_Men_DES",
    "stat": 7,
-   "value": 1000
+   "statName": "kCharStatLeadershipPoints",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Purple_Sidekick",
    "description": "MEDALS_Purple_Sidekick_DES",
    "stat": 11,
-   "value": 2000
+   "statName": "kCharStatAssists",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Streaker",
    "description": "MEDALS_Streaker_DES",
    "stat": 15,
-   "value": 15
+   "statName": "kCharStatKillStreakMax",
+   "value": 15,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Longshot",
    "description": "MEDALS_Longshot_DES",
    "stat": 16,
-   "value": 50
+   "statName": "kCharStatLongDistanceKills",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Skeet_Practice",
    "description": "MEDALS_Skeet_Practice_DES",
    "stat": 17,
-   "value": 100
+   "statName": "kCharStatParatroopersKilled",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Silver_Bullet",
    "description": "MEDALS_Silver_Bullet_DES",
    "stat": 22,
-   "value": 1000
+   "statName": "kCharStatHeadshotKills",
+   "value": 1000,
+   "cashAward": 0
   },
   null,
   {
    "name": "MEDALS_Golden_Cross",
    "description": "MEDALS_Golden_Cross_DES",
    "stat": 34,
-   "value": 500
+   "statName": "kCharStatResuscitations",
+   "value": 500,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Combat_Mechanic",
    "description": "MEDALS_Combat_Mechanic_DES",
    "stat": 36,
-   "value": 100
+   "statName": "kCharStatVehiclesRepaired",
+   "value": 25,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_AAA_Demolition",
    "description": "MEDALS_AAA_Demolition_DES",
    "stat": 54,
-   "value": 200
+   "statName": "kCharStatAntiAircraftDestroyed",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_AAA_Support",
    "description": "MEDALS_AAA_Support_DES",
    "stat": 55,
-   "value": 200
+   "statName": "kCharStatAntiAircraftRepaired",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Vehicle_Support",
    "description": "MEDALS_Vehicle_Support_DES",
    "stat": 57,
-   "value": 200
+   "statName": "kCharStatMotorPoolsRepaired",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Bad_Commute",
    "description": "MEDALS_Bad_Commute_DES",
    "stat": 56,
-   "value": 200
+   "statName": "kCharStatMotorPoolsDestroyed",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Assault_Master_Specialist",
    "description": "MEDALS_Assault_Master_Specialist_DES",
    "stat": 107,
-   "value": 1000
+   "statName": "kCharStatAssaultRifleKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Master_Fragger",
    "description": "MEDALS_Master_Fragger_DES",
    "stat": 108,
-   "value": 500
+   "statName": "kCharStatGrenadeKills",
+   "value": 500,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Melee_Master_Specialist",
    "description": "MEDALS_Melee_Master_Specialist_DES",
    "stat": 110,
-   "value": 1000
+   "statName": "kCharStatKnifeKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Machine_Gun_Master_Specialist",
    "description": "MEDALS_Machine_Gun_Master_Specialist_DES",
    "stat": 111,
-   "value": 1000
+   "statName": "kCharStatMachineGunKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Miners",
    "description": "MEDALS_Miners_DES",
    "stat": 63,
-   "value": 1000
+   "statName": "kCharStatMinesDeployed",
+   "value": 100,
+   "cashAward": 0
   },
   null,
   {
    "name": "MEDALS_Launcher_Master_Specialist",
    "description": "MEDALS_Launcher_Master_Specialist_DES",
    "stat": 115,
-   "value": 250
+   "statName": "kCharStatRocketLauncherKills",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Shotgun_Master_Specialist",
    "description": "MEDALS_Shotgun_Master_Specialist_DES",
    "stat": 116,
-   "value": 1000
+   "statName": "kCharStatShotgunKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Sidearm_Master_Specialist",
    "description": "MEDALS_Sidearm_Master_Specialist_DES",
    "stat": 117,
-   "value": 1000
+   "statName": "kCharStatSideArmKills",
+   "value": 250,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Sniper_Master_Specialist",
    "description": "MEDALS_Sniper_Master_Specialist_DES",
    "stat": 118,
-   "value": 1000
+   "statName": "kCharStatSniperRifleKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_SMG_Master_Specialist",
    "description": "MEDALS_SMG_Master_Specialist_DES",
    "stat": 119,
-   "value": 1000
+   "statName": "kCharStatSubMachineGunKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Armchair_General",
    "description": "MEDALS_Armchair_General_DES",
    "stat": 120,
-   "value": 1000
+   "statName": "kCharStatTurretGunKills",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Rocket_Man",
    "description": "MEDALS_Rocket_Man_DES",
    "stat": 121,
-   "value": 1000
+   "statName": "kCharStatTurretRocketKills",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Road_Rage",
    "description": "MEDALS_Road_Rage_DES",
    "stat": 122,
-   "value": 250
+   "statName": "kCharStatVehicleKills",
+   "value": 250,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Grizzled_Veteran",
    "description": "MEDALS_Grizzled_Veteran_DES",
    "stat": 66,
-   "value": 100
+   "statName": "kCharStatBattlesCompleted",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Thors_Hammer",
    "description": "MEDALS_Thors_Hammer_DES",
    "stat": 67,
-   "value": 100
+   "statName": "kCharStatWinsAsAttacker",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Athenas_Shield",
    "description": "MEDALS_Athenas_Shield_DES",
    "stat": 68,
-   "value": 100
+   "statName": "kCharStatWinsAsDefender",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Golden_Gallipolli",
    "description": "MEDALS_Golden_Gallipolli_DES",
    "stat": 69,
-   "value": 100
+   "statName": "kCharStatLossesAsAttacker",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_The_Alamo",
    "description": "MEDALS_The_Alamo_DES",
    "stat": 70,
-   "value": 100
+   "statName": "kCharStatLossesAsDefender",
+   "value": 50,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Elite_Trooper",
    "description": "MEDALS_Elite_Trooper_DES",
    "stat": 71,
-   "value": 100
+   "statName": "kCharStatMajorVictories",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Gold_Command",
    "description": "MEDALS_Gold_Command_DES",
    "stat": 75,
-   "value": 100
+   "statName": "kCharStatWinsAsSquadLeader",
+   "value": 100,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Gold_MVP",
    "description": "MEDALS_Gold_MVP_DES",
    "stat": 81,
-   "value": 25
+   "statName": "kCharStatFirstPlaceMVP",
+   "value": 25,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Silver_MVP",
    "description": "MEDALS_Silver_MVP_DES",
    "stat": 82,
-   "value": 25
+   "statName": "kCharStatSecondPlaceMVP",
+   "value": 25,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Bronze_MVP",
    "description": "MEDALS_Bronze_MVP_DES",
    "stat": 83,
-   "value": 25
+   "statName": "kCharStatThirdPlaceMVP",
+   "value": 25,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Top_Squad",
    "description": "MEDALS_Top_Squad_DES",
    "stat": 84,
-   "value": 25
+   "statName": "kCharStatSquadMVP",
+   "value": 25,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_The_Comeback_Kid",
    "description": "MEDALS_The_Comeback_Kid_DES",
    "stat": 85,
-   "value": 1000
+   "statName": "kCharStatSpawnCount",
+   "value": 1000,
+   "cashAward": 0
   },
   {
    "name": "MEDALS_Screaming_Eagle",
    "description": "MEDALS_Screaming_Eagle_DES",
    "stat": 86,
-   "value": 500
+   "statName": "kCharStatCombatDrops",
+   "value": 500,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_Roadside_Assistance",
+   "description": "MEDALS_Roadside_Assistance_DES",
+   "stat": null,
+   "statName": "kCharStatInterdictionObjectivesSecured",
+   "value": 10,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_Landscape_Architect",
+   "description": "MEDALS_Landscape_Architect_DES",
+   "stat": 123,
+   "statName": "kCharStatVehicleWeaponKills",
+   "value": 50,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_EOD",
+   "description": "MEDALS_EOD_DES",
+   "stat": 64,
+   "statName": "kCharStatMinesDisarmed",
+   "value": 20,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_Designated_Driver",
+   "description": "MEDALS_Designated_Driver_DES",
+   "stat": null,
+   "statName": "kCharStatInterdictionMVP",
+   "value": 5,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_Power_Monger",
+   "description": "MEDALS_Power_Monger_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationPrimaryObjectiveSecured",
+   "value": 10,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_Against_All_Enemies",
+   "description": "MEDALS_Against_All_Enemies_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationEFKRibbons",
+   "value": 10,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_La_Vitesse",
+   "description": "MEDALS_La_Vitesse_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationQuickVictory",
+   "value": 3,
+   "cashAward": 0
+  },
+  {
+   "name": "MEDALS_Energy_Czar",
+   "description": "MEDALS_Energy_Czar_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationMVP",
+   "value": 5,
+   "cashAward": 0
   }
  ],
  "ribbons": [
@@ -1341,13 +1635,17 @@
    "name": "RIBBONS_Grim_Reaper",
    "description": "RIBBONS_Grim_Reaper_DES",
    "stat": 10,
-   "value": 35
+   "statName": "kCharStatEnemiesKilled",
+   "value": 35,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Purple_Heart",
    "description": "RIBBONS_Purple_Heart_DES",
    "stat": 12,
-   "value": 30
+   "statName": "kCharStatDeaths",
+   "value": 30,
+   "cashAward": 10
   },
   null,
   null,
@@ -1355,13 +1653,17 @@
    "name": "RIBBONS_Mr._Badwrench",
    "description": "RIBBONS_Mr._Badwrench_DES",
    "stat": 18,
-   "value": 5
+   "statName": "kCharStatEnemyVehiclesDestroyed",
+   "value": 5,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Butterfinger",
    "description": "RIBBONS_Butterfinger_DES",
    "stat": 13,
-   "value": 5
+   "statName": "kCharStatSuicides",
+   "value": 2,
+   "cashAward": 5
   },
   null,
   null,
@@ -1371,56 +1673,74 @@
    "name": "RIBBONS_Bunker_Buster",
    "description": "RIBBONS_Bunker_Buster_DES",
    "stat": 42,
-   "value": 3
+   "statName": "kCharStatDefensiveEmplacementsDestroyed",
+   "value": 2,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Gold_Field_Engineer",
    "description": "RIBBONS_Gold_Field_Engineer_DES",
    "stat": 43,
-   "value": 3
+   "statName": "kCharStatDefensiveEmplacementsRepaired",
+   "value": 2,
+   "cashAward": 100
   },
   null,
   {
    "name": "RIBBONS_Silver_Field_Engineer",
    "description": "RIBBONS_Silver_Field_Engineer_DES",
    "stat": 45,
-   "value": 3
+   "statName": "kCharStatBridgesRepaired",
+   "value": 1,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Wrecking_Crew",
    "description": "RIBBONS_Wrecking_Crew_DES",
    "stat": 46,
-   "value": 3
+   "statName": "kCharStatFortificationsDestroyed",
+   "value": 3,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Bronze_Field_Engineer",
    "description": "RIBBONS_Bronze_Field_Engineer_DES",
    "stat": 47,
-   "value": 3
+   "statName": "kCharStatFortificationsRepaired",
+   "value": 2,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Party_Crasher",
    "description": "RIBBONS_Party_Crasher_DES",
    "stat": 48,
-   "value": 3
+   "statName": "kCharStatGatesDestroyed",
+   "value": 3,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Gate_Keeper",
    "description": "RIBBONS_Gate_Keeper_DES",
    "stat": 49,
-   "value": 3
+   "statName": "kCharStatGatesRepaired",
+   "value": 2,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Mortar_Demolition",
    "description": "RIBBONS_Mortar_Demolition_DES",
    "stat": 50,
-   "value": 3
+   "statName": "kCharStatMortarsDestroyed",
+   "value": 2,
+   "cashAward": 250
   },
   {
    "name": "RIBBONS_Mortar_Support",
    "description": "RIBBONS_Mortar_Support_DES",
    "stat": 51,
-   "value": 3
+   "statName": "kCharStatMortarsRepaired",
+   "value": 2,
+   "cashAward": 250
   },
   null,
   null,
@@ -1430,168 +1750,284 @@
    "name": "RIBBONS_Total_Blackout",
    "description": "RIBBONS_Total_Blackout_DES",
    "stat": 52,
-   "value": 3
+   "statName": "kCharStatSensorNetworksDestroyed",
+   "value": 2,
+   "cashAward": 200
   },
   {
    "name": "RIBBONS_Network_Support",
    "description": "RIBBONS_Network_Support_DES",
    "stat": 53,
-   "value": 3
+   "statName": "kCharStatSensorNetworksRepaired",
+   "value": 2,
+   "cashAward": 200
   },
   {
    "name": "RIBBONS_Marauder",
    "description": "RIBBONS_Marauder_DES",
    "stat": 60,
-   "value": 10
+   "statName": "kCharStatChargesPlanted",
+   "value": 3,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Bomb_Squad",
    "description": "RIBBONS_Bomb_Squad_DES",
    "stat": 62,
-   "value": 5
+   "statName": "kCharStatChargesDefused",
+   "value": 3,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Master_Engineer",
    "description": "RIBBONS_Master_Engineer_DES",
    "stat": 35,
-   "value": 250
+   "statName": "kCharStatRepairUnits",
+   "value": 250,
+   "cashAward": 125
   },
   {
    "name": "RIBBONS_Combat_Medic",
    "description": "RIBBONS_Combat_Medic_DES",
    "stat": 32,
-   "value": 250
+   "statName": "kCharStatAmountHealedOther",
+   "value": 250,
+   "cashAward": 75
   },
   {
    "name": "RIBBONS_Purple_Sidekick",
    "description": "RIBBONS_Purple_Sidekick_DES",
    "stat": 11,
-   "value": 15
+   "statName": "kCharStatAssists",
+   "value": 15,
+   "cashAward": 50
   },
   {
    "name": "RIBBONS_Longshot",
    "description": "RIBBONS_Longshot_DES",
    "stat": 16,
-   "value": 3
+   "statName": "kCharStatLongDistanceKills",
+   "value": 3,
+   "cashAward": 50
   },
   {
    "name": "RIBBONS_Silver_Bullet",
    "description": "RIBBONS_Silver_Bullet_DES",
    "stat": 22,
-   "value": 10
+   "statName": "kCharStatHeadshotKills",
+   "value": 10,
+   "cashAward": 100
   },
   null,
   {
    "name": "RIBBONS_Golden_Cross",
    "description": "RIBBONS_Golden_Cross_DES",
    "stat": 34,
-   "value": 15
+   "statName": "kCharStatResuscitations",
+   "value": 15,
+   "cashAward": 175
   },
   {
    "name": "RIBBONS_Combat_Mechanic",
    "description": "RIBBONS_Combat_Mechanic_DES",
    "stat": 36,
-   "value": 5
+   "statName": "kCharStatVehiclesRepaired",
+   "value": 2,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_AAA_Demolition",
    "description": "RIBBONS_AAA_Demolition_DES",
    "stat": 54,
-   "value": 3
+   "statName": "kCharStatAntiAircraftDestroyed",
+   "value": 1,
+   "cashAward": 250
   },
   {
    "name": "RIBBONS_AAA_Support",
    "description": "RIBBONS_AAA_Support_DES",
    "stat": 55,
-   "value": 3
+   "statName": "kCharStatAntiAircraftRepaired",
+   "value": 1,
+   "cashAward": 250
   },
   {
    "name": "RIBBONS_Combat_Assault",
    "description": "RIBBONS_Combat_Assault_DES",
    "stat": 107,
-   "value": 30
+   "statName": "kCharStatAssaultRifleKills",
+   "value": 25,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Combat_Fragger",
    "description": "RIBBONS_Combat_Fragger_DES",
    "stat": 108,
-   "value": 10
+   "statName": "kCharStatGrenadeKills",
+   "value": 10,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Combat_Melee",
    "description": "RIBBONS_Combat_Melee_DES",
    "stat": 110,
-   "value": 15
+   "statName": "kCharStatKnifeKills",
+   "value": 15,
+   "cashAward": 175
   },
   {
    "name": "RIBBONS_Combat_Machine_Gun",
    "description": "RIBBONS_Combat_Machine_Gun_DES",
    "stat": 111,
-   "value": 30
+   "statName": "kCharStatMachineGunKills",
+   "value": 25,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Miners",
    "description": "RIBBONS_Miners_DES",
    "stat": 63,
-   "value": 30
+   "statName": "kCharStatMinesDeployed",
+   "value": 10,
+   "cashAward": 10
   },
   null,
   {
    "name": "RIBBONS_Combat_Launcher",
    "description": "RIBBONS_Combat_Launcher_DES",
    "stat": 115,
-   "value": 5
+   "statName": "kCharStatRocketLauncherKills",
+   "value": 5,
+   "cashAward": 125
   },
   {
    "name": "RIBBONS_Combat_Shotgun",
    "description": "RIBBONS_Combat_Shotgun_DES",
    "stat": 116,
-   "value": 30
+   "statName": "kCharStatShotgunKills",
+   "value": 25,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Combat_Sidearm",
    "description": "RIBBONS_Combat_Sidearm_DES",
    "stat": 117,
-   "value": 30
+   "statName": "kCharStatSideArmKills",
+   "value": 10,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Combat_Sniper",
    "description": "RIBBONS_Combat_Sniper_DES",
    "stat": 118,
-   "value": 30
+   "statName": "kCharStatSniperRifleKills",
+   "value": 25,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Combat_SMG",
    "description": "RIBBONS_Combat_SMG_DES",
    "stat": 119,
-   "value": 30
+   "statName": "kCharStatSubMachineGunKills",
+   "value": 25,
+   "cashAward": 150
   },
   {
    "name": "RIBBONS_Armchair_General",
    "description": "RIBBONS_Armchair_General_DES",
    "stat": 120,
-   "value": 30
+   "statName": "kCharStatTurretGunKills",
+   "value": 30,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Rocket_Man",
    "description": "RIBBONS_Rocket_Man_DES",
    "stat": 121,
-   "value": 5
+   "statName": "kCharStatTurretRocketKills",
+   "value": 3,
+   "cashAward": 100
   },
   {
    "name": "RIBBONS_Road_Rage",
    "description": "RIBBONS_Road_Rage_DES",
    "stat": 122,
-   "value": 5
+   "statName": "kCharStatVehicleKills",
+   "value": 5,
+   "cashAward": 200
   },
   {
    "name": "RIBBONS_Screaming_Eagle",
    "description": "RIBBONS_Screaming_Eagle_DES",
    "stat": 86,
-   "value": 15
+   "statName": "kCharStatCombatDrops",
+   "value": 15,
+   "cashAward": 10
   },
-  null,
-  null
+  {
+   "name": "RIBBONS_Jump_Start",
+   "description": "RIBBONS_Jump_Start_DES",
+   "stat": null,
+   "statName": "kCharStatInterdictionObjectivesSecured",
+   "value": 2,
+   "cashAward": 150
+  },
+  {
+   "name": "RIBBONS_Mowing_the_Grass",
+   "description": "RIBBONS_Mowing_the_Grass_DES",
+   "stat": 123,
+   "statName": "kCharStatVehicleWeaponKills",
+   "value": 10,
+   "cashAward": 75
+  },
+  {
+   "name": "RIBBONS_Dashed_Hopes",
+   "description": "RIBBONS_Dashed_Hopes_DES",
+   "stat": 64,
+   "statName": "kCharStatMinesDisarmed",
+   "value": 2,
+   "cashAward": 150
+  },
+  {
+   "name": "RIBBONS_Cannonball_Rally",
+   "description": "RIBBONS_Cannonball_Rally_DES",
+   "stat": null,
+   "statName": "kCharStatInterdictionMVP",
+   "value": 1,
+   "cashAward": 275
+  },
+  {
+   "name": "RIBBONS_Power_Surge",
+   "description": "RIBBONS_Power_Surge_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationPrimaryObjectiveSecured",
+   "value": 3,
+   "cashAward": 125
+  },
+  {
+   "name": "RIBBONS_Indiscriminate_Fire",
+   "description": "RIBBONS_Indiscriminate_Fire_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationEnemyFactionKiller",
+   "value": 10,
+   "cashAward": 200
+  },
+  {
+   "name": "RIBBONS_Pop_Quiz_Hotshot",
+   "description": "RIBBONS_Pop_Quiz_Hotshot_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationQuickVictory",
+   "value": 1,
+   "cashAward": 125
+  },
+  {
+   "name": "RIBBONS_Going_Green",
+   "description": "RIBBONS_Going_Green_DES",
+   "stat": null,
+   "statName": "kCharStatEscalationMVP",
+   "value": 1,
+   "cashAward": 275
+  }
  ],
  "trophiesEnabled": true,
  "trophies": [
@@ -2116,6 +2552,72 @@
      "Value": 60
     }
    ]
+  },
+  {
+   "id": 38,
+   "tests": [
+    {
+     "Type": 4,
+     "Award": 70,
+     "Op": 1,
+     "Value": 1
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "tests": [
+    {
+     "Type": 4,
+     "Award": 73,
+     "Op": 1,
+     "Value": 1
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "tests": [
+    {
+     "Type": 2,
+     "Stat": "kCharStatInterdictionObjectivesSecured",
+     "Op": 2,
+     "Value": 3
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "tests": [
+    {
+     "Type": 4,
+     "Award": 75,
+     "Op": 1,
+     "Value": 1
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "tests": [
+    {
+     "Type": 2,
+     "Stat": "kCharStatEscalationPrimaryObjectiveDesecured",
+     "Op": 2,
+     "Value": 1
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "tests": [
+    {
+     "Type": 4,
+     "Award": 74,
+     "Op": 1,
+     "Value": 1
+    }
+   ]
   }
  ],
  "contractBonuses": [
@@ -2145,6 +2647,29 @@
   [
    [
     {
+     "name": "SHADOW_WAR_EXPERIENCE_POINTS",
+     "modifier": 1,
+     "value": 0.05
+    }
+   ],
+   [
+    {
+     "name": "SHADOW_WAR_EXPERIENCE_POINTS",
+     "modifier": 1,
+     "value": 0.05
+    }
+   ],
+   [
+    {
+     "name": "SHADOW_WAR_EXPERIENCE_POINTS",
+     "modifier": 1,
+     "value": 0.05
+    }
+   ]
+  ],
+  [
+   [
+    {
      "name": "CONTRACT_BONUS_LARGER_LEADERSHIP_AURA",
      "modifier": 4,
      "value": 0.05
@@ -2184,6 +2709,29 @@
     {
      "name": "CONTRACT_BONUS_FASTER_TACTICAL_STRIKES",
      "modifier": 2,
+     "value": -0.05
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "name": "CONTRACT_BONUS_FASTER_TACTICAL_STRIKES",
+     "modifier": 3,
+     "value": -0.05
+    }
+   ],
+   [
+    {
+     "name": "CONTRACT_BONUS_FASTER_TACTICAL_STRIKES",
+     "modifier": 3,
+     "value": -0.05
+    }
+   ],
+   [
+    {
+     "name": "CONTRACT_BONUS_FASTER_TACTICAL_STRIKES",
+     "modifier": 3,
      "value": -0.05
     }
    ]

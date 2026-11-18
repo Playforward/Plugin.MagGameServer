@@ -57,9 +57,14 @@ public static class MagMatchmaker
     /// <param name="hostable">Whether the server can run a level.</param>
     /// <param name="gamesOn">How many games are running on a level.</param>
     /// <param name="random">Picks the map for Random selection.</param>
+    /// <param name="botsFill">
+    /// Bots will fill whatever seats people leave (the server's Bots setting):
+    /// then one PMC with the minimum waiting needn't wait for a second PMC in
+    /// a two-PMC mode, it plays a PMC of bots (<see cref="AgainstBots"/>).
+    /// </param>
     /// <returns>The next game to start, or null if the queue can't form one.</returns>
     public static GamePlan? NextGame(GameTypeRules rules, IReadOnlyList<QueuedPlayer> waiting, int minPlayers,
-        Func<string, bool> hostable, Func<string, int> gamesOn, Random random)
+        Func<string, bool> hostable, Func<string, int> gamesOn, Random random, bool botsFill = false)
     {
         List<GameLevelData> levels = [.. rules.Levels.Where(l => hostable(l.Level))];
         if (levels.Count == 0)
@@ -93,7 +98,7 @@ public static class MagMatchmaker
             }
         }
         if (pairs.Count == 0)
-            return null;
+            return botsFill ? AgainstBots(rules, levels, byFaction, alone, ownedMaps, gamesOn, random) : null;
 
         (int attackingFaction, int defendingFaction) = pairs
             .OrderBy(c => c.Attacker == c.Defender)             // two PMCs before one against itself
@@ -120,6 +125,37 @@ public static class MagMatchmaker
         MapSelection.Random => levels[random.Next(levels.Count)],
         _ => levels.OrderBy(l => gamesOn(l.Level)).First(),
     };
+
+    /// <summary>The PMCs, by FactionType (Valor 0, Raven 1, SVER 2).</summary>
+    private static readonly int[] AllFactions = [0, 1, 2];
+
+    /// <summary>
+    /// A game for one PMC with no other PMC waiting, against a PMC of bots:
+    /// the longest-waiting PMC with the minimum, on a side drawn at random
+    /// (with owned maps, a side the level allows), against another PMC with
+    /// nobody in it. Asked for by the owner (2026-11-17): every mode playable
+    /// by one person.
+    /// </summary>
+    private static GamePlan? AgainstBots(GameTypeRules rules, List<GameLevelData> levels, Dictionary<int, List<QueuedPlayer>> byFaction, int alone,
+        bool ownedMaps, Func<string, int> gamesOn, Random random)
+    {
+        (int faction, List<QueuedPlayer> people) = byFaction.Where(f => f.Value.Count >= alone).OrderBy(f => f.Value[0].Since).FirstOrDefault();
+        if (people is null)
+            return null;
+        List<(int Attacker, int Defender)> options = [];
+        foreach (int other in AllFactions.Where(f => f != faction))
+        {
+            foreach ((int attacker, int defender) in new[] { (faction, other), (other, faction) })
+                if (!ownedMaps || levels.Any(l => l.OwningFaction == defender))
+                    options.Add((attacker, defender));
+        }
+        if (options.Count == 0)
+            return null;
+        (int attacking, int defending) = options[random.Next(options.Count)];
+        List<QueuedPlayer> players = [.. people.Take(rules.MaxPlayersPerTeam)];
+        return new GamePlan(PickLevel(rules, levels, defending, gamesOn, random), attacking, defending,
+            attacking == faction ? players : [], defending == faction ? players : []);
+    }
 
     /// <summary>A game of all three PMCs (see the remarks).</summary>
     private static GamePlan? NextThreeWay(GameTypeRules rules, List<GameLevelData> levels, IReadOnlyList<QueuedPlayer> waiting, int minPlayers,

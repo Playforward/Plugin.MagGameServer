@@ -1,0 +1,291 @@
+using System.Net;
+using BotBrain.Core;
+using BotBrain.Maps;
+using Plugin.MagGameServer.Protocol;
+using Plugin.Medius.Extensions.Mag;
+
+namespace Plugin.MagGameServer.Battle;
+
+/// <summary>
+/// Bots in a game: what the game server does for <see cref="BotGame"/>.
+/// A bot is a seat like a player's (<see cref="MagReservation.IsBot"/>) with
+/// no connection: its character is created, spawned, hurt and killed by the
+/// same code as anyone's, and shown to the people in the game the same way
+/// another player is.
+/// </summary>
+public sealed partial class MagGameComponent
+{
+    /// <summary>How many bots at most go in one update to a client (about 14 bytes each).</summary>
+    private const int BotsPerUpdate = 16;
+
+    private readonly Dictionary<uint, BotGame> _botGames = [];
+    /// <summary>Map packages loaded, by folder and level. Concurrent: the in-process brain looks here from its own thread (<see cref="LoadedMaps"/>).</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, GridMap?> _botMaps = new();
+    private BrainServer? _brain;
+    private readonly BrainOptions _brainOptions = new() { Seed = (ulong)Environment.TickCount64 };
+    private int _brainPort;
+    private uint _botsRetryAt;
+
+    internal uint Now => server.Now;
+    internal CharacterFields BotFieldLayout => fieldsLayout;
+    internal int BotStateBasic => data.PlayerStates.Basic;
+    internal int BotStateSprint => data.PlayerStates.IdOf("Sprint");
+    internal bool BotShowWeapons => settings.Bots.ShowWeapons;
+
+    /// <summary>The game's objectives as the brain is to see them (<see cref="BotObjectives"/>).</summary>
+    internal BotObjectives BotObjectivesFor(MagGame game) => new(game.GameType, game.ObjectivesWith(objectiveStates), objectiveStates);
+
+    /// <summary>
+    /// A bot holding interact at an objective: starts what a person's
+    /// NetMessageObjectiveMessage would (<see cref="Objective"/>), activate if
+    /// it may, else deactivate (undo the other side's hold, retake an uplink),
+    /// under the same checks. False when it may do neither.
+    /// </summary>
+    internal bool BotWork(MagReservation bot, ObjectiveRun run)
+    {
+        bool activate;
+        lock (run)
+        {
+            if (WhyNotActivate(bot, run) is null)
+                activate = true;
+            else if (WhyNotDeactivate(bot, run) is null)
+                activate = false;
+            else
+                return false;
+            if (!run.Start(activate, objectiveStates, bot.CharacterIndex, server.Now))
+                return false;
+        }
+        Log.Information("{Tag}: bot {Account} starts to {Step} {Objective}", Tag, bot.AccountName, activate ? "activate" : "deactivate", run.Info);
+        Changed(bot.Game, run, bot.AccountName);
+        return true;
+    }
+
+    /// <summary>A bot let go of interact, walked off or died: its step ends as a person's release does.</summary>
+    internal void BotLetGo(MagReservation bot, ObjectiveRun run)
+    {
+        bool released;
+        lock (run)
+            released = run.Actor == bot.CharacterIndex && run.Abandon(objectiveStates, server.Now);
+        if (released)
+            Changed(bot.Game, run, bot.AccountName);
+    }
+
+    /// <summary>
+    /// Run with the spawn waves: gives bots to games that have a person in
+    /// them (from the moment they connect, so the bots are there while they
+    /// load) and a map package for their level, and takes them away once the
+    /// last person has left. Each team is filled to <see cref="MagBotSettings.FillPerTeam"/>,
+    /// or to the game type's team size with <see cref="MagBotSettings.FillToTeamSize"/>;
+    /// BotGame keeps it there as people come and go.
+    /// </summary>
+    private void RunBots()
+    {
+        MagBotSettings bots = settings.Bots;
+        try
+        {
+            lock (_botGames)
+            {
+                IReadOnlyList<MagGame> games = server.Games;
+                foreach ((uint id, BotGame running) in _botGames.ToList())
+                {
+                    bool people = running.Game.Seats.Any(s => !s.IsBot && s.Connection is not null);
+                    if (bots.Enabled && people && running.Running && games.Contains(running.Game))
+                        continue;
+                    Log.Information("{Tag}: game {Game}: taking its {Count} bots out ({Why})", Tag, id, running.Count,
+                        !people ? "nobody left to play with" : !running.Running ? "they stopped" : "bots are off");
+                    running.Dispose();
+                    _botGames.Remove(id);
+                }
+                if (!bots.Enabled || unchecked((int)(server.Now - _botsRetryAt)) < 0)
+                    return;
+                foreach (MagGame game in games)
+                {
+                    if (game.Ended || _botGames.ContainsKey(game.Id) || !game.Seats.Any(s => !s.IsBot && s.Connection is not null))
+                        continue;
+                    if (MapFor(game.Level, bots) is not { } map)
+                        continue;
+                    (string host, int port) = BrainAddress(bots);
+                    BotGame started = new(this, game, map);
+                    int fill = bots.FillToTeamSize ? game.Rules.MaxPlayersPerTeam : Math.Min(bots.FillPerTeam, game.Rules.MaxPlayersPerTeam);
+                    if (started.Start(host, port, fill, version))
+                        _botGames[game.Id] = started;
+                    else
+                        _botsRetryAt = server.Now + 5000;
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            Log.Error(exception, "{Tag}: bots failed", Tag);
+            _botsRetryAt = server.Now + 5000;
+        }
+    }
+
+    /// <summary>The level's map package: the newest <c>&lt;level&gt;-*.bbmap</c> in the map folder, or null (said once) if there is none.</summary>
+    private GridMap? MapFor(string level, MagBotSettings bots)
+    {
+        string folder = Path.GetFullPath(bots.MapDirectory);
+        string key = Path.Combine(folder, level); // by folder too: a changed MapDirectory loads afresh
+        if (_botMaps.TryGetValue(key, out GridMap? known))
+            return known;
+        GridMap? map = null;
+        try
+        {
+            string? file = Directory.Exists(folder)
+                ? Directory.GetFiles(folder, level + "-*.bbmap").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault()
+                : null;
+            if (file is null)
+                Log.Warning("{Tag}: no map package for {Level} in {Folder}; games on it get no bots", Tag, level, folder);
+            else
+            {
+                map = GridMap.Deserialize(File.ReadAllBytes(file));
+                Log.Information("{Tag}: map package {File} loaded for {Level}: {Width} x {Height} cells", Tag, Path.GetFileName(file), level, map.Width, map.Height);
+            }
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            Log.Warning("{Tag}: the map package for {Level} could not be read: {Error}", Tag, level, e.Message);
+        }
+        _botMaps[key] = map;
+        return map;
+    }
+
+    /// <summary>Where the brain is: the configured service, or one started in this process on first use.</summary>
+    private (string Host, int Port) BrainAddress(MagBotSettings bots)
+    {
+        if (!string.IsNullOrEmpty(bots.BrainHost))
+            return (bots.BrainHost, bots.BrainPort);
+        // Read again for every match, so a changed setting applies to the next one.
+        _brainOptions.RecordDirectory = string.IsNullOrWhiteSpace(bots.RecordDirectory) ? null : Path.GetFullPath(bots.RecordDirectory);
+        if (_brain is null)
+        {
+            _brain = new BrainServer(new LoadedMaps(this), _brainOptions);
+            _brain.Log += line => Log.Information("{Tag}: brain: {Line}", Tag, line);
+            _brain.WorldClosed += world => Log.Information("{Tag}: brain: {Report}", Tag, world.Stats.Report(world.AgentCount, BotGame.TickHz));
+            _brainPort = _brain.Start(IPAddress.Loopback, 0);
+            Log.Information("{Tag}: bot brain started in this process on 127.0.0.1:{Port}", Tag, _brainPort);
+        }
+        return ("127.0.0.1", _brainPort);
+    }
+
+    /// <summary>
+    /// The in-process brain's maps: the very packages the bodies loaded
+    /// (<see cref="MapFor"/>), so each is in memory once, else whatever is in
+    /// the map folder as it is set now (not as it was when the brain started).
+    /// </summary>
+    private sealed class LoadedMaps(MagGameComponent host) : IMapStore
+    {
+        public GridMap? Find(string id, string hash)
+        {
+            foreach (GridMap? map in host._botMaps.Values)
+                if (map is not null && map.Id == id && map.Hash() == hash)
+                    return map;
+            return new DirectoryMapStore(Path.GetFullPath(host.settings.Bots.MapDirectory)).Find(id, hash);
+        }
+    }
+
+    private BotGame? BotsOf(MagGame game)
+    {
+        lock (_botGames)
+            return _botGames.GetValueOrDefault(game.Id);
+    }
+
+    /// <summary>
+    /// Seats a bot: a soldier of the team's PMC with the class's default
+    /// kits, in the first squad of its company with room, its character
+    /// created (shown to the others by <see cref="ShowBot"/>).
+    /// </summary>
+    internal MagReservation SeatBot(MagGame game, int team, string name, int number)
+    {
+        MagCharacter soldier = new() { Name = name, Faction = (sbyte)game.FactionOf(team), Id = 100000 + (uint)number };
+        MagReservation seat = new($"bot-{game.Id}-{number}", -(1000 + number), name, game.Id, 0, DateTime.MaxValue, 0)
+        {
+            Game = game,
+            Team = team,
+            Character = soldier,
+            IsBot = true,
+        };
+        game.Hold(seat);
+        game.Seat(seat, settings.Matchmaking.FirstClientIndex);
+        // Squads hold eight (SquadObject.MemberSlots); the level's first platoon has four of them.
+        int first = team * types.SquadsPerCompany, squad = first;
+        IReadOnlyList<MagReservation> seats = game.Seats;
+        while (squad < first + types.SquadsPerPlatoon - 1 && seats.Count(s => !ReferenceEquals(s, seat) && s.SquadIndex == squad && s.Team == team) >= SquadObject.MemberSlots)
+            squad++;
+        seat.SquadIndex = (ushort)squad;
+        seat.Modifiers = MagSkillTable.Embedded(version).Modifiers(soldier.HasSkill, soldier.Faction);
+        seat.EnteredGame = true;
+        seat.EnteredAt = server.Now;
+        seat.CharacterCreated = true;
+        return seat;
+    }
+
+    /// <summary>Creates a bot's squad and character on the client of everyone in the game.</summary>
+    internal void ShowBot(MagReservation bot)
+    {
+        foreach (MagReservation viewer in bot.Game.Seats)
+            if (viewer.Connection is { } connection && viewer.CharacterCreated)
+                Show(viewer, connection, bot);
+    }
+
+    /// <summary>Takes a bot out of its game: its seat, and its character on everyone's client, as when a player leaves.</summary>
+    internal void RemoveBot(MagReservation bot)
+    {
+        bot.Game.Unseat(bot);
+        if (!bot.CharacterCreated)
+            return;
+        ToEveryone(bot.Game, bot.CharacterIndex,
+            fields => CharacterObject.Write(fields, fieldsLayout, new Dictionary<int, Action<FieldWriter>> { [0] = f => f.Bool(false) }), "bot's character deactivated");
+        foreach (MagReservation other in bot.Game.Seats)
+            lock (other.Shown)
+                other.Shown.Remove(bot.CharacterIndex);
+    }
+
+    /// <summary>
+    /// The bots' characters as they moved, to each person who has been shown
+    /// them: what a player's own client sends about its character, relayed.
+    /// </summary>
+    internal void ReplicateBots(MagGame game, IReadOnlyList<(ushort Character, Dictionary<int, Action<FieldWriter>> Fields)> changes)
+    {
+        foreach (MagReservation viewer in game.Seats)
+        {
+            if (viewer.Connection is not { } connection || !viewer.CharacterCreated)
+                continue;
+            List<(ushort Character, Dictionary<int, Action<FieldWriter>> Fields)> shown;
+            lock (viewer.Shown)
+                shown = [.. changes.Where(c => viewer.Shown.Contains(c.Character))];
+            for (int start = 0; start < shown.Count; start += BotsPerUpdate)
+            {
+                FieldUpdateBuilder builder = new(types);
+                foreach ((ushort character, Dictionary<int, Action<FieldWriter>> values) in shown.Skip(start).Take(BotsPerUpdate))
+                    builder.Object(types.Character, character, fields => CharacterObject.Write(fields, fieldsLayout, values));
+                Reply(connection, BuildUpdate(viewer, builder));
+            }
+        }
+    }
+
+    /// <summary>
+    /// A bot's shot hit a character: the bullet of the bot's primary weapon,
+    /// by the rules a player's NetMessageHit goes through (<see cref="Shot"/>).
+    /// </summary>
+    /// <summary>The spread of the gun a bot carries (its first item), or an M4A1's if it is not a gun with a cone.</summary>
+    internal WeaponSpread BotGun(MagReservation bot)
+    {
+        int item = bot.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1;
+        return WeaponSpreadTable.For(settings.Version).Find(data.Items.Find(item)?.Name) ?? WeaponSpread.Rifle;
+    }
+
+    internal void BotShot(MagReservation shooter, MagReservation victim)
+    {
+        if (!victim.Alive)
+            return;
+        int item = shooter.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1;
+        string? ammoId = data.Items.Find(item)?.Details?.Ammo;
+        if (ammoId is null || data.Ammo.FindHitscan(ammoId) is not { Damage: { } damage })
+        {
+            Log.Debug("{Tag}: bot {Bot} carries no gun with bullet damage (item {Item}); its hit on {Victim} is ignored", Tag, shooter.AccountName, item, victim.AccountName);
+            return;
+        }
+        Hurt(victim.Connection, victim, damage.Character * (1 - damage.CharacterArmorReduction) * FriendlyFire(shooter, victim), shooter);
+    }
+}

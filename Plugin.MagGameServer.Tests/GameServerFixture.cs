@@ -10,7 +10,17 @@ namespace Plugin.MagGameServer.Tests;
 /// </summary>
 public sealed class GameServerFixture : LobbyFlowFixture
 {
-    protected override void BeforeStart() => MagGameServerHost.Register(MagGameServerPlugin.Create);
+    /// <summary>The MAG title's settings and battle server, once the lobby has created the game server.</summary>
+    public MagSettings? Settings { get; private set; }
+    public Battle.MagBattleServer? Server { get; private set; }
+
+    protected override void BeforeStart() => MagGameServerHost.Register(context =>
+    {
+        var created = MagGameServerPlugin.Create(context);
+        Settings = context.Settings;
+        Server = (Battle.MagBattleServer)created.Server;
+        return created;
+    });
 
     public override void Dispose()
     {

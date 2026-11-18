@@ -528,8 +528,9 @@ public sealed partial class MagGameComponent
     {
         foreach (MagReservation seat in game.Seats)
         {
-            if (!seat.Alive || seat.Position is not { } position || seat.Connection is not { } connection || VehicleOf(seat) is not null)
+            if (!seat.Alive || seat.Position is not { } position || (seat.Connection is null && !seat.IsBot) || VehicleOf(seat) is not null)
                 continue;
+            ScertConnection? connection = seat.Connection;
             float distance = Vector3.Distance(position, at);
             float damage = toCharacter(distance) * (1 + seat.Modifier("kCharModExplosiveDamageTaken")) * FriendlyFire(by, seat);
             Log.Information("{Tag}: {What} from {Thrower} exploded at {At}, {Distance:0.0} m from {Account}: {Damage:0.#} damage",

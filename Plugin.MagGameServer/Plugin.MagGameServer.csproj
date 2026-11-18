@@ -26,6 +26,15 @@
     <ProjectReference Include="../../Plugin.Medius/Plugin.Medius/Plugin.Medius.csproj" Private="false" />
   </ItemGroup>
 
+  <!-- BotBrain (a sibling folder): the bots' brain and the protocol the game
+       server speaks to it as their body (Battle/BotGame.cs). Its three
+       assemblies are deployed to ServerApp's Dependencies folder. -->
+  <ItemGroup>
+    <ProjectReference Include="../../BotBrain/BotBrain.Protocol/BotBrain.Protocol.csproj" />
+    <ProjectReference Include="../../BotBrain/BotBrain.Maps/BotBrain.Maps.csproj" />
+    <ProjectReference Include="../../BotBrain/BotBrain.Core/BotBrain.Core.csproj" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="Plugin.MagGameServer.Tests" />
   </ItemGroup>
@@ -53,6 +62,8 @@
     <EmbeddedResource Include="Data/v100/mag-player-states.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-player-states.json" />
     <EmbeddedResource Include="Data/v100/mag-objective-states.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-objective-states.json" />
     <EmbeddedResource Include="Data/v100/mag-vehicles.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-vehicles.json" />
+    <EmbeddedResource Include="Data/v100/mag-awards.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-awards.json" />
+    <EmbeddedResource Include="Data/v100/mag-weapon-spread.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-weapon-spread.json" />
     <!-- v212: 2.12 tpps.psarc.sdat over 1.00; tools/re/gameproperties.py, characterclasses.py, items.py, ammo.py (docs/GAME-DATA.md). -->
     <EmbeddedResource Include="Data/v212/mag-game-types.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-game-types.json" />
     <EmbeddedResource Include="Data/v212/mag-character-classes.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-character-classes.json" />
@@ -66,5 +77,7 @@
     <EmbeddedResource Include="Data/v212/mag-player-states.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-player-states.json" />
     <EmbeddedResource Include="Data/v212/mag-objective-states.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-objective-states.json" />
     <EmbeddedResource Include="Data/v212/mag-vehicles.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-vehicles.json" />
+    <EmbeddedResource Include="Data/v212/mag-awards.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-awards.json" />
+    <EmbeddedResource Include="Data/v212/mag-weapon-spread.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-weapon-spread.json" />
   </ItemGroup>
 </Project>

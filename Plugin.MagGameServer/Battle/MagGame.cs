@@ -127,6 +127,9 @@ public sealed class MagGame
     /// <summary>Everyone holding or taking a seat, on all teams.</summary>
     public int PlayerCount => Enumerable.Range(0, TeamCount).Sum(PlayersOn);
 
+    /// <summary>People in the game or on their way: <see cref="PlayerCount"/> without the bots.</summary>
+    public int PeopleCount => Enumerable.Range(0, TeamCount).Sum(PeopleOn);
+
     private readonly Dictionary<ushort, bool> _spawnPointsActive = [];
 
     /// <summary>Spawn points whose use play has changed from the level's (forward spawns), by client spawn index.</summary>
@@ -169,10 +172,19 @@ public sealed class MagGame
             return _seats.Count(s => s.Team == team) + _held.Count(s => s.Team == team);
     }
 
+    /// <summary>How many people (not bots) hold or have taken a seat on <paramref name="team"/>.</summary>
+    public int PeopleOn(int team)
+    {
+        lock (_seats)
+            return _seats.Count(s => s.Team == team && !s.IsBot) + _held.Count(s => s.Team == team && !s.IsBot);
+    }
+
     /// <summary>
     /// The team a player of <paramref name="faction"/> would play on, or null
-    /// if their PMC isn't in this game or its team is full. When both teams
-    /// are the same PMC (a game against itself) it is the emptier team.
+    /// if their PMC isn't in this game or its team is full of people. Bots
+    /// don't count: one gives its seat up when a person comes (BotGame). When
+    /// both teams are the same PMC (a game against itself) it is the team
+    /// with fewer people.
     /// </summary>
     public int? TeamFor(int faction)
     {
@@ -181,9 +193,9 @@ public sealed class MagGame
             int? best = null;
             for (int team = 0; team < TeamCount; team++)
             {
-                if (_factions[team] != faction || PlayersOn(team) >= Rules.MaxPlayersPerTeam)
+                if (_factions[team] != faction || PeopleOn(team) >= Rules.MaxPlayersPerTeam)
                     continue;
-                if (best is not { } chosen || PlayersOn(team) < PlayersOn(chosen))
+                if (best is not { } chosen || PeopleOn(team) < PeopleOn(chosen))
                     best = team;
             }
             return best;

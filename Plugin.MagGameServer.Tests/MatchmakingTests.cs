@@ -27,6 +27,27 @@ public sealed class MatchmakingTests
 
     private static MagMatchmakingSettings MinimumOfEscalation(int players) => new() { MinPlayers = { ["GameType_96_Sabotage"] = players } };
 
+    /// <summary>
+    /// With bots on and a minimum of one, one person starts Sabotage alone:
+    /// their PMC on one side, another PMC with nobody in it on the other (bots
+    /// fill it). With bots off they wait for a second PMC, as before.
+    /// </summary>
+    [Fact]
+    public void One_person_starts_Sabotage_against_a_PMC_of_bots_only_when_bots_are_on()
+    {
+        MagBattleServer withBots = new(PatchTable, matchmaking: Minimum(1), botsFill: () => true);
+        Waiter alone = Queue(withBots, GameLevels.Raven, MagGameTypes.Sabotage);
+        Assert.True(alone.Answered);
+        MagReservation seat = Claim(withBots, alone);
+        MagGame game = seat.Game;
+        Assert.Equal(GameLevels.Raven, game.FactionOf(seat.Team));
+        Assert.NotEqual(game.FactionOf(0), game.FactionOf(1));
+        Assert.Equal(0, game.PlayersOn(1 - seat.Team));
+
+        MagBattleServer withoutBots = new(PatchTable, matchmaking: Minimum(1));
+        Assert.False(Queue(withoutBots, GameLevels.Raven, MagGameTypes.Sabotage).Answered);
+    }
+
     /// <summary>Escalation has all three PMCs, each on its own team, and a small minimum starts without one of them.</summary>
     [Fact]
     public void Escalation_seats_every_PMC_on_a_team_of_its_own()
