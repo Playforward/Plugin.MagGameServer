@@ -10,15 +10,18 @@ namespace Plugin.MagGameServer.Tests;
 /// </summary>
 public sealed class GameServerFixture : LobbyFlowFixture
 {
-    /// <summary>The MAG title's settings and battle server, once the lobby has created the game server.</summary>
+    /// <summary>The MAG title's settings, battle server and game component, once the lobby has created the game server.</summary>
     public MagSettings? Settings { get; private set; }
     public Battle.MagBattleServer? Server { get; private set; }
+    /// <summary>The MAG component, for what only it holds (the in-process bot brain's party roster).</summary>
+    public Battle.MagGameComponent? Component { get; private set; }
 
     protected override void BeforeStart() => MagGameServerHost.Register(context =>
     {
         var created = MagGameServerPlugin.Create(context);
         Settings = context.Settings;
         Server = (Battle.MagBattleServer)created.Server;
+        Component = created.Components.OfType<Battle.MagGameComponent>().Single();
         return created;
     });
 

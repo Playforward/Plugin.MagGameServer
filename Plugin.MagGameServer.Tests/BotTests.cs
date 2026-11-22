@@ -1,4 +1,5 @@
 using System.Numerics;
+using BotBrain.Core;
 using BotBrain.Maps;
 using Plugin.MagGameServer.Battle;
 using Plugin.MagGameServer.Protocol;
@@ -200,6 +201,34 @@ public sealed class BotTests(GameServerFixture fixture)
             MagGame match = await Until(() => fixture.Server!.Games.FirstOrDefault(g => g.Id == gameId), "the game");
             List<MagReservation> seated = await Until(() => match.Seats.Where(s => s.IsBot).ToList() is { Count: 5 } five ? five : null, "five bots seated");
 
+            // Parties (BotBrain phase 4a): the link is open, so the
+            // in-process brain has the world and answers the body's roster
+            // query over no wire — and nothing for a world it never opened.
+            // The squad check below is honest plumbing, not the homing rule:
+            // with a fill of 3 SeatBot already puts a team's every bot in its
+            // first squad (a party always fits there), so the assertion could
+            // not catch a homing bug — that is BotPartyTests's job, on
+            // fabricated rosters, deterministically and without a server. A
+            // party of two or more is drawn here only about one run in three
+            // (PartyStartChance 0.18, an opener needs a joiner among the
+            // team's next seats), and two teams of three make it about two
+            // runs in three over the test's two cases.
+            int? worldId = fixture.Component!.BotWorldId(match);
+            Assert.NotNull(worldId);
+            Assert.Null(fixture.Component.BotParties(999_999));    // a world this brain never opened
+            BotBrain.Core.WorldParties parties = fixture.Component.BotParties(worldId.Value)
+                ?? throw new InvalidOperationException("the in-process brain has no party roster for the world it opened");
+            foreach (var party in parties.PartyOf.Where(kv => kv.Value >= 0).GroupBy(kv => kv.Value))
+            {
+                List<MagReservation> members = [.. party.Select(kv => fixture.Component.BotSeat(match, kv.Key)).OfType<MagReservation>()];
+                if (members.Count < 2)
+                    continue;
+                HashSet<int> teams = [.. members.Select(m => m.Team)];
+                Assert.True(teams.Count == 1, $"party {party.Key} spans teams {string.Join(",", teams)}");
+                HashSet<ushort> squads = [.. members.Select(m => m.SquadIndex)];
+                Assert.True(squads.Count == 1, $"party {party.Key} sits in squads {string.Join(",", squads)}");
+            }
+
             // Three a side, the player included; named; in squads of at most eight.
             MagReservation me = Assert.Single(match.Seats, s => !s.IsBot);
             Assert.Equal(3, match.PlayersOn(0));
@@ -231,13 +260,36 @@ public sealed class BotTests(GameServerFixture fixture)
 
             // By now the wave has come: they are alive, away from where they spawned, and facing somewhere.
             await Until(() => seated.Count(b => b.Alive) == 5 ? seated : null, "every bot alive");
-            await Task.Delay(1500);
+            // Every life starts with a 0.4-2.5 s beat of getting oriented (BotBrain cycle 04,
+            // 2026-11-18), then 3 m takes under a second: 4 s leaves room for the longest beat.
+            await Task.Delay(4000);
             Assert.All(seated, b => Assert.NotNull(b.Position));
             int walked = seated.Count(b => Vector3.Distance(b.Position!.Value, b.LastSpawn!.Value.Position.ToVector()) > 3f);
             Assert.True(walked >= 3, $"only {walked} of 5 bots moved more than 3 m from their spawn point: "
                 + string.Join("; ", seated.Select(b => $"{b.AccountName} at {b.Position} from {b.LastSpawn!.Value.Position.ToVector()} yaw {b.Yaw}")));
             Assert.All(seated, b => Assert.InRange(b.Position!.Value.Y, 122.5f, 124.5f));
             Assert.True(moved.IsSubsetOf(botCharacters), "an update moved a character that is not a bot");
+
+            // Kit, level and skills follow the persona the brain built for the
+            // slot, which the seat's account id carries (the persona seed):
+            // overwatch carries a marksman's primary, anchor a machine-gun,
+            // the rest a rifle. The lobby's level spread is asserted over
+            // Persona.Generate seeds in BotPersonaTests — five clock-seeded
+            // bots are too few to bet a spread bound on — so here only the
+            // range.
+            Items items = GameData.For(fixture.Settings!.Version).Items;
+            int maxLevel = MagSkillTable.Embedded(fixture.Settings!.Version).MaxLevel;
+            foreach (MagReservation bot in seated)
+            {
+                Persona persona = BotPersona.Of(bot.AccessKey)!;
+                Assert.Equal(persona.Style switch
+                {
+                    "overwatch" => "SniperRifle",
+                    "anchor" => "MachineGun",
+                    _ => "AssaultRifle",
+                }, items.CategoryOf(bot.Carried!.Items[0]));
+                Assert.InRange(bot.Character!.Level, 1, maxLevel);
+            }
 
             // The player's own hit on a bot hurts it.
             await Until(() => me.Alive ? me : null, "the player spawned");
@@ -289,7 +341,11 @@ public sealed class BotTests(GameServerFixture fixture)
             at += 5 + BitConverter.ToInt32(recording, at + 1);
         }
         Assert.Equal(recording.Length, at);
-        Assert.Equal(6, blocks[1]); // the five, and the one seated to refill the team
+        // The five, and the one seated to refill the team; plus one more
+        // write per party of two: a party's opener's agent block is written
+        // again when its first joiner confirms it, party id now set
+        // (World.Parties.DrawParty; readers take the last block per slot).
+        Assert.InRange(blocks[1], 6, 9);
         Assert.True(blocks[3] > 300, $"only {blocks[3]} frames recorded");
     }
 
@@ -369,4 +425,95 @@ public sealed class BotTests(GameServerFixture fixture)
         }
         throw new TimeoutException($"waited {seconds} s for {what}");
     }
+}
+
+/// <summary>
+/// The game's translation of a persona into a soldier (<c>BotPersona</c>):
+/// the level lobby's shape and the skill-buying rule, as pure unit tests over
+/// <see cref="Persona.Generate"/> seeds, so no fixture server is needed and
+/// no bound can flake on a real game's clock-seeded personas.
+/// </summary>
+public sealed class BotPersonaTests
+{
+    /// <summary>The table the fixture server plays with (1.00's, max level 60).</summary>
+    private static readonly MagSkillTable Table = MagSkillTable.Embedded(MagClientVersion.Retail);
+
+    [Fact]
+    public void Levels_form_a_mixed_lobby()
+    {
+        const int n = 500;
+        int[] levels = [.. Enumerable.Range(0, n).Select(i => BotPersona.LevelOf(Persona.Generate((ulong)(31000 + i)), Table.MaxLevel))];
+        Assert.All(levels, level => Assert.InRange(level, 1, Table.MaxLevel));
+        // The curve is a [guess]: mostly mid levels, a visible minority of
+        // rookies, a few veterans. Bounds are far inside what the curve draws
+        // (about 9% below 16 and 7% above 55 over 2000 seeds), so a persona
+        // re-roll does not flip them by chance.
+        Assert.True(levels.Count(l => l < 16) >= n / 20, $"only {levels.Count(l => l < 16)} of {n} below level 16");
+        Assert.True(levels.Count(l => l > 55) >= n / 100, $"only {levels.Count(l => l > 55)} of {n} above level 55");
+        Assert.True(levels.Count(l => l is >= 16 and <= 55) > n / 2,
+            $"only {levels.Count(l => l is >= 16 and <= 55)} of {n} in the middle of the lobby");
+    }
+
+    [Fact]
+    public void Bought_skills_cost_no_more_than_the_points_given()
+    {
+        foreach (int i in Enumerable.Range(0, 200))
+        {
+            Persona persona = Persona.Generate((ulong)(31000 + i));
+            sbyte faction = (sbyte)(i % 3);
+            int level = BotPersona.LevelOf(persona, Table.MaxLevel);
+            (uint[] bits, byte unspent) = BotPersona.BuySkills(persona, level, faction, Table);
+            int spent = Table.Skills
+                .Where(s => s.Id is >= 0 and < MagCharacter.SkillCount && (bits[s.Id >> 5] & (1u << (s.Id & 31))) != 0)
+                .Sum(s => s.Cost);
+            Assert.True(spent <= BotPersona.PointsOf(level), $"{persona.Name}: spent {spent} of {BotPersona.PointsOf(level)} points");
+            Assert.Equal(BotPersona.PointsOf(level) - spent, unspent);
+        }
+    }
+
+    [Fact]
+    public void High_level_bots_have_more_skills_than_a_level_1_bot()
+    {
+        const int n = 200;
+        int low = 0, high = 0;
+        foreach (int i in Enumerable.Range(0, n))
+        {
+            Persona persona = Persona.Generate((ulong)(31000 + i));
+            sbyte faction = (sbyte)(i % 3);
+            low += Purchased(BotPersona.BuySkills(persona, 1, faction, Table).Skills);
+            high += Purchased(BotPersona.BuySkills(persona, Table.MaxLevel, faction, Table).Skills);
+        }
+        Assert.True(high > low, $"a level-{Table.MaxLevel} bot bought {high / (float)n:F1} skills on average, a level-1 bot {low / (float)n:F1}");
+    }
+
+    [Fact]
+    public void The_kit_follows_the_style()
+    {
+        Dictionary<string, int> kits = [];
+        for (ulong seed = 0; seed < 2000; seed++)
+        {
+            Persona persona = Persona.Generate(seed);
+            int kit = BotPersona.KitOf(persona);
+            if (!kits.TryAdd(persona.Style, kit))
+                Assert.Equal(kits[persona.Style], kit); // the same style always carries the same kit
+        }
+        Assert.Equal(1, kits["overwatch"]);  // the marksman's kit
+        Assert.Equal(2, kits["anchor"]);     // the machine-gunner's
+        Assert.Equal(0, kits["all-rounder"]);
+        Assert.Equal(0, kits["slayer"]);
+        Assert.Equal(0, kits["objective"]);
+        Assert.Equal(0, kits["wanderer"]);
+    }
+
+    [Fact]
+    public void An_account_id_that_is_not_a_bots_rebuilds_nothing()
+    {
+        // The caller seats the bare soldier for these: kit 0, level 1, no skills.
+        Assert.Null(BotPersona.Of(null));
+        Assert.Null(BotPersona.Of("player-42"));
+        Assert.Null(BotPersona.Of("bot-1-2")); // an older body's seat id, bot-{game}-{slot}
+        Assert.Null(BotPersona.Of("bot-xyz"));
+    }
+
+    private static int Purchased(uint[] bits) => bits.Sum(word => System.Numerics.BitOperations.PopCount(word));
 }

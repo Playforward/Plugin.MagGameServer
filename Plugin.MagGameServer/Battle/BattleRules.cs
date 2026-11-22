@@ -23,6 +23,13 @@ public sealed class BattleRules
     [JsonPropertyName("incapacitation")]
     public IncapacitationSettings Incapacitation { get; init; } = new();
 
+    /// <summary>
+    /// experience.zpr's ExperienceTable.LongDistanceKills_Range: metres a kill must
+    /// span to count as kCharStatLongDistanceKills (120 in both builds); 0 when absent.
+    /// </summary>
+    [JsonPropertyName("longDistanceKillRange")]
+    public float LongDistanceKillRange { get; init; }
+
     /// <summary>The experience an award is worth, 0 if this build has no such award.</summary>
     public float Award(string name) =>
         ExperienceAwards.TryGetValue(name, out JsonElement value) && value.ValueKind == JsonValueKind.Number ? value.GetSingle() : 0;

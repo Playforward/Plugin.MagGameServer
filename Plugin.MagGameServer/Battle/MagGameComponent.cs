@@ -609,7 +609,8 @@ public sealed partial class MagGameComponent : MediusComponent
         float amount = damage.Character * (1 - damage.CharacterArmorReduction) * FriendlyFire(shooter, victim);
         Log.Information("{Tag} {Connection}: {Account} hit {Victim} with {Ammo} (zone {Zone}, +0x70 {Unknown70}): {Damage:0.#} damage",
             Tag, connection, shooter.AccountName, victim.AccountName, ammo.Id, hit.Zone, hit.Unknown70, amount);
-        Hurt(victimConnection, victim, amount, shooter);
+        KillCause cause = new(data.Items.CategoryOf(item), hit.Zone, System.Numerics.Vector3.Distance(hit.From, hit.At));
+        Hurt(victimConnection, victim, amount, shooter, cause);
     }
 
     /// <summary>The share of an attack's damage that lands: the level's FriendlyFireDamageMultiplier on a teammate (not on oneself), else all of it.</summary>
@@ -686,7 +687,7 @@ public sealed partial class MagGameComponent : MediusComponent
     /// goes down [guess]. Damage to a downed character adds up instead, and
     /// at the threshold finishes it off.
     /// </summary>
-    private void Hurt(ScertConnection? connection, MagReservation seat, float damage, MagReservation? attacker)
+    private void Hurt(ScertConnection? connection, MagReservation seat, float damage, MagReservation? attacker, KillCause? cause = null)
     {
         if (attacker is not null && attacker != seat)
             seat.Attackers.Add(attacker);
@@ -712,7 +713,7 @@ public sealed partial class MagGameComponent : MediusComponent
         }
         seat.Healing = null;
         MagReservation killer = attacker ?? seat;
-        Credit(seat, killer);
+        Credit(seat, killer, cause);
         PlayerStates states = data.PlayerStates;
         int state = seat.LastState?.State ?? states.Basic;
         float time = incapacitation.Time * (1 + seat.Modifier("kCharModIncapacitatedTime"));
@@ -767,8 +768,10 @@ public sealed partial class MagGameComponent : MediusComponent
     /// as stats. A death with no attacker counts as the victim's own.
     /// Everyone else on the other team who hurt the victim since it spawned
     /// gets an assist [guess: retail's threshold, if any, isn't known].
+    /// An enemy kill whose <paramref name="cause"/> is known also counts in the
+    /// stats that sort kills (<see cref="KillCause.KillStats"/>) the build has.
     /// </summary>
-    private void Credit(MagReservation victim, MagReservation killer)
+    private void Credit(MagReservation victim, MagReservation killer, KillCause? cause = null)
     {
         BattleRules rules = data.BattleRules;
         victim.Deaths++;
@@ -786,6 +789,11 @@ public sealed partial class MagGameComponent : MediusComponent
             killer.KillStreak++;
             killer.KillStreakMax = Math.Max(killer.KillStreakMax, killer.KillStreak);
             killer.BattleExperience += rules.Award("EnemyKilled");
+            if (cause is not null)
+                lock (killer.ObjectiveStats)
+                    foreach (string stat in cause.KillStats(rules))
+                        if (data.CharacterStats.Stats.ContainsKey(stat))
+                            killer.ObjectiveStats[stat] = killer.ObjectiveStats.GetValueOrDefault(stat) + 1;
         }
         List<MagReservation> assisting = [.. victim.Attackers.Where(a => a != killer && a.Team != victim.Team && a.Game == victim.Game)];
         foreach (MagReservation assist in assisting)

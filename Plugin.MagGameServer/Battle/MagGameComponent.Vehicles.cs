@@ -517,14 +517,16 @@ public sealed partial class MagGameComponent
 
     /// <summary>An ammo's blast. Grenades and rockets end here, and targets' own explosions take the same path (<see cref="Blast"/>).</summary>
     private void Explode(MagGame game, Vector3 at, ProjectileAmmo ammo, MagReservation thrower) =>
-        Blast(game, at, distance => Grenades.Damage(ammo, distance), distance => Grenades.VehicleDamage(ammo, distance), ammo.Id, thrower);
+        Blast(game, at, distance => Grenades.Damage(ammo, distance), distance => Grenades.VehicleDamage(ammo, distance), ammo.Id, thrower,
+            new KillCause(data.Items.CategoryOfAmmo(ammo.Id)));
 
     /// <summary>
     /// A blast at a point: every character on foot in range, and every
     /// vehicle by the distance from its hull. Whoever is aboard is hurt only
     /// by the vehicle going up [guess]; their own position is stale anyway.
     /// </summary>
-    private void Blast(MagGame game, Vector3 at, Func<float, float> toCharacter, Func<float, float> toVehicle, string what, MagReservation by)
+    private void Blast(MagGame game, Vector3 at, Func<float, float> toCharacter, Func<float, float> toVehicle, string what, MagReservation by,
+        KillCause? cause = null)
     {
         foreach (MagReservation seat in game.Seats)
         {
@@ -536,7 +538,7 @@ public sealed partial class MagGameComponent
             Log.Information("{Tag}: {What} from {Thrower} exploded at {At}, {Distance:0.0} m from {Account}: {Damage:0.#} damage",
                 Tag, what, by.AccountName, at, distance, seat.AccountName, damage);
             if (damage > 0)
-                Hurt(connection, seat, damage, by);
+                Hurt(connection, seat, damage, by, cause);
         }
         foreach (VehicleRun vehicle in VehiclesOf(game))
         {

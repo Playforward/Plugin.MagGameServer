@@ -38,6 +38,11 @@ internal sealed class Bot(MagReservation seat, int slot)
     /// <summary>On a map with a navigation mesh, the polygon of the floor it is on (0: look it up).</summary>
     public long Polygon;
 
+    /// <summary>Coming down from a drop zone by parachute, and the floor it lands on (height, mesh polygon).</summary>
+    public bool Parachuting;
+    public float LandHeight;
+    public long LandPolygon;
+
     // What the clients were last told.
     public SpawnPosition SentPosition;
     public ushort SentYaw = ushort.MaxValue;
@@ -66,6 +71,12 @@ internal sealed class BotGame : IDisposable
 
     /// <summary>Running and sprinting speed: the medians of logged players (4.17 and 5.82 m/s, 2026-11-03 on).</summary>
     public const float RunSpeed = 4.2f, SprintSpeed = 5.8f;
+    /// <summary>How fast a parachute comes down, m/s [guess: MAG's LALO descent is not read; about 8 s from Kennicott's 43 m].</summary>
+    public const float ParachuteSpeed = 5.5f;
+    /// <summary>SpawnPointCategory Forward (Insertion 0, Alternate 1, Forward 2; the drop zones are 2).</summary>
+    internal const int ForwardCategory = 2;
+    /// <summary>The share of respawns that take an open forward spawn, as most people do once one opens [guess].</summary>
+    internal const double ForwardShare = 0.75;
 
     private static readonly LookSpec Look = new() { MaxTurnDegS = 220, MaxPitchDegS = 140, Deadzone = 0.1f, CurveExponent = 2 };
 
@@ -100,6 +111,10 @@ internal sealed class BotGame : IDisposable
     private Thread? _thread;
     private volatile bool _stop;
     private uint _tick;
+    /// <summary>The brain world serving this game's bots, from the Welcome (for the in-process party query).</summary>
+    private int _worldId;
+    /// <summary>The party roster as the brain seated it, read once at seating (<see cref="SeatPartiesTogether"/>); null without it (an external brain, or not asked yet).</summary>
+    private BotBrain.Core.WorldParties? _parties;
 
     public BotGame(MagGameComponent host, MagGame game, GridMap map)
     {
@@ -111,6 +126,11 @@ internal sealed class BotGame : IDisposable
     public MagGame Game => _game;
     public int Count => _bots.Count;
     public bool Running => _thread is { IsAlive: true };
+    /// <summary>The brain world serving this game's bots (0 before the Welcome).</summary>
+    internal int WorldId => _worldId;
+
+    /// <summary>The seat a brain slot was taken under, for tests and tools; null when the slot is not seated.</summary>
+    internal MagReservation? SeatOf(int slot) => _bySlot.GetValueOrDefault(slot)?.Seat;
 
     /// <summary>
     /// Connects to the brain, seats bots until each team has
@@ -131,6 +151,7 @@ internal sealed class BotGame : IDisposable
             if (!_frames.Read(out MessageType type, out ReadOnlyMemory<byte> payload) || type != MessageType.Welcome)
                 throw new IOException("the brain did not answer HELLO with WELCOME");
             Welcome welcome = Json.Decode<Welcome>(payload.Span);
+            _worldId = welcome.WorldId;
             if (!welcome.MapLoaded)
             {
                 Log.Warning("[mag/bots] game {Game}: the brain has no map package for {Level} ({Hash}); no bots", _game.Id, _map.Id, _map.Hash());
@@ -152,6 +173,10 @@ internal sealed class BotGame : IDisposable
                 AddBot(take, wanted.First(w => w.Slot == take.Slot).Team);
             }
             _bots.Sort((a, b) => a.Slot.CompareTo(b.Slot));
+            // Parties (BotBrain phase 4a): the whole roster is seated, so its
+            // membership is final — read it and put each party in one squad
+            // before any client is shown a bot.
+            SeatPartiesTogether();
             foreach (Bot bot in _bots)
             {
                 _host.ShowBot(bot.Seat);
@@ -193,6 +218,12 @@ internal sealed class BotGame : IDisposable
             },
         },
         Teams = new TeamsSpec { Ids = [.. Enumerable.Range(0, _game.TeamCount)], Hostile = [.. HostilePairs()] },
+        // One generic rifle for the brain's ballistics model: the brain adapts
+        // how it fights to the persona's style, not to a per-gun spec. The
+        // gun a bot actually carries — the kit its style picked at seat time
+        // (MagGameComponent.SeatBot) — is looked up per life at the first
+        // shot (MagGameComponent.BotGun), which supplies the real spread and
+        // refire.
         Items = [new ItemSpec { Id = 1, Class = "rifle", Fire = "auto", Mag = Magazine, ReloadS = 2.4f, RoundsPerS = 10, RangeM = [5, 80] }],
         Objectives = _objectives?.Any == true ? ["interact", "score_race"] : ["score_race"],
         Map = new MapRef { Id = _map.Id, Hash = _map.Hash() },
@@ -208,27 +239,196 @@ internal sealed class BotGame : IDisposable
     /// <summary>Seats a bot the brain took (its character not yet shown to anyone) and has it spawn.</summary>
     private Bot AddBot(SeatTake take, int team)
     {
-        MagReservation seat = _host.SeatBot(_game, team, take.Name, take.Slot);
+        MagReservation seat = _host.SeatBot(_game, team, take.Name, take.Slot, take.AccountId);
         Bot bot = new(seat, take.Slot);
         _bots.Add(bot);
         _bySlot[bot.Slot] = bot;
         _bySeat[seat] = bot;
-        AssignSpawnPoint(bot);
+        ChooseSpawnPoint(bot);
         return bot;
     }
 
-    /// <summary>Spreads each team's bots over its spawn points in turn, so they do not all appear on one spot.</summary>
-    private void AssignSpawnPoint(Bot bot)
+    /// <summary>
+    /// Parties (BotBrain phase 4a, World.Parties.cs): the brain seats about
+    /// a third of the bots in parties of 2–4, same team, and hands the body
+    /// the roster in process over no wire
+    /// (<see cref="MagGameComponent.BotParties"/>). Each party of two or
+    /// more goes into ONE squad — the first squad of its team that has room
+    /// for the whole of it (<see cref="PartySquads"/>) — and everyone else
+    /// keeps the squad <see cref="MagGameComponent.SeatBot"/> gave them.
+    /// Runs once, after every seat is taken and before any client is shown a
+    /// bot, so the characters are created already in their final squad. The
+    /// roster is read once here: seats added later (a refill) are not
+    /// regrouped. With an external BrainHost there is no roster — said once
+    /// per game, and everything stays as seated.
+    /// </summary>
+    private void SeatPartiesTogether()
     {
-        int team = bot.Seat.Team;
-        List<ushort> points = [.. SpawnPoints.All(_game.Level)
-            .Where(p => p.Info.Team == team && p.Info.Active != false && !p.Info.IsParachuteDrop)
-            .Select(p => p.Index)];
-        if (points.Count == 0)
+        BotBrain.Core.WorldParties? parties = _host.BotParties(_worldId);
+        _parties = parties;
+        if (parties is null)
+        {
+            Log.Information("[mag/bots] game {Game}: no party roster from the brain (an external BrainHost, or the world is not this process's); squads stay as seated", _game.Id);
             return;
-        int n = _spawnCursor.GetValueOrDefault(team);
-        _spawnCursor[team] = n + 1;
-        bot.Seat.SpawnPoint = points[n % points.Count];
+        }
+        // Parties in order of their smallest slot (bots are sorted by slot),
+        // so the same roster always homes the same way.
+        List<(int Party, List<MagReservation> Members)> roster = [];
+        Dictionary<int, List<MagReservation>> byParty = [];
+        foreach (Bot bot in _bots)
+        {
+            if (!parties.PartyOf.TryGetValue(bot.Slot, out int party) || party < 0)
+                continue;
+            if (!byParty.TryGetValue(party, out List<MagReservation>? members))
+                roster.Add((party, byParty[party] = members = []));
+            members.Add(bot.Seat);
+        }
+        Dictionary<MagReservation, ushort> homed = PartySquads(_game.Seats, roster, _host.SquadSearch, SquadObject.MemberSlots);
+        foreach ((int party, List<MagReservation> members) in roster)
+        {
+            if (members.Count < 2)
+                continue;
+            if (!homed.TryGetValue(members[0], out ushort squad))
+            {
+                Log.Information("[mag/bots] game {Game}: party {Party} of {Count} ({Names}) fits no squad of its team with room for the whole of it; they stay as seated",
+                    _game.Id, party, members.Count, string.Join(", ", members.Select(m => m.AccountName)));
+                continue;
+            }
+            foreach (MagReservation member in members)
+                member.SquadIndex = squad;
+            Log.Information("[mag/bots] game {Game}: party {Party} ({Names}) shares squad {Squad}",
+                _game.Id, party, string.Join(", ", members.Select(m => m.AccountName)), squad);
+        }
+    }
+
+    /// <summary>
+    /// Which squad each party of two or more goes to, and none for a party
+    /// that fits nowhere: the first squad of the party's team (searched in
+    /// <paramref name="squadsOf"/>'s order) with room for the whole of it
+    /// under <paramref name="memberSlots"/>, counting only seats that stay
+    /// where they were seated — every party member is being rehomed, and
+    /// parties already homed count on their new squad. Parties come in order
+    /// of their smallest slot, so the same roster always homes the same way.
+    /// Seats are compared by identity: MagReservation is a record, and its
+    /// hash follows its fields.
+    /// </summary>
+    internal static Dictionary<MagReservation, ushort> PartySquads(IReadOnlyList<MagReservation> seats,
+        IReadOnlyList<(int Party, List<MagReservation> Members)> parties, Func<int, IEnumerable<int>> squadsOf, int memberSlots)
+    {
+        HashSet<MagReservation> rehoming = new(parties.SelectMany(p => p.Members), ReferenceEqualityComparer.Instance);
+        Dictionary<MagReservation, ushort> homed = [];
+        foreach ((int _, List<MagReservation> members) in parties)
+        {
+            if (members.Count < 2)
+                continue;
+            int team = members[0].Team;
+            Dictionary<int, int> occupancy = [];
+            foreach (MagReservation seat in seats)
+                if (seat.Team == team && !rehoming.Contains(seat))
+                    occupancy[seat.SquadIndex] = occupancy.GetValueOrDefault(seat.SquadIndex) + 1;
+            foreach ((MagReservation seat, ushort squad) in homed)
+                if (seat.Team == team)
+                    occupancy[squad] = occupancy.GetValueOrDefault(squad) + 1;
+            foreach (int squad in squadsOf(team))
+            {
+                if (occupancy.GetValueOrDefault(squad) + members.Count > memberSlots)
+                    continue;
+                foreach (MagReservation member in members)
+                {
+                    homed[member] = (ushort)squad;
+                    occupancy[squad] = occupancy.GetValueOrDefault(squad) + 1;
+                }
+                break;
+            }
+        }
+        return homed;
+    }
+
+    /// <summary>
+    /// Where a bot spawns next, picked before every spawn from its team's
+    /// points open now (play opens forward spawns: Sabotage's attackers get
+    /// drop zones once A and B fall). Once a forward point is open most bots
+    /// take it, as people do, the rest the usual ones. Each kind is spread
+    /// over its points in turn, so they do not all appear on one spot. A
+    /// drop zone is fine: the bot comes down by parachute (<see cref="Spawned"/>).
+    /// [guess] A bot with living party members takes, of the points the
+    /// usual rule already allows (the kind it picked and every per-team
+    /// gate are untouched), the one nearest its party's living centroid, so
+    /// party mates spawn together (<see cref="PartyCentroid"/>); without
+    /// one, today's pick stands. The owner verifies the rule by playing.
+    /// </summary>
+    private void ChooseSpawnPoint(Bot bot)
+    {
+        if (PickSpawnPoint(_game.Level, bot.Seat.Team, _game.SpawnPointsActive, _random, _spawnCursor, PartyCentroid(bot)) is { } point)
+            bot.Seat.SpawnPoint = point;
+    }
+
+    /// <summary>
+    /// [guess] The mean position of the bot's living party members, from the
+    /// ground truth the body already tracks; null when the bot plays solo
+    /// (or nobody of its party is out there), which leaves today's pick.
+    /// Only the roster's first seats are known: bots seated by a later
+    /// refill play as solos here, the snapshot being read once at seating.
+    /// Runs under <see cref="_gate"/> like every reader of the bot list.
+    /// </summary>
+    private Vector2? PartyCentroid(Bot bot)
+    {
+        if (_parties is null || !_parties.PartyOf.TryGetValue(bot.Slot, out int party) || party < 0)
+            return null;
+        Vector2 sum = default;
+        int count = 0;
+        foreach (Bot other in _bots)
+        {
+            MagReservation seat = other.Seat;
+            if (other == bot || seat.Team != bot.Seat.Team || !seat.CharacterCreated
+                || !seat.Alive || seat.Incapacitated || other.Parachuting
+                || !_parties.PartyOf.TryGetValue(other.Slot, out int mate) || mate != party)
+                continue;
+            sum += other.Position;
+            count++;
+        }
+        return count > 0 ? sum / count : null;
+    }
+
+    /// <summary>The pick behind <see cref="ChooseSpawnPoint"/>: <paramref name="cursor"/> counts picks per team and kind.</summary>
+    internal static ushort? PickSpawnPoint(string level, int team, IReadOnlyDictionary<ushort, bool> active, Random random, Dictionary<int, int> cursor, Vector2? partyAt = null)
+    {
+        List<(ushort Index, SpawnPointInfo Info)> open = [.. SpawnPoints.All(level)
+            .Where(p => p.Info.Team == team && (active.TryGetValue(p.Index, out bool now) ? now : p.Info.Active != false))];
+        if (open.Count == 0)
+            return null;
+        List<ushort> forward = [.. open.Where(p => p.Info.Category == ForwardCategory).Select(p => p.Index)];
+        List<ushort> usual = [.. open.Where(p => p.Info.Category != ForwardCategory).Select(p => p.Index)];
+        bool ahead = forward.Count > 0 && (usual.Count == 0 || random.NextDouble() < ForwardShare);
+        List<ushort> points = ahead ? forward : usual;
+        int key = team * 2 + (ahead ? 1 : 0);
+        int n = cursor.GetValueOrDefault(key);
+        cursor[key] = n + 1;
+        // [guess] Party-aware respawn: among the points the rule above already
+        // allowed (the forward share and every per-team gate are untouched),
+        // the one nearest the party's living centroid, so party mates spawn
+        // together; a tie goes to the first point in the list, as the cursor's
+        // own first turn would. The cursor still counts this pick, so the
+        // solos' spread is undisturbed.
+        if (partyAt is { } at)
+        {
+            ushort pick = points[0];
+            float best = float.MaxValue;
+            foreach (ushort p in points)
+            {
+                if (SpawnPoints.Info(level, p) is not { Position: { } position })
+                    continue;
+                Vector3 at3 = BotMath.ToBrain(position.ToVector());
+                float d = Vector2.DistanceSquared(new Vector2(at3.X, at3.Y), at);
+                if (d < best)
+                {
+                    best = d;
+                    pick = p;
+                }
+            }
+            return pick;
+        }
+        return points[n % points.Count];
     }
 
     /// <summary>
@@ -419,6 +619,7 @@ internal sealed class BotGame : IDisposable
                         bot.RespawnAt = now + (uint)_random.Next(1500, 4000);
                     else if (unchecked((int)(now - bot.RespawnAt)) >= 0)
                     {
+                        ChooseSpawnPoint(bot);
                         seat.RespawnRequested = true;
                         bot.RespawnAt = 0;
                     }
@@ -428,9 +629,14 @@ internal sealed class BotGame : IDisposable
             if (seat.Incapacitated)
                 continue; // down: waiting to be revived or to bleed out
             Turn(bot);
-            Walk(bot);
-            Weapon(bot);
-            Interact(bot, now);
+            if (bot.Parachuting)
+                Descend(bot); // no walking, shooting or working under a canopy
+            else
+            {
+                Walk(bot);
+                Weapon(bot);
+                Interact(bot, now);
+            }
             seat.Position = BotMath.ToMag(bot.Position, bot.Height);
             seat.Yaw = BotMath.MagYaw(bot.Yaw);
             seat.Pitch = BotMath.MagPitch(bot.Pitch);
@@ -503,7 +709,15 @@ internal sealed class BotGame : IDisposable
         Vector3 at = BotMath.ToBrain(position);
         Vector2 ground = new(at.X, at.Y);
         bot.Polygon = 0;
-        if (_map.Nav is { } nav && nav.Snap(at, 4f, out Vector3 floor))
+        bot.Parachuting = false;
+        if (SpawnPoints.Info(_game.Level, seat.SpawnPoint) is { IsParachuteDrop: true } && LandingUnder(_map, at, out float land, out long landPolygon) && at.Z > land + 2f)
+        {
+            // A drop zone: the server put it in the air over the point; it comes down from there.
+            bot.Parachuting = true;
+            bot.LandHeight = land;
+            bot.LandPolygon = landPolygon;
+        }
+        else if (_map.Nav is { } nav && nav.Snap(at, 4f, out Vector3 floor))
         {
             // On the mesh: the spawn's own floor (a platform, an upper storey), a little apart from others.
             Vector3 spot = floor;
@@ -658,6 +872,42 @@ internal sealed class BotGame : IDisposable
         bot.Polygon != 0 && nav.Mesh.GetTileAndPolyByRef(bot.Polygon, out var tile, out var poly).Succeeded()
             && nav.Mesh.GetPolyHeight(tile, poly, BotBrain.Maps.NavMap.ToRecast(new Vector3(bot.Position, bot.Height)), out float h)
             ? h : bot.Height;
+
+    /// <summary>The floor straight under a point in the air: the level's collision, then the mesh's floor there (or the grid's ground).</summary>
+    internal static bool LandingUnder(GridMap map, Vector3 at, out float height, out long polygon)
+    {
+        polygon = 0;
+        height = 0;
+        if (map.Mesh is { } mesh)
+        {
+            float down = mesh.Raycast(at, -Vector3.UnitZ, 400f);
+            if (down >= 400f)
+                return false;
+            Vector3 hit = at - new Vector3(0, 0, down);
+            height = hit.Z;
+            if (map.Nav is { } nav && nav.Floor(hit, out long p, out Vector3 floor, across: 1.5f, below: 1.5f, above: 1f))
+            {
+                polygon = p;
+                height = floor.Z;
+            }
+            return true;
+        }
+        height = map.GroundAt(new Vector2(at.X, at.Y));
+        return true;
+    }
+
+    /// <summary>Under the canopy: straight down at <see cref="ParachuteSpeed"/>, then on its feet.</summary>
+    internal static void Descend(Bot bot)
+    {
+        bot.Velocity = default;
+        bot.Height -= ParachuteSpeed * Dt;
+        if (bot.Height > bot.LandHeight)
+            return;
+        bot.Height = bot.LandHeight;
+        bot.Polygon = bot.LandPolygon;
+        bot.FallSpeed = 0;
+        bot.Parachuting = false;
+    }
 
     private void Weapon(Bot bot)
     {
@@ -855,7 +1105,7 @@ internal sealed class BotGame : IDisposable
     {
         List<(ushort Character, Dictionary<int, Action<FieldWriter>> Fields)> changes = [];
         CharacterFields layout = _host.BotFieldLayout;
-        int basic = _host.BotStateBasic, sprint = _host.BotStateSprint;
+        int basic = _host.BotStateBasic, sprint = _host.BotStateSprint, parachuting = _host.BotStateParachuting;
         lock (_gate)
         {
             foreach (Bot bot in _bots)
@@ -864,7 +1114,7 @@ internal sealed class BotGame : IDisposable
                 if (!seat.Alive || seat.Incapacitated || seat.Position is not { } position)
                     continue;
                 Dictionary<int, Action<FieldWriter>> fields = [];
-                int state = bot.Sprinting ? sprint : basic;
+                int state = bot.Parachuting ? parachuting : bot.Sprinting ? sprint : basic;
                 if (state != bot.SentState)
                 {
                     bot.SentState = state;

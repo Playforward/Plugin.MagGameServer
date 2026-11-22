@@ -1,5 +1,5 @@
 {
- "source": "2.12 tpps.psarc over game.psarc.sdat: experience.zpr (ExperienceTable.Awards), active_items.lua (ActiveItemDataTable *_heal_*), character_gameplay.zpr (fIncapacitated*), by tools/re/battlerules.py",
+ "source": "2.12 tpps.psarc over game.psarc.sdat: experience.zpr (ExperienceTable.Awards, LongDistanceKills_Range), active_items.lua (ActiveItemDataTable *_heal_*), character_gameplay.zpr (fIncapacitated*), by tools/re/battlerules.py",
  "experienceAwards": {
   "EnemyKilled": 5,
   "EnemyKillAssist": 3,
@@ -81,5 +81,6 @@
  "incapacitation": {
   "time": 30,
   "damageThreshold": 100
- }
+ },
+ "longDistanceKillRange": 120.0
 }

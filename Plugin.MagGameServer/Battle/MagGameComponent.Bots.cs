@@ -30,6 +30,7 @@ public sealed partial class MagGameComponent
     internal CharacterFields BotFieldLayout => fieldsLayout;
     internal int BotStateBasic => data.PlayerStates.Basic;
     internal int BotStateSprint => data.PlayerStates.IdOf("Sprint");
+    internal int BotStateParachuting => data.PlayerStates.IdOf("Parachuting");
     internal bool BotShowWeapons => settings.Bots.ShowWeapons;
 
     /// <summary>The game's objectives as the brain is to see them (<see cref="BotObjectives"/>).</summary>
@@ -191,14 +192,75 @@ public sealed partial class MagGameComponent
     }
 
     /// <summary>
+    /// The brain world serving a game's bots (the in-process brain numbers
+    /// its worlds), for tests and tools. Null before the bots start, or with
+    /// an external BrainHost — then there is no world of this process to
+    /// number.
+    /// </summary>
+    internal int? BotWorldId(MagGame game)
+    {
+        lock (_botGames)
+            return _botGames.TryGetValue(game.Id, out BotGame? body) ? body.WorldId : null;
+    }
+
+    /// <summary>
+    /// The party roster of one of the in-process brain's worlds: slot →
+    /// party id (−1 solo) and slot → lone wolf, as seated
+    /// (<see cref="BotBrain.Core.BrainServer.PartiesFor"/>, over no wire).
+    /// Null when the brain is elsewhere (an external BrainHost) or the world
+    /// is not this process's: the body keeps today's behaviour.
+    /// </summary>
+    internal BotBrain.Core.WorldParties? BotParties(int worldId) => _brain?.PartiesFor(worldId);
+
+    /// <summary>The seat a brain slot was taken under (a bot's seat), for tests and tools; null when the slot is not seated here.</summary>
+    internal MagReservation? BotSeat(MagGame game, int slot)
+    {
+        lock (_botGames)
+            return _botGames.TryGetValue(game.Id, out BotGame? body) ? body.SeatOf(slot) : null;
+    }
+
+    /// <summary>
+    /// The squads the bot-seating searches for room, in order: the team's
+    /// company's squads but the platoon's last one (<see cref="SeatBot"/>
+    /// leaves that free for people), eight seats to each
+    /// (SquadObject.MemberSlots).
+    /// </summary>
+    internal IEnumerable<int> SquadSearch(int team)
+    {
+        int first = team * types.SquadsPerCompany;
+        for (int squad = first; squad < first + types.SquadsPerPlatoon - 1; squad++)
+            yield return squad;
+    }
+
+    /// <summary>
     /// Seats a bot: a soldier of the team's PMC with the class's default
     /// kits, in the first squad of its company with room, its character
-    /// created (shown to the others by <see cref="ShowBot"/>).
+    /// created (shown to the others by <see cref="ShowBot"/>). The
+    /// <paramref name="accountId"/> the brain took the seat under carries the
+    /// persona seed (<see cref="BotIds"/>): <see cref="Persona.Generate"/> is
+    /// deterministic from the seed, and the in-process brain links the same
+    /// compiled BotBrain.Core, so the persona rebuilt here is the very one
+    /// that drives the bot. The soldier's kit, level and skills are the game's
+    /// translation of that persona (<see cref="BotPersona"/>); an id that does
+    /// not parse (not a bot, or a future format) seats the bare soldier this
+    /// used to: kit 0, level 1, no skills.
     /// </summary>
-    internal MagReservation SeatBot(MagGame game, int team, string name, int number)
+    internal MagReservation SeatBot(MagGame game, int team, string name, int number, string accountId)
     {
+        MagSkillTable table = MagSkillTable.Embedded(version);
+        Persona? persona = BotPersona.Of(accountId);
         MagCharacter soldier = new() { Name = name, Faction = (sbyte)game.FactionOf(team), Id = 100000 + (uint)number };
-        MagReservation seat = new($"bot-{game.Id}-{number}", -(1000 + number), name, game.Id, 0, DateTime.MaxValue, 0)
+        if (persona is { } known)
+        {
+            soldier.Level = (byte)BotPersona.LevelOf(known, table.MaxLevel);
+            (soldier.Skills, soldier.SkillPoints) = BotPersona.BuySkills(known, soldier.Level, soldier.Faction, table);
+            // Kits follow the persona's style: the brain already fights at
+            // style-shaped ranges (phase 1b), and the gun's real spread and
+            // refire are looked up from what is carried at the first shot
+            // (<see cref="BotGun"/>), so the index is all this needs to set.
+            soldier.LastUsedLoadout = (byte)BotPersona.KitOf(known);
+        }
+        MagReservation seat = new(accountId, -(1000 + number), name, game.Id, 0, DateTime.MaxValue, 0)
         {
             Game = game,
             Team = team,
@@ -213,7 +275,8 @@ public sealed partial class MagGameComponent
         while (squad < first + types.SquadsPerPlatoon - 1 && seats.Count(s => !ReferenceEquals(s, seat) && s.SquadIndex == squad && s.Team == team) >= SquadObject.MemberSlots)
             squad++;
         seat.SquadIndex = (ushort)squad;
-        seat.Modifiers = MagSkillTable.Embedded(version).Modifiers(soldier.HasSkill, soldier.Faction);
+        seat.Modifiers = table.Modifiers(soldier.HasSkill, soldier.Faction);
+
         seat.EnteredGame = true;
         seat.EnteredAt = server.Now;
         seat.CharacterCreated = true;
