@@ -49,6 +49,9 @@
     <EmbeddedResource Include="Data/mag-objectives.json" LogicalName="Plugin.MagGameServer.Data.mag-objectives.json" />
     <EmbeddedResource Include="Data/mag-level-scripts.json" LogicalName="Plugin.MagGameServer.Data.mag-level-scripts.json" />
     <EmbeddedResource Include="Data/mag-squad-spawns.json" LogicalName="Plugin.MagGameServer.Data.mag-squad-spawns.json" />
+    <EmbeddedResource Include="Data/mag-boundaries.json" LogicalName="Plugin.MagGameServer.Data.mag-boundaries.json" />
+    <EmbeddedResource Include="Data/mag-abilities.json" LogicalName="Plugin.MagGameServer.Data.mag-abilities.json" />
+    <EmbeddedResource Include="Data/v212/mag-abilities.json" LogicalName="Plugin.MagGameServer.Data.v212.mag-abilities.json" />
     <!-- v100: 1.00 game.psarc.sdat; tools/re/gameproperties.py, characterclasses.py, items.py, ammo.py (docs/GAME-DATA.md). -->
     <EmbeddedResource Include="Data/v100/mag-game-types.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-game-types.json" />
     <EmbeddedResource Include="Data/v100/mag-character-classes.json" LogicalName="Plugin.MagGameServer.Data.v100.mag-character-classes.json" />

@@ -249,6 +249,31 @@ public sealed class ObjectiveScriptingTests
     }
 
     /// <summary>
+    /// Domination's scripts switch abilities per platoon object, and the
+    /// server finds a squad's platoon by name: Baku's attackers (team 0) have
+    /// their air strikes off until their AA objective falls, its defenders
+    /// (team 1) the mortar barrage on (bots called the switched-off cluster
+    /// bombs, 2026-12-03).
+    /// </summary>
+    [Fact]
+    public void Dominations_scripts_switch_abilities_for_the_platoons_the_server_finds_by_name()
+    {
+        (ObjectiveScripting scripting, List<ObjectiveRun> runs, Host _) = Level("mag_baku_final");
+        scripting.StartMission(runs, 0);
+        Protocol.NetObjectTypes types = GameData.For(Plugin.Medius.Extensions.Mag.MagClientVersion.Patch212).ObjectTypes;
+        for (int platoon = 0; platoon < 4; platoon++)
+        {
+            string? attackers = SquadSpawns.PlatoonNameOf("mag_baku_final", platoon * types.SquadsPerPlatoon, types);
+            string? defenders = SquadSpawns.PlatoonNameOf("mag_baku_final", types.SquadsPerCompany + platoon * types.SquadsPerPlatoon, types);
+            Assert.NotNull(attackers);
+            Assert.NotNull(defenders);
+            Assert.False(scripting.AbilityEnabled(attackers, "ClusterBomb"));
+            Assert.False(scripting.AbilityEnabled(attackers, "StrafingRun"));
+            Assert.True(scripting.AbilityEnabled(defenders, "MortarBarrage"));
+        }
+    }
+
+    /// <summary>
     /// Domination: each platoon's section opens on its own. Both Burnoff Towers
     /// of a section lock and open its Cooling Towers after the script's delay,
     /// and both of those open its station. The other sections stay where they were.

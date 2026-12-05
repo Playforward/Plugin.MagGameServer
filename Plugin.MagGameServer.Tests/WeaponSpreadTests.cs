@@ -62,4 +62,30 @@ public sealed class WeaponSpreadTests
         }
         Assert.True(widest > rest * 0.95f);
     }
+
+    /// <summary>A gun's sight narrows its aimed cone as attachments.lua says: iron sights to 0.4 (1.00: 0.3), scopes to 0.001.</summary>
+    [Fact]
+    public void The_guns_sight_narrows_the_aimed_cone()
+    {
+        WeaponSpreadTable table = WeaponSpreadTable.For(MagClientVersion.Patch212);
+        WeaponSpread m4 = table.Find("M4A1")!, sniper = table.Find("sv_98")!;
+        Assert.Equal(0.4f, m4.SightConeScale);
+        Assert.Equal(0.3f, WeaponSpreadTable.For(MagClientVersion.Retail).Find("M4A1")!.SightConeScale);
+        Assert.Equal(0.001f, sniper.SightConeScale);
+        Assert.Equal(0.5f * m4.Stand.ConeMin * m4.AimConeScale * 0.4f * MathF.PI / 180f, m4.HalfAngle(0), 6);
+        Assert.True(sniper.HalfAngle(1) < 0.0002f, $"a scoped rifle's widest cone is {sniper.HalfAngle(1) * 180 / MathF.PI:F4} degrees");
+    }
+
+    /// <summary>A bot runs at character.zpr's rates: 4.5 forward, 4 to the side, sprinting 6 and 5.5.</summary>
+    [Fact]
+    public void Bots_run_at_the_games_forward_and_side_rates()
+    {
+        Assert.Equal(4.5f, BotGame.Speed(new System.Numerics.Vector2(0, 1), false), 4);
+        Assert.Equal(4.5f, BotGame.Speed(new System.Numerics.Vector2(0, -0.5f), false), 4);
+        Assert.Equal(4.0f, BotGame.Speed(new System.Numerics.Vector2(1, 0), false), 4);
+        Assert.Equal(6.0f, BotGame.Speed(new System.Numerics.Vector2(0, 1), true), 4);
+        Assert.Equal(5.5f, BotGame.Speed(new System.Numerics.Vector2(-1, 0), true), 4);
+        float diagonal = BotGame.Speed(new System.Numerics.Vector2(1, 1), false);
+        Assert.InRange(diagonal, 4.0f, 4.5f);
+    }
 }

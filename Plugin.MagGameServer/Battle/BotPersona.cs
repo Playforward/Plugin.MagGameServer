@@ -30,6 +30,9 @@ internal static class BotPersona
     /// </summary>
     private const float LevelMean = 35f, LevelPerSkill = 13f, LevelNoiseSigma = 5f;
 
+    /// <summary>A gear habit at least this strong decides the first skills bought (<see cref="BuySkills"/>) [guess].</summary>
+    internal const float GearMinded = 0.3f;
+
     /// <summary>[guess] Skill points: 10 to start, one a level — a level-1 soldier has 11 to spend.</summary>
     private const int StartingPoints = 10;
 
@@ -95,6 +98,31 @@ internal static class BotPersona
             int j = rng.NextInt(i + 1);
             (eligible[i], eligible[j]) = (eligible[j], eligible[i]);
         }
+        // Gear habits (BotBrain WO-v2-equipment): a medic at heart buys what
+        // lets the medkit revive and heal better before anything else, an
+        // engineer at heart the faster repair, as people building a Field
+        // Support soldier did [wiki: "Nearly everyone who gets a Med-kit also
+        // gets ... Resuscitate"]. The shuffle above is drawn the same either
+        // way, so no other bot's skills move.
+        GearHabits habits = GearHabits.Of(persona);
+        int Priority(MagSkill s)
+        {
+            IReadOnlyDictionary<string, double> m = s.Factions.FirstOrDefault(f => f.Available)?.Modifiers ?? new Dictionary<string, double>();
+            if (habits.Medic >= GearMinded && m.ContainsKey("kCharModResuscitatePercent"))
+                return 0;
+            if (habits.Medic >= GearMinded && m.ContainsKey("kCharModHealAmount"))
+                return 1;
+            if (habits.Engineer >= GearMinded && m.ContainsKey("kCharModRepairAmount"))
+                return 1;
+            return 2;
+        }
+        // A skill's parent comes with it (2.12's CanPurchaseSkill wants the parent owned, 0x6fa084 [C]).
+        Dictionary<int, int> rank = eligible.ToDictionary(s => s.Id, Priority);
+        foreach (MagSkill s in eligible.Where(s => rank[s.Id] < 2).ToList())
+            for (int? parent = s.Parent; parent is { } p && rank.TryGetValue(p, out int r) && r > rank[s.Id];
+                 parent = eligible.FirstOrDefault(e => e.Id == p)?.Parent)
+                rank[p] = rank[s.Id];
+        eligible = [.. eligible.Select((s, i) => (s, i)).OrderBy(x => rank[x.s.Id]).ThenBy(x => x.i).Select(x => x.s)];
         int points = PointsOf(level), spent = 0;
         uint[] bits = new uint[MagCharacter.SkillWords];
         foreach (MagSkill skill in eligible)

@@ -65,7 +65,7 @@ public sealed partial class MagGameComponent : MediusComponent
         this.recordGame = recordGame;
         this.bonusRates = bonusRates;
         this.recordWin = recordWin;
-        _waves = new Timer(_ => { RunWaves(); RunGrenades(); RunHeals(); RunBleedOuts(); RunObjectives(); RunBots(); }, null, WaveCheckInterval, WaveCheckInterval);
+        _waves = new Timer(_ => { RunWaves(); RunGrenades(); RunHeals(); RunBleedOuts(); RunObjectives(); RunBots(); RunAbilities(); }, null, WaveCheckInterval, WaveCheckInterval);
     }
 
     public override string Name => ComponentName;
@@ -219,6 +219,15 @@ public sealed partial class MagGameComponent : MediusComponent
                 Reply(connection, GameWriters.RespawnResult(ids.CancelRespawnResult, cancelled));
                 break;
 
+            // NetMessageSquadTaggedObject and NetMessageSquadPlatoonFrago share 0x217 in 2.12 (MagGameComponent.Leaders.cs).
+            case var _ when type == (ids.Table.IdOf("NetMessageSquadTaggedObject") ?? 0):
+                SquadOrder(connection, reader, record.Data);
+                break;
+
+            case var _ when type == ids.Table.IdOf("NetMessageCommandAbility") && settings.Version.Messages.Table.IdOf("NetMessageSquadPlatoonFrago") is not null:
+                CommandAbility(connection, reader, record.Data); // 2.12 0x260 (MagGameComponent.Leaders.cs)
+                break;
+
             case var _ when type == ids.Heal:
                 Heal(connection, NetHeal.Read(reader));
                 break;
@@ -233,6 +242,10 @@ public sealed partial class MagGameComponent : MediusComponent
 
             case var _ when type == ids.ObjectiveMessage:
                 Objective(connection, NetObjectiveMessage.Read(reader), record.Data);
+                break;
+
+            case var _ when type == ids.Table.IdOf("NetMessageVehicle"):
+                VehicleStruck(connection, reader.ReadU8(), reader.ReadU32(), reader.ReadU32(), record.Data);
                 break;
 
             case var _ when type == ids.Repair:
@@ -352,10 +365,12 @@ public sealed partial class MagGameComponent : MediusComponent
     /// </summary>
     private void SendSquadAndCharacter(ScertConnection connection, MagReservation seat)
     {
+        if (ClientSwitches.SquadsCreatedOnce)
+            ForgetCreated(seat);              // a fresh client: nothing of ours on it yet (MagGameComponent.Leaders.cs)
         seat.CharacterCreated = true;
         SquadObject squadObject = SquadOf(seat.Game, seat.SquadIndex);
         CharacterObject character = CharacterOf(seat);
-        byte[] squadUpdate = BuildUpdate(seat, new FieldUpdateBuilder(types).Object(types.Squad, squadObject.Index, squadObject.Write));
+        byte[] squadUpdate = SquadUpdateFor(seat, squadObject);
         byte[] characterUpdate = BuildUpdate(seat, new FieldUpdateBuilder(types).Object(types.Character, character.Index, character.WriteCreate));
         byte[] ownerUpdate = BuildUpdate(seat, new FieldUpdateBuilder(types).Object(types.Character, character.Index, character.WriteOwner));
         Log.Information("{Tag} {Connection}: sending squad {Squad} and character {Character} ({Name}, faction {Faction}, client {Client}): {SquadBytes} / {CharacterBytes}",
@@ -366,6 +381,7 @@ public sealed partial class MagGameComponent : MediusComponent
         Reply(connection, ownerUpdate);
         AcceptSpawnPoint(connection, seat);   // the preview starts on the squad's point, not point 0
         ShowEachOther(seat);
+        SendUnits(seat.Game, seat);           // who leads each platoon and the company (MagGameComponent.Leaders.cs)
     }
 
     /// <summary>
@@ -397,7 +413,7 @@ public sealed partial class MagGameComponent : MediusComponent
         }
         SquadObject squad = SquadOf(viewer.Game, shown.SquadIndex);
         CharacterObject character = CharacterOf(shown);
-        Reply(connection, BuildUpdate(viewer, new FieldUpdateBuilder(types).Object(types.Squad, squad.Index, squad.Write)));
+        Reply(connection, SquadUpdateFor(viewer, squad));
         Reply(connection, BuildUpdate(viewer, new FieldUpdateBuilder(types).Object(types.Character, character.Index, character.WriteCreate)));
         Reply(connection, BuildUpdate(viewer, new FieldUpdateBuilder(types).Object(types.Character, character.Index, character.WriteOwner)));
         if (shown.Alive && shown.LastSpawn is { } spawn)
@@ -413,12 +429,17 @@ public sealed partial class MagGameComponent : MediusComponent
     }
 
     /// <summary>A squad with the characters of the seated players in it, by client index, and the level's spawn point for it (<see cref="SquadSpawns"/>).</summary>
-    private SquadObject SquadOf(MagGame game, ushort squad) => new()
+    private SquadObject SquadOf(MagGame game, ushort squad)
     {
-        Index = squad,
-        Members = [.. game.Seats.Where(s => s.SquadIndex == squad && s.CharacterCreated).OrderBy(s => s.ClientIndex).Select(s => s.CharacterIndex)],
-        SpawnPoint = SquadSpawns.DefaultOf(game.Level, squad, types),
-    };
+        SquadObject s = new()
+        {
+            Index = squad,
+            Members = [.. game.Seats.Where(s => s.SquadIndex == squad && s.CharacterCreated).OrderBy(s => s.ClientIndex).Select(s => s.CharacterIndex)],
+            SpawnPoint = SquadSpawns.DefaultOf(game.Level, squad, types),
+        };
+        Lead(game, squad, s); // its leader, mark and platoon order (MagGameComponent.Leaders.cs)
+        return s;
+    }
 
     /// <summary>A seated player's character: their soldier's PMC, the MAG class, name, squad and team, owned by their client index.</summary>
     private CharacterObject CharacterOf(MagReservation seat)
@@ -436,8 +457,22 @@ public sealed partial class MagGameComponent : MediusComponent
                 TeamBits = data.NetStructs.CharacterInfoTeamBits,
                 NpId = soldier?.NpId ?? new byte[36],
             },
+            // NetDataMagInfo and the skills with the create: 2.12's meanings are read (1.00 registers the same members, not read).
+            Soldier = Is212 && ClientSwitches.SoldierInfo ? MagInfoOf(soldier) : null,
+            Skills = Is212 && ClientSwitches.SoldierInfo ? soldier?.Skills : null,
         };
     }
+
+    /// <summary>
+    /// NetDataMagInfo for a soldier, from its record as the in-client server
+    /// fills it (0x754de4, <see cref="MagInfo"/>): the level, specialty, head,
+    /// voice, veteran level and flags. Nominations and the leadership level are
+    /// what the record keeps (the lobby keeps both at 0). Null without a soldier.
+    /// </summary>
+    private bool Is212 => settings.Version.Messages.Table.IdOf("NetMessageSquadPlatoonFrago") is not null;
+
+    internal static MagInfo? MagInfoOf(MagCharacter? soldier) => soldier is null ? null
+        : new MagInfo(0, soldier.Level, 0, soldier.SkillSpecialty, soldier.HeadId, soldier.VoiceId, soldier.VeteranLevel, soldier.Flags);
 
     /// <summary>
     /// Sends a character update to everyone in the game whose client has the
@@ -624,8 +659,13 @@ public sealed partial class MagGameComponent : MediusComponent
     /// </summary>
     private void Throw(ScertConnection connection, FireGrenade thrown)
     {
-        if (ReservationOf(connection) is not { } seat)
-            return;
+        if (ReservationOf(connection) is { } seat)
+            Throw(connection, seat, thrown);
+    }
+
+    /// <summary>A throw or launch by <paramref name="seat"/>, a person's (their message) or a bot's (<see cref="BotThrow"/>): the same rules for both.</summary>
+    private void Throw(ScertConnection? connection, MagReservation seat, FireGrenade thrown)
+    {
         int item = GunnerItem(seat, thrown.Slot) ?? (seat.Carried is { } carried && thrown.Slot < carried.Items.Length ? carried.Items[thrown.Slot] : -1);
         string? ammoId = data.Items.Find(item)?.Details?.Ammo;
         if (ammoId is null || data.Ammo.FindProjectile(ammoId) is not { } ammo)
@@ -643,6 +683,7 @@ public sealed partial class MagGameComponent : MediusComponent
         if (ammo.DetonatesOnImpact)
         {
             PendingRocket rocket = Grenades.Launch(thrown, ammo, seat, server.Now, RocketFloor(seat.Game, seat));
+            rocket.Replica = ShowProjectile(seat.Game, ammo.Id, thrown.Position, thrown.Orientation, seat);
             seat.Game.Fire(rocket);
             Log.Information("{Tag} {Connection}: {Account} fired {Ammo} from {From} along {Aim} (range {Range:0} m)",
                 Tag, connection, seat.AccountName, ammo.Id, thrown.Position, Grenades.AimOf(thrown), rocket.Range);
@@ -651,7 +692,11 @@ public sealed partial class MagGameComponent : MediusComponent
         float ground = seat.Position?.Y ?? thrown.Position.Y;
         System.Numerics.Vector3 at = Grenades.Detonation(thrown, ammo, ground);
         uint explodesAt = server.Now + (uint)(ammo.DetonationTimer * 1000);
-        seat.Game.Throw(new PendingGrenade(explodesAt, at, ammo, seat));
+        seat.Game.Throw(new PendingGrenade(explodesAt, at, ammo, seat)
+        {
+            Thrown = thrown, Ground = ground, ThrownAt = server.Now,
+            Replica = ShowProjectile(seat.Game, ammo.Id, thrown.Position, thrown.Orientation, seat),
+        });
         Log.Information("{Tag} {Connection}: {Account} threw {Ammo} from {From} (strength {Strength:0.00}); it explodes at {At} in {Fuse} s",
             Tag, connection, seat.AccountName, ammo.Id, thrown.Position, thrown.Strength, at, ammo.DetonationTimer);
     }
@@ -664,7 +709,11 @@ public sealed partial class MagGameComponent : MediusComponent
             foreach (MagGame game in server.Games)
             {
                 foreach (PendingGrenade grenade in game.DueGrenades(server.Now))
+                {
+                    EndProjectile(game, grenade.Replica, grenade.Position);
                     Explode(game, grenade.Position, grenade.Ammo, grenade.Thrower);
+                }
+                MoveProjectiles(game);
                 RunRockets(game);
                 RunVehicleRespawns(game);
             }
@@ -691,6 +740,8 @@ public sealed partial class MagGameComponent : MediusComponent
     {
         if (attacker is not null && attacker != seat)
             seat.Attackers.Add(attacker);
+        // An OIC near: Take the Pain (kCharModDamageTaken -0.1) [data: character_leadership_abilities].
+        damage *= 1 + seat.Perk("kCharModDamageTaken");
         BotsOf(seat.Game)?.OnHurt(seat, attacker, damage);
         IncapacitationSettings incapacitation = data.BattleRules.Incapacitation;
         if (seat.Incapacitated)
@@ -848,8 +899,13 @@ public sealed partial class MagGameComponent : MediusComponent
     /// </summary>
     private void Resuscitate(ScertConnection connection, NetResuscitate message)
     {
-        if (ReservationOf(connection) is not { Alive: true } doctor)
-            return;
+        if (ReservationOf(connection) is { Alive: true } doctor)
+            Resuscitate(connection, doctor, message);
+    }
+
+    /// <summary>A revive by <paramref name="doctor"/>, a person's (from their message) or a bot's (<see cref="BotRevive"/>): the same rules for both.</summary>
+    private void Resuscitate(ScertConnection? connection, MagReservation doctor, NetResuscitate message)
+    {
         MagReservation? patient = NetHit.IsHandle(message.Patient) && NetHit.TypeOf(message.Patient) == types.Character
             ? doctor.Game.Seats.FirstOrDefault(s => s.CharacterIndex == NetHit.IndexOf(message.Patient) && s.CharacterCreated)
             : null;
@@ -877,6 +933,7 @@ public sealed partial class MagGameComponent : MediusComponent
         Log.Information("{Tag} {Connection}: {Doctor} revived {Patient} with {Health:0.#} of {Max:0.#} health", Tag, connection, doctor.AccountName, patient.AccountName, health, patient.MaxHealth);
         ToEveryone(patient.Game, patient.CharacterIndex, fields => CharacterObject.WriteDamage(fields, fieldsLayout, new DamageModel(health), basic), "revive");
         SendStats(doctor);
+        BotsOf(patient.Game)?.OnRevived(patient, doctor); // the brain hears of every revive, people's too
     }
 
     /// <summary>Kills every downed character whose bleed-out time has come.</summary>
@@ -904,8 +961,13 @@ public sealed partial class MagGameComponent : MediusComponent
     /// </summary>
     private void Heal(ScertConnection connection, NetHeal heal)
     {
-        if (ReservationOf(connection) is not { Alive: true } healer)
-            return;
+        if (ReservationOf(connection) is { Alive: true } healer)
+            Heal(connection, healer, heal);
+    }
+
+    /// <summary>A heal by <paramref name="healer"/>, a person's (from their message) or a bot's (<see cref="BotHeal"/>): the same rules for both.</summary>
+    private void Heal(ScertConnection? connection, MagReservation healer, NetHeal heal)
+    {
         int item = healer.Carried is { } carried && heal.ItemSlot < carried.Items.Length ? carried.Items[heal.ItemSlot] : -1;
         string? itemName = data.Items.Find(item)?.Name;
         if (data.BattleRules.HealOf(itemName) is not { } rules)
@@ -1180,7 +1242,14 @@ public sealed partial class MagGameComponent : MediusComponent
         // point's aircraft first (its aircraftPath, inbound flight time); SimCharacter::Respawn's own
         // state for it isn't read yet]. Elsewhere SetCharacterState(Basic) (0x435fc4).
         int state = spawnPoint.IsParachuteDrop ? data.PlayerStates.IdOf("Parachuting") : data.PlayerStates.Basic;
-        CharacterSpawn spawn = new(SpawnInVehicle(seat, seat.SpawnPoint) ?? NetCharacterState.Of(state), position, CharacterSpawn.PitchByte(0), CharacterSpawn.YawOf(spawnPoint.Yaw ?? 0),
+        // At a spawning vehicle (an APC, a bunker): the seat is taken now, standing where the vehicle
+        // is (it may have been driven off its point), and the clients are told of the seat
+        // straight after the respawn (MountAfterSpawn).
+        var aboard = SpawnInVehicle(seat, seat.SpawnPoint);
+        if (aboard is { } inSeat)
+            lock (inSeat.Vehicle)
+                position = inSeat.Vehicle.Position;
+        CharacterSpawn spawn = new(NetCharacterState.Of(state), position, CharacterSpawn.PitchByte(0), CharacterSpawn.YawOf(spawnPoint.Yaw ?? 0),
             new DamageModel(health), InventoryOf(seat, faction), seat.Character?.Skills);
         seat.Alive = true;
         seat.Health = health;
@@ -1198,6 +1267,8 @@ public sealed partial class MagGameComponent : MediusComponent
         Log.Information("{Tag} {Connection}: respawning {Account} (character {Character}) at spawn point {Point} of {Level}, {Position}, health {Health}{Drop}",
             Tag, connection, seat.AccountName, seat.CharacterIndex, seat.SpawnPoint, seat.Level, position, health, spawnPoint.IsParachuteDrop ? ", parachuting (drop zone)" : "");
         ToEveryone(seat.Game, seat.CharacterIndex, fields => CharacterObject.WriteRespawn(fields, fieldsLayout, spawn), "respawn");
+        if (aboard is { } mount)
+            MountAfterSpawn(seat, mount.Vehicle, mount.Seat, mount.Mounted, seat.SpawnCount);
     }
 
     /// <summary>

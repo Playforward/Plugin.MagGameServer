@@ -16,6 +16,17 @@ namespace Plugin.MagGameServer.Battle;
 /// </summary>
 public sealed record MagReservation(string AccessKey, int AccountId, string AccountName, uint GameId, uint Piuid, DateTime Expires, int JoinTransId)
 {
+    // A seat is one player's seat: equal only to itself. The record's
+    // generated equality, hash and ToString walk every property, and
+    // Healing.Healer and DownedBy point at seats, a self-heal at the seat
+    // itself: hashing a self-healing seat (Attackers.Add when it hurt
+    // someone) recursed until the stack overflowed and took the server down
+    // (2026-11-23, the first match with bots healing themselves). The hash
+    // also changed whenever a field did (AGENTS.md section 8).
+    public bool Equals(MagReservation? other) => ReferenceEquals(this, other);
+    public override int GetHashCode() => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this);
+    public override string ToString() => $"MagReservation {{ {AccountName}, character {ClientIndex} }}";
+
     /// <summary>The lobby (MLS) connection the join came in on, where the join is confirmed.</summary>
     public ScertConnection? Lobby { get; init; }
 
@@ -75,8 +86,18 @@ public sealed record MagReservation(string AccessKey, int AccountId, string Acco
     /// </summary>
     public IReadOnlyDictionary<string, double> Modifiers { get; set; } = new Dictionary<string, double>();
 
-    /// <summary>A skill modifier's sum, 0 without the skill.</summary>
-    public float Modifier(string name) => (float)Modifiers.GetValueOrDefault(name);
+    /// <summary>A modifier's sum: its skills' and its leadership perks' (<see cref="Perks"/>), 0 with neither.</summary>
+    public float Modifier(string name) => (float)(Modifiers.GetValueOrDefault(name) + Perks.GetValueOrDefault(name));
+
+    /// <summary>
+    /// The leadership perks it has now, by modifier name: its nearby leaders'
+    /// (MagGameComponent.Leaders.cs, worked out every second); empty when no
+    /// leader is near.
+    /// </summary>
+    public IReadOnlyDictionary<string, double> Perks { get; set; } = new Dictionary<string, double>();
+
+    /// <summary>A leadership perk's modifier alone, 0 without it: for where the server applies a perk that skills did not reach before.</summary>
+    public float Perk(string name) => (float)Perks.GetValueOrDefault(name);
 
     /// <summary>
     /// While the character is downed: when it bleeds out (server ms), who

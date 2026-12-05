@@ -277,18 +277,78 @@ public sealed class BotTests(GameServerFixture fixture)
             // Persona.Generate seeds in BotPersonaTests — five clock-seeded
             // bots are too few to bet a spread bound on — so here only the
             // range.
+            // Since WO-v2-equipment the brain picks the kit at every spawn
+            // (the loadout CHOICE, weighted by style: GearTests in the brain):
+            // a bot carries the kit it picked, or before the brain's answer
+            // arrives the kit its style gives (BotPersona.KitOf).
             Items items = GameData.For(fixture.Settings!.Version).Items;
             int maxLevel = MagSkillTable.Embedded(fixture.Settings!.Version).MaxLevel;
             foreach (MagReservation bot in seated)
             {
                 Persona persona = BotPersona.Of(bot.AccessKey)!;
-                Assert.Equal(persona.Style switch
-                {
-                    "overwatch" => "SniperRifle",
-                    "anchor" => "MachineGun",
-                    _ => "AssaultRifle",
-                }, items.CategoryOf(bot.Carried!.Items[0]));
+                Assert.Contains(items.CategoryOf(bot.Carried!.Items[0]), new[] { "SniperRifle", "MachineGun", "AssaultRifle" });
+                if (bot.SelectedLoadout is null)
+                    Assert.Equal(persona.Style switch
+                    {
+                        "overwatch" => "SniperRifle",
+                        "anchor" => "MachineGun",
+                        _ => "AssaultRifle",
+                    }, items.CategoryOf(bot.Carried!.Items[0]));
                 Assert.InRange(bot.Character!.Level, 1, maxLevel);
+            }
+
+            // A bot's heal goes the person's way (BotHeal → the Heal handler):
+            // one carrying a first aid pack, hurt, heals over the pack's time.
+            if (seated.FirstOrDefault(b => b.Alive && b.Carried!.Items.Skip(4).Take(2).Any(i => items.Find(i)?.Name == "first_aid_pack")) is { } patient)
+            {
+                byte slot = (byte)Array.FindIndex(patient.Carried!.Items, i => items.Find(i)?.Name == "first_aid_pack");
+                patient.Health = patient.MaxHealth * 0.3f;
+                float hurt = patient.Health;
+                fixture.Component!.BotHeal(patient, patient, slot);
+                await Until(() => patient.Health > hurt + 5 || !patient.Alive ? patient : null, "the bot's first aid to heal it");
+            }
+
+            // A bot's throw (items 4, 6, 8) goes the person's way, aimed by the
+            // server's own flight to land near the point the brain chose.
+            if (seated.FirstOrDefault(b => b.Alive && b.Position is not null && items.Find(b.Carried!.Items[4])?.Name?.StartsWith("grenade_frag") == true) is { } thrower)
+            {
+                System.Numerics.Vector3 feet = thrower.Position!.Value;
+                System.Numerics.Vector3 hand = feet + new System.Numerics.Vector3(0, 1.5f, 0);
+                System.Numerics.Vector3 aim = feet + new System.Numerics.Vector3(12, 0, 5); // 13 m off, on the same floor
+                int grenadesBefore = match.Grenades.Count;
+                fixture.Component!.BotThrow(thrower, 4, hand, aim);
+                PendingGrenade grenade = Assert.Single(match.Grenades.Skip(grenadesBefore));
+                Assert.True(System.Numerics.Vector2.Distance(new(grenade.Position.X, grenade.Position.Z), new(aim.X, aim.Z)) < 2.5f,
+                    $"meant for {aim}, lands at {grenade.Position}");
+            }
+
+            // A bot's rocket (item 5) goes the person's way: a rocket in the server's flight.
+            if (seated.FirstOrDefault(b => b.Alive && b.Position is not null && items.CategoryOf(b.Carried!.Items[3]) == "RocketLauncher") is { } gunner)
+            {
+                System.Numerics.Vector3 eye = gunner.Position!.Value + new System.Numerics.Vector3(0, 1.6f, 0);
+                int rocketsBefore = match.Rockets.Count;
+                fixture.Component!.BotLaunch(gunner, 3, eye, eye + new System.Numerics.Vector3(10, 0, 0));
+                Assert.Equal(rocketsBefore + 1, match.Rockets.Count);
+            }
+
+            // A bot's revive goes the person's way too (BotRevive → the Resuscitate
+            // handler): a downed teammate stands up with the doctor's share.
+            if (seated.Where(b => b.Alive).GroupBy(b => b.Team).FirstOrDefault(t => t.Count() >= 2) is { } pair)
+            {
+                MagReservation doctor = pair.First(), downed = pair.Skip(1).First();
+                doctor.Modifiers = new Dictionary<string, double> { ["kCharModResuscitatePercent"] = 0.5 };
+                downed.Health = 0;
+                downed.BleedsOutAt = fixture.Server!.Now + 30_000;
+                fixture.Component!.BotRevive(doctor, downed);
+                Assert.False(downed.Incapacitated);
+                Assert.Equal(downed.MaxHealth * 0.5f, downed.Health, 0.5f);
+
+                // And a downed bot's give_up: it dies now, as a person's press to respawn early.
+                downed.Health = 0;
+                downed.BleedsOutAt = fixture.Server!.Now + 30_000;
+                fixture.Component!.BotGiveUp(downed);
+                Assert.False(downed.Alive);
+                Assert.False(downed.Incapacitated);
             }
 
             // The player's own hit on a bot hurts it.

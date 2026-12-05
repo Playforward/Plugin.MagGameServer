@@ -69,4 +69,15 @@ public sealed class ItemDetails
     /// <summary>A weapon's category (weapons.lua; a WEAPON_CATEGORY number, see <see cref="Items.CategoryOf"/>).</summary>
     [JsonPropertyName("category")]
     public int? Category { get; init; }
+
+    /// <summary>A weapon's magazines at spawn (weapons.lua): a grenade's or mine's count, a launcher's rockets.</summary>
+    [JsonPropertyName("initialMagazineCount")]
+    public int? InitialMagazineCount { get; init; }
+
+    /// <summary>An active item's uses and the seconds between them (active_items.lua).</summary>
+    [JsonPropertyName("maxUses")]
+    public int? MaxUses { get; init; }
+
+    [JsonPropertyName("cooldownTime")]
+    public float? CooldownTime { get; init; }
 }

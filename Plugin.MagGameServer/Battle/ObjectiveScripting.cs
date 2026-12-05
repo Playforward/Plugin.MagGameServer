@@ -257,8 +257,8 @@ public sealed class ObjectiveScripting
     /// <summary>
     /// CommandAbility_Enable_* and _Disable_*: which leader abilities a
     /// platoon has, by objective (2.12 binding 0x6e2a18 calls the platoon's
-    /// slot 0x54). Kept for when the abilities exist: a leader ability isn't
-    /// simulated yet, so nothing reads this.
+    /// slot 0x54). Read by the leaders' ability checks (<c>ScriptAllows</c>),
+    /// with the platoon's name from mag-squad-spawns.json.
     /// </summary>
     internal void SetAbility(string ability, string platoon, bool enabled)
     {

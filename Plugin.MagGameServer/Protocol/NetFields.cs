@@ -102,6 +102,17 @@ public sealed class CharacterFields(IReadOnlyList<NetField> fields)
     public int InventoryHandle => Only("NetInventoryHandle");
     /// <summary>MagNetCharacterRecordSkills, owned by the server: the soldier's skill words (<see cref="CharacterObject.WriteSkills"/>).</summary>
     public int Skills => Only("MagNetCharacterRecordSkills");
+    /// <summary>
+    /// NetDataMagInfo (2.12 field 19, markup, owned by the server): the soldier's
+    /// level, specialty and so on (<see cref="MagInfo"/>); null in a build without it.
+    /// </summary>
+    public int? MagInfo => Fields.SingleOrDefault(f => f.Type == "NetDataMagInfo")?.Index;
+    /// <summary>
+    /// 2.12: the u8 registered right after NetDataMagInfo (field 20, +0x844,
+    /// value +0x85d, setter 0x714e8c): the leadership level a member inherits
+    /// from a leader near it (1 squad, 2 platoon, 3 OIC); null without it.
+    /// </summary>
+    public int? InheritedLeadership => MagInfo is { } i && i + 1 < Fields.Count && Fields[i + 1].Type == "u8" ? i + 1 : null;
     /// <summary>The two NetInventoryItem fields the client sends, in order.</summary>
     public IReadOnlyList<int> Items => [.. Fields.Where(f => f.Type == "NetInventoryItem").Select(f => f.Index)];
 

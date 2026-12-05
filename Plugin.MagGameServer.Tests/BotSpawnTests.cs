@@ -132,4 +132,111 @@ public sealed class BotSpawnTests
         }
         Assert.NotEmpty(report);
     }
+
+    /// <summary>
+    /// Squad lanes (2026-12-04): a bot spawns at its own squad's points (its
+    /// bunker, its corner) while any is open, and never at a point the map
+    /// shows there is no way off, while there is another.
+    /// </summary>
+    [Fact]
+    public void A_bot_spawns_at_its_squads_own_points_and_never_where_it_cannot_leave()
+    {
+        const string Canal = "mag_canal_final";
+        Protocol.NetObjectTypes types = GameData.For(Plugin.Medius.Extensions.Mag.MagClientVersion.Patch212).ObjectTypes;
+        HashSet<ushort> own = [.. SquadSpawns.Of(Canal, 3, types).Select(p => p.Index)];
+        Assert.NotEmpty(own);
+        Random random = new(3);
+        Dictionary<int, int> cursor = [];
+        Dictionary<ushort, bool> active = [];
+        List<ushort> picks = [.. Enumerable.Range(0, 100).Select(_ => BotGame.PickSpawnPoint(Canal, 0, active, random, cursor, own: own)!.Value)];
+        Assert.All(picks, p => Assert.Contains(p, own));
+        List<ushort> all = [.. Enumerable.Range(0, 100).Select(_ => BotGame.PickSpawnPoint(Canal, 0, active, random, cursor)!.Value)];
+        Assert.Contains(all, p => !own.Contains(p));
+
+        HashSet<ushort> trapped = [20, 23];
+        List<ushort> anyPoint = [.. Enumerable.Range(0, 300).Select(_ => BotGame.PickSpawnPoint(Canal, 0, active, random, cursor, trapped: trapped)!.Value)];
+        Assert.DoesNotContain(anyPoint, trapped.Contains);
+        Assert.NotEqual((ushort?)20, BotGame.NearestOpenPoint(Canal, 0, active, new Vector3(208.65f, 115.71f, 685.46f), trapped));
+    }
+
+    /// <summary>
+    /// On Voz's package the defenders' points 32, 35, 39 and 42 stand on a
+    /// raised deck the mesh has no way off (2026-12-04): found as trapped.
+    /// Needs the built package (RE-Work/mag/v212/maps/v3, or MAG_BOT_MAPS).
+    /// </summary>
+    [Fact]
+    public void Spawn_points_with_no_way_off_are_found_on_the_map()
+    {
+        const string level = "mag_voz_final";
+        string dir = Environment.GetEnvironmentVariable("MAG_BOT_MAPS")
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents/projects/RE-Work/mag/v212/maps/v3");
+        string? file = Directory.Exists(dir) ? Directory.GetFiles(dir, level + "-*.bbmap").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault() : null;
+        if (file is null)
+            Assert.Skip($"no map package for {level} in {dir} (set MAG_BOT_MAPS)");
+        GridMap map = GridMap.Deserialize(File.ReadAllBytes(file));
+        IReadOnlySet<ushort> trapped = BotGame.TrappedPoints(level, map).Result;
+        Assert.Equal(new ushort[] { 32, 35, 39, 42 }, trapped.Order().ToArray());
+    }
+
+    /// <summary>
+    /// A bunker's spawn point is inside the bunker, solid on the map since the
+    /// objective structures went on it (2026-12-05): it is judged by where one
+    /// gets out (its dismount point), so bots still spawn in bunkers. Here a
+    /// trapped origin with an open exit is not trapped.
+    /// </summary>
+    [Fact]
+    public void A_bunker_spawn_is_judged_by_its_exit()
+    {
+        const string level = "mag_voz_final";
+        string dir = Environment.GetEnvironmentVariable("MAG_BOT_MAPS")
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents/projects/RE-Work/mag/v212/maps/v3");
+        string? file = Directory.Exists(dir) ? Directory.GetFiles(dir, level + "-*.bbmap").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault() : null;
+        if (file is null)
+            Assert.Skip($"no map package for {level} in {dir} (set MAG_BOT_MAPS)");
+        GridMap map = GridMap.Deserialize(File.ReadAllBytes(file));
+        // Point 32 stands on Voz's raised deck (no way off); its "exit" here is open ground by spawn point 0.
+        Vector3 open = SpawnPoints.Info(level, 0)!.Position.ToVector();
+        IReadOnlySet<ushort> trapped = BotGame.TrappedPoints(level, map, new Dictionary<ushort, Vector3> { [32] = open }).Result;
+        Assert.DoesNotContain((ushort)32, trapped);
+        Assert.Contains((ushort)35, trapped);
+    }
+
+    /// <summary>
+    /// The levels' boundaries as the body reads them (Boundaries): on every
+    /// level each side's spawn points are inside its own boundary, and Subpen's
+    /// mountains past both sides' are out (the owner saw bots there, 2026-12-05).
+    /// </summary>
+    [Fact]
+    public void Every_sides_spawns_are_inside_its_own_boundary()
+    {
+        string[] levels = ["mag_alaska_subpen_final", "mag_voz_final", "mag_canal_final", "mag_baku_final", "mag_unalaska_final", "mag_panama_military_base_final",
+            "mag_kennicott_final", "mag_cosmodrome_final", "mag_remote_comms_final", "mag_3fsabotage_raven_final", "mag_3f_sabotage_sver_final",
+            "mag_3fsabotage_valor_final", "mag_interdiction_raven_final", "mag_interdiction_sver_final", "mag_interdiction_valor_final",
+            "mag_raven_sup_final", "mag_sver_sup_final", "mag_valour_sup_final"];
+        foreach (string level in levels)
+            foreach ((ushort index, SpawnPointInfo info) in SpawnPoints.All(level))
+            {
+                Vector2[]? own = Boundaries.Of(level, info.Team ?? -1);
+                Assert.True(own is not null, $"{level}: no boundary for team {info.Team}");
+                Assert.True(Boundaries.Inside(own!, new Vector2(info.Position.X, info.Position.Z)), $"{level}: point {index} outside its side's boundary");
+            }
+        Vector2[] attackers = Boundaries.Of("mag_alaska_subpen_final", 0)!, defenders = Boundaries.Of("mag_alaska_subpen_final", 1)!;
+        Assert.False(Boundaries.Inside(attackers, new Vector2(20, 20)) || Boundaries.Inside(defenders, new Vector2(20, 20)));
+        Assert.Null(Boundaries.Of("mag_alaska_subpen_final", 2));
+        Assert.NotNull(Boundaries.Of("mag_3fsabotage_raven_final", 2));
+    }
+
+    /// <summary>A respawn rushed to an armed structure still takes one of the squad's own points (2026-12-05).</summary>
+    [Fact]
+    public void A_rushed_respawn_stays_with_the_squads_points()
+    {
+        const string level = "mag_alaska_subpen_final";
+        Protocol.NetObjectTypes types = GameData.For(Plugin.Medius.Extensions.Mag.MagClientVersion.Patch212).ObjectTypes;
+        HashSet<ushort> own = [.. SquadSpawns.Of(level, 16, types).Select(p => p.Index)];
+        Assert.Equal(new ushort[] { 40, 41, 42 }, own.Order().ToArray());
+        // Next to squad 21's points, far from squad 16's: still one of squad 16's.
+        SpawnPointInfo far = SpawnPoints.Info(level, 55)!;
+        ushort? pick = BotGame.NearestOpenPoint(level, 1, new Dictionary<ushort, bool>(), far.Position.ToVector(), own: own);
+        Assert.Contains(pick!.Value, own);
+    }
 }

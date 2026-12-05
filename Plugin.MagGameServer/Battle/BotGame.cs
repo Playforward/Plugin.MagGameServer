@@ -19,6 +19,8 @@ internal sealed class Bot(MagReservation seat, int slot)
     public bool Sprinting;
     public int SpawnSeen = -1;
     public uint RespawnAt;
+    /// <summary>The armed structure of its side its next spawn was last chosen for (MAG space; default for none): a new one makes it choose again.</summary>
+    public System.Numerics.Vector3 RushedFor;
 
     // Controls, as the brain last set them.
     public float MoveX, MoveY, LookX, LookY;
@@ -50,6 +52,45 @@ internal sealed class Bot(MagReservation seat, int slot)
     public int SentState = -1;
     public int SentAmmo = -1;
     public bool SentReloading, SentKit;
+
+    // Gear (BotBrain WO-v2-equipment, BotGear.cs): what it carries this life
+    // (Heavy, Gear1, Gear2 in that order, the order of the cooldown bytes),
+    // until when its hands are busy with an item and which ItemSlot is in
+    // them, the loadout index behind each option last offered, and what the
+    // clients were told is in hand (-1: the gun).
+    public readonly List<BotGearItem> Gear = [];
+    public uint BusyUntil;
+    public int HandSlot = -1, SentHandSlot = -1;
+    /// <summary>A launcher in the hands (item 5): its ItemSlot (-1 none), since when raised, until when held up, whether it has fired.</summary>
+    public int LauncherSlot = -1;
+    public uint LauncherRaisedAt, LauncherUntil;
+    public bool LauncherFired;
+    /// <summary>Downed: whether the brain was told, and whether its give_up was carried out.</summary>
+    public bool WasDown, GiveUpSent;
+    public int[] OfferedLoadouts = [];
+
+    // Guns and seats (BotTurret; BotBrain's turret and ride modes): the
+    // vehicle and seat it sits in (null, -1 on foot), the mode that gives,
+    // its turret and the turret's numbers, where the gun points (the brain's
+    // space, absolute), its heat and lockout, the time since its last shot,
+    // the weapon's spread, and what the clients were last told of the gun.
+    public VehicleRun? Vehicle;
+    public int VehicleSeat = -1;
+    public ControlMode Mode = ControlMode.FootShooter, SentMode = ControlMode.FootShooter;
+    public TurretRun? Turret;
+    public VehicleTurretData? TurretData;
+    public float GunYaw, GunPitch, Heat, LockedFor, SinceGunShot = 100f, GunSpreadNow;
+    public WeaponSpread GunSpread = WeaponSpread.Rifle;
+    public int GunRounds = 250, SentGunRounds = -1;
+    public float SentGunYaw = float.NaN, SentGunPitch = float.NaN;
+
+    // At the wheel (BotDrive, BotGame.Drive.cs): the vehicle as the server moves it, what the
+    // clients were last told of it, and when it last struck each character.
+    public BotBrain.Maps.GroundVehicle? Motion;
+    public Vector3 SentVehicleAt;
+    public Quaternion SentVehicleRotation;
+    public float SentThrottle = float.NaN;
+    public readonly Dictionary<ushort, uint> StruckAt = [];
 }
 
 /// <summary>
@@ -61,24 +102,47 @@ internal sealed class Bot(MagReservation seat, int slot)
 /// It decides nothing: where a bot goes and when it fires come from the
 /// brain as stick and trigger input.
 /// </summary>
-internal sealed class BotGame : IDisposable
+internal sealed partial class BotGame : IDisposable
 {
     public const int TickHz = 30;
     public const float Dt = 1f / TickHz;
     public const float EyeHeight = 1.6f, BodyHeight = 1.8f, HeadHeight = 1.5f, BodyRadius = 0.4f;
     public const int Magazine = 30;
-    public const uint BitFire = 1, BitSprint = 2, BitReload = 4, BitInteract = 8;
+    public const uint BitFire = 1, BitSprint = 2, BitReload = 4, BitInteract = 8, BitUseItem = 16, BitGiveUp = 32;
 
-    /// <summary>Running and sprinting speed: the medians of logged players (4.17 and 5.82 m/s, 2026-11-03 on).</summary>
-    public const float RunSpeed = 4.2f, SprintSpeed = 5.8f;
+    /// <summary>
+    /// Running and sprinting speed, forward and to the side, m/s: character.zpr's
+    /// fFwdMoveRate 4.5, fSideMoveRate 4, fFwMoveRate_Sprint 6, fLRMoveRate_Sprint 5.5
+    /// (2026-12-04; before, the medians of logged players, 4.17 and 5.82, which mix
+    /// in strafing and armour). Backward runs at the forward rate [guess].
+    /// </summary>
+    public const float RunSpeed = 4.5f, SprintSpeed = 6.0f, SideRunSpeed = 4.0f, SideSprintSpeed = 5.5f;
     /// <summary>How fast a parachute comes down, m/s [guess: MAG's LALO descent is not read; about 8 s from Kennicott's 43 m].</summary>
     public const float ParachuteSpeed = 5.5f;
+    /// <summary>Top speed along a stick direction: the forward and side rates on an ellipse between them.</summary>
+    internal static float Speed(Vector2 stick, bool sprinting)
+    {
+        float forward = sprinting ? SprintSpeed : RunSpeed, side = sprinting ? SideSprintSpeed : SideRunSpeed;
+        float length = stick.Length();
+        if (length < 1e-6f)
+            return forward;
+        float x = stick.X / length / side, y = stick.Y / length / forward;
+        return 1f / MathF.Sqrt(x * x + y * y);
+    }
+
     /// <summary>SpawnPointCategory Forward (Insertion 0, Alternate 1, Forward 2; the drop zones are 2).</summary>
     internal const int ForwardCategory = 2;
     /// <summary>The share of respawns that take an open forward spawn, as most people do once one opens [guess].</summary>
-    internal const double ForwardShare = 0.75;
+    internal const double ForwardShare = 0.85;
 
-    private static readonly LookSpec Look = new() { MaxTurnDegS = 220, MaxPitchDegS = 140, Deadzone = 0.1f, CurveExponent = 2 };
+    /// <summary>
+    /// Turning, from the game: character.zpr fRotationRate 3 and fPitchRate 2.5 read as
+    /// radians a second [guess: the unit] (172 and 143 deg/s); input_config.zpr StickTuning
+    /// DeadzoneMin 0.1; camera/inputcurves/normal_x.zpr base_speedCurvePower 1.2 as the
+    /// stick's exponent [guess] (its speed ramp and full-stick turn-around boost are not
+    /// modelled). Before 2026-12-04: 220, 140, 0.1, 2 [guess].
+    /// </summary>
+    private static readonly LookSpec Look = new() { MaxTurnDegS = 171.9f, MaxPitchDegS = 143.2f, Deadzone = 0.1f, CurveExponent = 1.2f };
 
     private readonly MagGameComponent _host;
     private readonly MagGame _game;
@@ -106,6 +170,34 @@ internal sealed class BotGame : IDisposable
     private BotObjectives? _objectives;
     /// <summary>Starts and releases of objective steps decided in a tick, carried out after it outside the lock (a step's change can set off a blast, whose damage comes back here).</summary>
     private readonly List<(Bot Bot, BotObjectives.Entry Entry, bool Start)> _work = [];
+    /// <summary>Gear: the brain's "use item" commands waiting for the tick (carried out outside the lock, like objective work), and loadout choices to send.</summary>
+    private readonly List<(Bot Bot, CommandRecord Command)> _uses = [];
+    private readonly List<ChoiceMessage> _choices = [];
+    /// <summary>Repair kit uses decided in a tick (item 3), carried out outside the lock.</summary>
+    private readonly List<(Bot Bot, ObjectiveRun Run)> _repairUses = [];
+    /// <summary>Repair kit uses on vehicles this tick (2026-12-01), carried out outside the lock.</summary>
+    private readonly List<(Bot Bot, VehicleRun Vehicle)> _vehicleRepairs = [];
+    /// <summary>Rockets fired in a tick (item 5): the bot, the launcher's ItemSlot, the hand and a point along the aim (MAG space), carried out outside the lock.</summary>
+    private readonly List<(Bot Bot, byte Slot, Vector3 Hand, Vector3 Along)> _launches = [];
+    /// <summary>Seat commands (BotBrain's "seat", item id 255) waiting for the tick, carried out outside the lock; the game's gun classes; who rides (out of sight and fire); and the seats last reported, for seat_change.</summary>
+    private readonly List<(Bot Bot, CommandRecord Command)> _seatAsks = [];
+    private BotTurret.Catalog _guns = new();
+    private WeaponSpreadTable? _spreads;
+    private readonly HashSet<ushort> _riding = [];
+
+    /// <summary>Characters at a bunker's gun this tick: behind the gun, so only their head and shoulders take a bot's bullet (a ground vehicle's gunner is inside, <see cref="_riding"/>).</summary>
+    private readonly HashSet<ushort> _atGuns = [];
+
+    /// <summary>How much of a gunner shows above the gun and its shield, metres from the top of the body [guess: the models aren't read].</summary>
+    public const float GunnerExposed = 0.6f;
+    private readonly Dictionary<ushort, (uint Vehicle, byte Seat)> _seatsSeen = [];
+    /// <summary>Gun aims to send this replication, outside the lock.</summary>
+    private readonly List<(TurretRun Run, Dictionary<int, Action<Plugin.MagGameServer.Protocol.FieldWriter>> Values)> _aims = [];
+    /// <summary>Downed phases to send, and give-ups to carry out outside the lock.</summary>
+    private readonly List<PhaseMessage> _phases = [];
+    private readonly List<Bot> _giveUps = [];
+    private GameData? _data;
+    private Dictionary<int, ItemSpec> _gearSpecs = [];
     private TcpClient? _client;
     private FrameStream? _frames;
     private Thread? _thread;
@@ -141,13 +233,17 @@ internal sealed class BotGame : IDisposable
     {
         _fillTo = fillPerTeam;
         _shortSince = new uint[_game.TeamCount];
+        _data = GameData.For(version);
         _objectives = _host.BotObjectivesFor(_game);
+        _trapped = TrappedPoints(_game.Level, _map, SpawnExits());
+        _spreads = WeaponSpreadTable.For(version);
+        _guns = BotTurret.Catalog.For(_host.BotVehicles(_game), _spreads.Find, _data);
         try
         {
             _client = new TcpClient { NoDelay = true };
             _client.Connect(host, port);
             _frames = new FrameStream(_client.GetStream());
-            _frames.WriteJson(MessageType.Hello, Manifest(version));
+            _frames.WriteJson(MessageType.Hello, WithGuns(Manifest(version)));
             if (!_frames.Read(out MessageType type, out ReadOnlyMemory<byte> payload) || type != MessageType.Welcome)
                 throw new IOException("the brain did not answer HELLO with WELCOME");
             Welcome welcome = Json.Decode<Welcome>(payload.Span);
@@ -177,12 +273,17 @@ internal sealed class BotGame : IDisposable
             // membership is final — read it and put each party in one squad
             // before any client is shown a bot.
             SeatPartiesTogether();
+            // Leaders (BotGame.Leaders.cs): appointed once the squads are final, before anyone is shown a squad.
+            LeadTick();
             foreach (Bot bot in _bots)
             {
                 _host.ShowBot(bot.Seat);
                 bot.Seat.RespawnRequested = true;
             }
             _frames.WriteJson(MessageType.Objectives, _objectives.Any ? _objectives.Message() : new ObjectivesMessage());
+            // Gear: each bot picks its first loadout before the match goes live (the reply comes on the read loop).
+            foreach (Bot bot in _bots)
+                _frames.WriteJson(MessageType.Choice, Offer(bot));
             _frames.WriteJson(MessageType.Phase, new PhaseMessage { Phase = "live" });
 
             new Thread(ReadLoop) { IsBackground = true, Name = $"mag-bots-read-{_game.Id}" }.Start();
@@ -212,7 +313,7 @@ internal sealed class BotGame : IDisposable
         {
             ["foot_shooter"] = new ControlModeSpec
             {
-                Actions = ["fire", "sprint", "reload", "interact"],
+                Actions = ["fire", "sprint", "reload", "interact", "use_item", "give_up"],
                 Look = Look,
                 Move = new MoveSpec { WalkMS = RunSpeed, SprintMS = SprintSpeed },
             },
@@ -224,10 +325,30 @@ internal sealed class BotGame : IDisposable
         // (MagGameComponent.SeatBot) — is looked up per life at the first
         // shot (MagGameComponent.BotGun), which supplies the real spread and
         // refire.
-        Items = [new ItemSpec { Id = 1, Class = "rifle", Fire = "auto", Mag = Magazine, ReloadS = 2.4f, RoundsPerS = 10, RangeM = [5, 80] }],
-        Objectives = _objectives?.Any == true ? ["interact", "score_race"] : ["score_race"],
+        // Since WO-v2-equipment the gun classes the kits carry and the gear,
+        // by use and effects (BotGear.Manifest); the brain picks a kit at
+        // every spawn through the loadout CHOICE.
+        Items = [.. ManifestItems(), .. _guns.Items],
+        // Guns and seats (BotTurret): only in a game that has vehicles.
+        Vehicles = _guns.Vehicles,
+        // Leaders' orders, marks and strikes (BotGame.Leaders.cs), per team.
+        Abilities = LeaderAbilities(),
+        StrikeSharedCooldownS = MagGameComponent.StrikeSharedCooldownS,
+        Objectives = _objectives?.Any == true ? ["interact", "carry", "score_race"] : ["score_race"],
         Map = new MapRef { Id = _map.Id, Hash = _map.Hash() },
     };
+
+    /// <summary>The turret and ride modes, in a game with vehicles (BotTurret): a gun fires; a ride only looks.</summary>
+    private Manifest WithGuns(Manifest manifest)
+    {
+        if (_guns.Vehicles.Count == 0)
+            return manifest;
+        manifest.ControlModes["turret"] = new ControlModeSpec { Actions = ["fire"], Look = BotTurret.Look };
+        manifest.ControlModes["ride"] = new ControlModeSpec { Look = Look };
+        if (_guns.Vehicles.Any(v => v.Drive is not null))
+            manifest.ControlModes["drive"] = new ControlModeSpec { Look = Look }; // axis 0 the wheel, axis 1 the pedals (BotDrive)
+        return manifest;
+    }
 
     private IEnumerable<int[]> HostilePairs()
     {
@@ -241,6 +362,7 @@ internal sealed class BotGame : IDisposable
     {
         MagReservation seat = _host.SeatBot(_game, team, take.Name, take.Slot, take.AccountId);
         Bot bot = new(seat, take.Slot);
+        NoteStanding(seat, take);
         _bots.Add(bot);
         _bySlot[bot.Slot] = bot;
         _bySeat[seat] = bot;
@@ -283,7 +405,7 @@ internal sealed class BotGame : IDisposable
                 roster.Add((party, byParty[party] = members = []));
             members.Add(bot.Seat);
         }
-        Dictionary<MagReservation, ushort> homed = PartySquads(_game.Seats, roster, _host.SquadSearch, SquadObject.MemberSlots);
+        Dictionary<MagReservation, ushort> homed = PartySquads(_game.Seats, roster, team => _host.SquadSearch(team, _game), SquadObject.MemberSlots);
         foreach ((int party, List<MagReservation> members) in roster)
         {
             if (members.Count < 2)
@@ -299,6 +421,56 @@ internal sealed class BotGame : IDisposable
             Log.Information("[mag/bots] game {Game}: party {Party} ({Names}) shares squad {Squad}",
                 _game.Id, party, string.Join(", ", members.Select(m => m.AccountName)), squad);
         }
+        HashSet<MagReservation> together = new(homed.Keys, ReferenceEqualityComparer.Instance);
+        foreach ((MagReservation seat, ushort squad) in SpillOverfull(_game.Seats, team => _host.SquadSearchThenAll(team, _game), SquadObject.MemberSlots, together))
+        {
+            Log.Information("[mag/bots] game {Game}: {Name} moved from full squad {From} to squad {To}", _game.Id, seat.AccountName, seat.SquadIndex, squad);
+            seat.SquadIndex = squad;
+        }
+    }
+
+    /// <summary>
+    /// Moves for every squad over <paramref name="memberSlots"/>: its extra
+    /// seats, those not in <paramref name="keep"/> first (a party homed there
+    /// stays together), each to the first squad of its team, in
+    /// <paramref name="squadsOf"/>'s order, with room. A party that fits no
+    /// squad stays where its members were seated, which the party homing had
+    /// counted as empty: Domination 2026-12-03 had squads of 15 and 12, and
+    /// the person's client froze as they opened the map [guess: the map's
+    /// squads hold 8].
+    /// </summary>
+    internal static List<(MagReservation Seat, ushort Squad)> SpillOverfull(IReadOnlyList<MagReservation> seats, Func<int, IEnumerable<int>> squadsOf,
+        int memberSlots, IReadOnlySet<MagReservation> keep)
+    {
+        List<(MagReservation, ushort)> moves = [];
+        foreach (int team in seats.Select(s => s.Team).Distinct().ToList())
+        {
+            Dictionary<int, List<MagReservation>> bySquad = seats.Where(s => s.Team == team).GroupBy(s => (int)s.SquadIndex).ToDictionary(g => g.Key, g => g.ToList());
+            foreach (int squad in bySquad.Keys.Order().ToList())
+            {
+                List<MagReservation> members = bySquad[squad];
+                // Stays first: people, then a homed party, then everyone else; the tail spills.
+                List<MagReservation> order = [.. members.OrderBy(s => s.IsBot ? 1 : 0).ThenBy(s => keep.Contains(s) ? 0 : 1)];
+                foreach (MagReservation extra in order.Skip(memberSlots))
+                {
+                    int? to = null;
+                    foreach (int q in squadsOf(team))
+                        if (q != squad && (bySquad.GetValueOrDefault(q)?.Count ?? 0) < memberSlots)
+                        {
+                            to = q;
+                            break;
+                        }
+                    if (to is not { } target)
+                        break; // the team is full: nowhere to go
+                    members.Remove(extra);
+                    if (!bySquad.TryGetValue(target, out List<MagReservation>? into))
+                        bySquad[target] = into = [];
+                    into.Add(extra);
+                    moves.Add((extra, (ushort)target));
+                }
+            }
+        }
+        return moves;
     }
 
     /// <summary>
@@ -359,8 +531,146 @@ internal sealed class BotGame : IDisposable
     /// </summary>
     private void ChooseSpawnPoint(Bot bot)
     {
-        if (PickSpawnPoint(_game.Level, bot.Seat.Team, _game.SpawnPointsActive, _random, _spawnCursor, PartyCentroid(bot)) is { } point)
+        // Only ever its own squad's points while one is open: each squad has its Insertion and Alternate points
+        // and a Forward one once it opens (the level's platoon objects [data]; the owner, live 2026-12-05).
+        HashSet<ushort> own = OwnPoints(bot);
+        // An APC of its squad driven forward draws respawns at its point (BotGame.Drive.cs).
+        if (ForwardApcPoint(bot.Seat.Team, own) is { } forward)
+        {
+            bot.Seat.SpawnPoint = forward;
+            return;
+        }
+        // A charge running on one of its side's structures: most respawn at the open point nearest it, to pull
+        // it before the fuse runs out (the owner: "I remember trying to spawn at the bunker to quickly go and
+        // disarm it", 2026-12-04) [guess at the share].
+        IReadOnlySet<ushort> trapped = _trapped.IsCompletedSuccessfully ? _trapped.Result : EmptyPoints;
+        if (_objectives?.ArmedOf(bot.Seat.Team).FirstOrDefault() is { } armed && armed != default && _random.NextDouble() < RushToChargeShare
+            && NearestOpenPoint(_game.Level, bot.Seat.Team, _game.SpawnPointsActive, armed, trapped, own) is { } near)
+        {
+            bot.Seat.SpawnPoint = near;
+            return;
+        }
+        if (PickSpawnPoint(_game.Level, bot.Seat.Team, _game.SpawnPointsActive, _random, _spawnCursor, PartyCentroid(bot), own, trapped) is { } point)
             bot.Seat.SpawnPoint = point;
+    }
+
+    private static readonly IReadOnlySet<ushort> EmptyPoints = new HashSet<ushort>();
+
+    /// <summary>The spawn points of the bot's squad now (the level's platoon objects).</summary>
+    private HashSet<ushort> OwnPoints(Bot bot) => [.. _host.SquadSpawnPointsOf(bot.Seat).Select(p => p.Index)];
+
+    /// <summary>Whether a body standing at a point (the brain's x, y) would be inside a ground vehicle's hull (driven or parked; not a fixed gun).</summary>
+    internal bool IntoVehicle(Vector2 at)
+    {
+        foreach (VehicleRun v in _host.BotVehicles(_game))
+        {
+            int kind = _guns.ClassOf(v.Model);
+            if (kind < 0 || _guns.Vehicles[kind].Drive is not { } spec)
+                continue;
+            Vector3 p;
+            float yaw;
+            lock (v)
+            {
+                if (v.Destroyed || v.Returning)
+                    continue;
+                p = BotMath.ToBrain(v.Position.ToVector());
+                yaw = BotTurret.BrainYaw(v.Rotation);
+            }
+            Vector2 d = at - new Vector2(p.X, p.Y), f = new(MathF.Cos(yaw), MathF.Sin(yaw)), r = new(f.Y, -f.X);
+            if (MathF.Abs(Vector2.Dot(d, f)) < spec.LengthM / 2 + BodyRadius && MathF.Abs(Vector2.Dot(d, r)) < spec.WidthM / 2 + BodyRadius)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether a point on the brain's ground (x, y) is outside the side's boundary on this level; false where it has none.</summary>
+    internal bool OutOfBounds(int team, Vector2 at) =>
+        Boundaries.Of(_game.Level, team) is { } poly && !Boundaries.Inside(poly, BrainToBounds(at));
+
+    /// <summary>The brain's ground point in the boundary's axes (x = MAG X, y = MAG Z), through BotMath's own conversion.</summary>
+    private static Vector2 BrainToBounds(Vector2 at)
+    {
+        Vector3 mag = BotMath.ToMag(at, 0);
+        return new Vector2(mag.X, mag.Z);
+    }
+
+    /// <summary>One of the dismount points of the spawning vehicle (a bunker) standing on a spawn point, or null.</summary>
+    private System.Numerics.Vector3? BunkerExit(ushort point)
+    {
+        foreach (VehicleRun v in _host.BotVehicles(_game))
+            lock (v)
+                if (v.SpawnPoint == point && !v.Destroyed && v.Model.Data.IsSpawningVehicle == true && v.Model.Data.DismountPoints is { Count: > 0 } points)
+                    return v.DismountPosition((uint)_random.Next(points.Count)).ToVector();
+        return null;
+    }
+
+    /// <summary>Where one gets out of each spawning vehicle (a bunker), by its spawn point: its first dismount point (MAG space).</summary>
+    private Dictionary<ushort, Vector3> SpawnExits()
+    {
+        Dictionary<ushort, Vector3> exits = [];
+        foreach (VehicleRun v in _host.BotVehicles(_game))
+            lock (v)
+                if (v.Model.Data.IsSpawningVehicle == true && v.Model.Data.DismountPoints is { Count: > 0 })
+                    exits[v.SpawnPoint] = v.DismountPosition(0).ToVector();
+        return exits;
+    }
+    private Task<IReadOnlySet<ushort>> _trapped = Task.FromResult(EmptyPoints);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Task<IReadOnlySet<ushort>>> TrappedByMap = new();
+
+    /// <summary>
+    /// The level's spawn points a bot cannot walk out of on this map package:
+    /// standing on the mesh, it reaches under half as much of the map as the best
+    /// point does (Voz's raised deck and a box on Baku, 2026-12-04; Canal's
+    /// platforms until they were rebuilt with MAG's 5.5 m drop: ten bots stood
+    /// on one all match). People spawn there as ever; bots take another point.
+    /// Worked out once per package, off the tick thread; none until it is done.
+    /// Points in the air (drop zones) are never counted as trapped.
+    /// </summary>
+    internal static Task<IReadOnlySet<ushort>> TrappedPoints(string level, GridMap map, IReadOnlyDictionary<ushort, Vector3>? exits = null) => map.Nav is not { } nav
+        ? Task.FromResult(EmptyPoints)
+        : TrappedByMap.GetOrAdd(map.Id + "/" + map.Hash() + "/" + string.Join(",", (exits?.Keys ?? []).Order()), _ => Task.Run(() =>
+        {
+            List<(ushort Index, int Reach)> reach = [];
+            foreach ((ushort index, SpawnPointInfo info) in SpawnPoints.All(level))
+            {
+                // A bunker's point is inside the bunker (solid on the map since 2026-12-05): one spawns seated in it
+                // and gets out at a dismount point outside, so that is where it must lead somewhere.
+                Vector3 from = exits is not null && exits.TryGetValue(index, out Vector3 exit) ? exit : info.Position.ToVector();
+                if (!nav.Snap(BotMath.ToBrain(from), 3f, out Vector3 floor))
+                    continue;
+                reach.Add((index, nav.DistancesFrom(floor).Count(float.IsFinite)));
+            }
+            int best = reach.Count == 0 ? 0 : reach.Max(r => r.Reach);
+            IReadOnlySet<ushort> trapped = new HashSet<ushort>(reach.Where(r => r.Reach < best / 2).Select(r => r.Index));
+            if (trapped.Count > 0)
+                Serilog.Log.Information("[mag/bots] {Level}: bots will not spawn at points {Points}: no way off them on the map", level, string.Join(", ", trapped.Order()));
+            return trapped;
+        }));
+
+    /// <summary>[guess] The share of a side's respawns that go to the point nearest its armed structure.</summary>
+    internal const double RushToChargeShare = 0.6;
+
+    /// <summary>The team's open spawn point nearest a place (MAG space), or null when it has none open.</summary>
+    internal static ushort? NearestOpenPoint(string level, int team, IReadOnlyDictionary<ushort, bool> active, Vector3 at, IReadOnlySet<ushort>? trapped = null,
+        IReadOnlySet<ushort>? own = null)
+    {
+        ushort? best = null;
+        float bestDistance = float.MaxValue;
+        bool Open(ushort index, SpawnPointInfo info) => info.Team == team && (active.TryGetValue(index, out bool now) ? now : info.Active != false) && trapped?.Contains(index) != true;
+        // Its squad's own points, while any is open.
+        bool squadOnly = own is { Count: > 0 } && SpawnPoints.All(level).Any(p => own.Contains(p.Index) && Open(p.Index, p.Info));
+        foreach ((ushort index, SpawnPointInfo info) in SpawnPoints.All(level))
+        {
+            if (!Open(index, info) || squadOnly && !own!.Contains(index))
+                continue;
+            float d = Vector2.DistanceSquared(new Vector2(info.Position.X, info.Position.Z), new Vector2(at.X, at.Z));
+            if (d < bestDistance)
+            {
+                bestDistance = d;
+                best = index;
+            }
+        }
+        return best;
     }
 
     /// <summary>
@@ -391,10 +701,17 @@ internal sealed class BotGame : IDisposable
     }
 
     /// <summary>The pick behind <see cref="ChooseSpawnPoint"/>: <paramref name="cursor"/> counts picks per team and kind.</summary>
-    internal static ushort? PickSpawnPoint(string level, int team, IReadOnlyDictionary<ushort, bool> active, Random random, Dictionary<int, int> cursor, Vector2? partyAt = null)
+    internal static ushort? PickSpawnPoint(string level, int team, IReadOnlyDictionary<ushort, bool> active, Random random, Dictionary<int, int> cursor, Vector2? partyAt = null,
+        IReadOnlySet<ushort>? own = null, IReadOnlySet<ushort>? trapped = null)
     {
         List<(ushort Index, SpawnPointInfo Info)> open = [.. SpawnPoints.All(level)
             .Where(p => p.Info.Team == team && (active.TryGetValue(p.Index, out bool now) ? now : p.Info.Active != false))];
+        // Not a point there is no way off (TrappedPoints), while there is another.
+        if (trapped is { Count: > 0 } && open.Any(p => !trapped.Contains(p.Index)))
+            open = [.. open.Where(p => !trapped.Contains(p.Index))];
+        // The squad's own points, while any is open: its bunker, its corner (the level's platoon objects [data]).
+        if (own is { Count: > 0 } && open.Any(p => own.Contains(p.Index)))
+            open = [.. open.Where(p => own.Contains(p.Index))];
         if (open.Count == 0)
             return null;
         List<ushort> forward = [.. open.Where(p => p.Info.Category == ForwardCategory).Select(p => p.Index)];
@@ -498,6 +815,10 @@ internal sealed class BotGame : IDisposable
         {
             _host.ShowBot(bot.Seat);
             bot.Seat.RespawnRequested = true;
+            ChoiceMessage offer;
+            lock (_gate)
+                offer = Offer(bot);
+            _frames!.WriteJson(MessageType.Choice, offer); // its first loadout, before its first spawn
             Log.Information("[mag/bots] game {Game}: {Name} joined team {Team}", _game.Id, bot.Seat.AccountName, bot.Seat.Team);
         }
         if (asking.Count > 0)
@@ -519,11 +840,25 @@ internal sealed class BotGame : IDisposable
                         _taken.Enqueue(take);
                     continue;
                 }
+                if (type == MessageType.ChoiceReply)
+                {
+                    ChoiceReply reply = Json.Decode<ChoiceReply>(payload.Span);
+                    lock (_gate)
+                    {
+                        if (reply.Kind == "loadout" && _bySlot.TryGetValue(reply.Slot, out Bot? chooser)
+                            && reply.Option >= 0 && reply.Option < chooser.OfferedLoadouts.Length)
+                            chooser.Seat.SelectedLoadout = (byte)chooser.OfferedLoadouts[reply.Option];
+                    }
+                    continue;
+                }
                 if (type != MessageType.Act)
                     continue;
                 act.Decode(payload.Span);
                 lock (_gate)
                 {
+                    for (int i = 0; i < act.CommandCount; i++)
+                        if (_bySlot.TryGetValue(act.Commands[i].Slot, out Bot? user))
+                            (act.Commands[i].Id == SeatCommand.Id ? _seatAsks : IsAbility(act.Commands[i].Id) ? _leadUses : _uses).Add((user, act.Commands[i]));
                     for (int i = 0; i < act.Count; i++)
                     {
                         ref ActRecord r = ref act.Records[i];
@@ -572,6 +907,15 @@ internal sealed class BotGame : IDisposable
                     Fill(observe, batch);
                 }
                 DoWork();
+                DoSeats();
+                DoRunOvers();
+                if (_tick % BotDrive.ReplicateEvery == 0 && !_game.Ended)
+                    ReplicateVehicles();
+                DoLeads();
+                DoGear();
+                DoRepairs();
+                DoLaunches();
+                SendChoices();
                 if (batch.Count > 0)
                 {
                     int length = batch.Encode(ref buffer);
@@ -582,7 +926,10 @@ internal sealed class BotGame : IDisposable
                 if (_tick % 3 == 0 && !_game.Ended)
                     Replicate();
                 if (_tick % TickHz == 0 && !_game.Ended)
+                {
                     Rebalance();
+                    LeadTick();
+                }
             }
         }
         catch (Exception e) when (e is IOException or ObjectDisposedException)
@@ -616,18 +963,57 @@ internal sealed class BotGame : IDisposable
                 if (!seat.RespawnRequested)
                 {
                     if (bot.RespawnAt == 0)
+                    {
                         bot.RespawnAt = now + (uint)_random.Next(1500, 4000);
+                        _choices.Add(Offer(bot)); // on the deploy screen, as a person picks a loadout
+                    }
                     else if (unchecked((int)(now - bot.RespawnAt)) >= 0)
                     {
                         ChooseSpawnPoint(bot);
+                        bot.RushedFor = _objectives?.ArmedOf(seat.Team).FirstOrDefault() ?? default;
                         seat.RespawnRequested = true;
                         bot.RespawnAt = 0;
                     }
                 }
+                else if (_objectives?.ArmedOf(seat.Team).FirstOrDefault() is { } armed && armed != default && armed != bot.RushedFor)
+                {
+                    // A charge set on its side's structure while it waits for the wave: it thinks again, once.
+                    bot.RushedFor = armed;
+                    ChooseSpawnPoint(bot);
+                }
+                else if (_tick % TickHz == bot.Slot % TickHz && OwnPoints(bot) is { Count: > 0 } ownPoints && !ownPoints.Contains(seat.SpawnPoint))
+                {
+                    // Not one of its squad's points (it was moved to another squad after choosing, or seated before
+                    // its squad was settled): chosen again before the wave (the owner, live 2026-12-05: "Each squad
+                    // gets 2 spawn point locations and a third sometimes when that opens up").
+                    ChooseSpawnPoint(bot);
+                }
                 continue;
             }
             if (seat.Incapacitated)
-                continue; // down: waiting to be revived or to bleed out
+            {
+                // Down: the brain is told once, with how long to the team's next wave; its give_up is
+                // a person's press to respawn early (the downed player's ConfirmRespawn kills them).
+                if (!bot.WasDown)
+                {
+                    bot.WasDown = true;
+                    bot.GiveUpSent = false;
+                    float wave = MathF.Max(0, unchecked((int)(_game.NextWave(seat.Team) - now)) / 1000f);
+                    _phases.Add(new PhaseMessage { Phase = "downed", Slot = bot.Slot, RespawnInS = wave });
+                }
+                if ((bot.Held & BitGiveUp) != 0 && !bot.GiveUpSent)
+                {
+                    bot.GiveUpSent = true;
+                    _giveUps.Add(bot);
+                }
+                continue; // waiting to be revived, to bleed out, or for its give-up to go through
+            }
+            bot.WasDown = false;
+            if (bot.Vehicle is not null)
+            {
+                Seated(bot); // at a gun or riding: no feet, no gear (BotTurret)
+                continue;
+            }
             Turn(bot);
             if (bot.Parachuting)
                 Descend(bot); // no walking, shooting or working under a canopy
@@ -636,7 +1022,10 @@ internal sealed class BotGame : IDisposable
                 Walk(bot);
                 Weapon(bot);
                 Interact(bot, now);
+                Repair(bot, now);
             }
+            if (bot.HandSlot >= 0 && unchecked((int)(now - bot.BusyUntil)) >= 0)
+                bot.HandSlot = -1; // the item is put away: the gun back in hand
             seat.Position = BotMath.ToMag(bot.Position, bot.Height);
             seat.Yaw = BotMath.MagYaw(bot.Yaw);
             seat.Pitch = BotMath.MagPitch(bot.Pitch);
@@ -653,7 +1042,9 @@ internal sealed class BotGame : IDisposable
         if (_objectives is not { Any: true })
             return;
         bool holding = (bot.Held & BitInteract) != 0;
-        BotObjectives.Entry? near = holding ? _objectives.Near(BotMath.ToMag(bot.Position, bot.Height)) : null;
+        // An objective in reach, else a structure (a charge set on the other side's, or pulled off its own: 2026-12-01).
+        BotObjectives.Entry? near = holding ? _objectives.Near(BotMath.ToMag(bot.Position, bot.Height))
+            ?? _objectives.Near(BotMath.ToMag(bot.Position, bot.Height), repairs: true) : null;
         if (bot.Working is { } working)
         {
             if (holding && near == working)
@@ -665,6 +1056,67 @@ internal sealed class BotGame : IDisposable
         bot.Working = near;
         bot.WorkRefusedUntil = now + 1000; // a refusal is not asked again every tick
         _work.Add((bot, near, true));
+    }
+
+    /// <summary>
+    /// use_item held with a repair kit within reach of one of its team's
+    /// broken structures: the kit goes on it once per its cooldown (0.5 s
+    /// [data]), as a person's client sends NetMessageRepair while the
+    /// button is held; the kit is in the hand and the gun is down meanwhile.
+    /// </summary>
+    private void Repair(Bot bot, uint now)
+    {
+        if ((bot.Held & BitUseItem) == 0)
+            return;
+        int k = bot.Gear.FindIndex(g => g.Spec.Effects?.Contains("repair") == true);
+        if (k < 0 || unchecked((int)(now - bot.Gear[k].ReadyAt)) < 0)
+            return;
+        Vector3 feet = BotMath.ToMag(bot.Position, bot.Height);
+        ObjectiveRun? structure = _objectives?.Near(feet, repairs: true) is { } near && near.Owner == bot.Seat.Team && near.Progress < 1f ? near.Run : null;
+        // Else a damaged vehicle of its side within reach (2026-12-01): the person's NetMessageRepair on a vehicle.
+        VehicleRun? vehicle = structure is null ? RepairableVehicle(bot, feet) : null;
+        if (structure is null && vehicle is null)
+            return;
+        BotGearItem kit = bot.Gear[k];
+        kit.ReadyAt = now + (uint)Math.Max(100, kit.Spec.CooldownS * 1000);
+        bot.Gear[k] = kit;
+        bot.BusyUntil = Math.Max(bot.BusyUntil, now + 600);
+        bot.HandSlot = kit.ItemSlot;
+        if (structure is not null)
+            _repairUses.Add((bot, structure));
+        else
+            _vehicleRepairs.Add((bot, vehicle!));
+    }
+
+    /// <summary>How far above or below a stationary gun a repairer may stand (bunker guns are 4.6 m up on Baku) [guess].</summary>
+    internal const float EmplacementRepairHeight = 6f;
+
+    /// <summary>The nearest damaged, standing vehicle of the bot's side within a repairer's reach of its hull (the reach to get in [guess]), or null.</summary>
+    private VehicleRun? RepairableVehicle(Bot bot, Vector3 feet)
+    {
+        VehicleRun? best = null;
+        float bestDistance = float.MaxValue;
+        foreach (VehicleRun v in _host.BotVehicles(_game))
+        {
+            Vector3 at;
+            lock (v)
+            {
+                if (v.Destroyed || v.Team != bot.Seat.Team || v.Health >= (v.Model.Data.MaxHitpoints ?? 0))
+                    continue;
+                at = v.Position.ToVector();
+            }
+            float reach = (v.Model.Data.IsStationary ? BotTurret.EmplacementReach : BotTurret.GroundReach) + 0.5f;
+            float d = MathF.Sqrt((at.X - feet.X) * (at.X - feet.X) + (at.Z - feet.Z) * (at.Z - feet.Z));
+            // A bunker's gun sits up inside the bunker (4.6 m on Baku), whose floors the bots' map does not have yet
+            // (the level's interactive objects are not exported): reached from the ground below [guess], or never repaired.
+            float up = v.Model.Data.IsStationary ? EmplacementRepairHeight : 4f;
+            if (d <= reach && MathF.Abs(at.Y - feet.Y) < up && d < bestDistance)
+            {
+                bestDistance = d;
+                best = v;
+            }
+        }
+        return best;
     }
 
     private void LetGo(Bot bot)
@@ -700,6 +1152,276 @@ internal sealed class BotGame : IDisposable
         }
     }
 
+    /// <summary>
+    /// A raised launcher (item 5): held up until fired or put away (6 s);
+    /// the held fire, once raised (0.6 s [guess]), launches along the bot's
+    /// own aim through the person's FireGrenade path (a rocket in the
+    /// server's flight), then it is put away a second later.
+    /// </summary>
+    private bool Launcher(Bot bot)
+    {
+        if (bot.LauncherSlot < 0)
+            return false;
+        uint now = _host.Now;
+        if (unchecked((int)(now - bot.LauncherUntil)) >= 0)
+        {
+            bot.LauncherSlot = -1;
+            return false;
+        }
+        int k = bot.Gear.FindIndex(g => g.ItemSlot == bot.LauncherSlot);
+        if ((bot.Held & BitFire) == 0 || bot.LauncherFired || unchecked((int)(now - bot.LauncherRaisedAt)) < 600 || k < 0 || bot.Gear[k].Left == 0)
+            return true;
+        BotGearItem item = bot.Gear[k];
+        if (item.Left > 0)
+            item.Left--;
+        item.ReadyAt = now + (uint)(Math.Max(item.Spec.ReloadS, 3f) * 1000);
+        bot.Gear[k] = item;
+        bot.LauncherFired = true;
+        bot.LauncherUntil = now + 1000;
+        bot.BusyUntil = bot.LauncherUntil;
+        Vector2 flat = new(MathF.Cos(bot.Yaw) * MathF.Cos(bot.Pitch), MathF.Sin(bot.Yaw) * MathF.Cos(bot.Pitch));
+        Vector3 hand = BotMath.ToMag(bot.Position, bot.Height + EyeHeight);
+        Vector3 along = BotMath.ToMag(bot.Position + flat * 10f, bot.Height + EyeHeight + MathF.Sin(bot.Pitch) * 10f);
+        _launches.Add((bot, (byte)bot.LauncherSlot, hand, along));
+        return true;
+    }
+
+    /// <summary>How fast a bot with its hands busy may walk, as a share of the stick [guess].</summary>
+    private const float BusyWalk = 0.35f;
+
+    private List<ItemSpec> ManifestItems()
+    {
+        List<ItemSpec> items = BotGear.Manifest(_data!, Magazine);
+        _gearSpecs = items.Where(i => i.Use is not null).ToDictionary(i => i.Id);
+        return items;
+    }
+
+    /// <summary>
+    /// The loadouts a bot may take, as a CHOICE: the soldier's five
+    /// (the class's three kits, then medic and engineer; BotGear), less those
+    /// its level does not allow (the medkit from level 3). A medkit without
+    /// the Resuscitation skill is offered "without revive".
+    /// </summary>
+    private ChoiceMessage Offer(Bot bot)
+    {
+        MagReservation seat = bot.Seat;
+        MagCharacter? soldier = seat.Character;
+        IReadOnlyList<ushort[]> defaults = _host.DefaultKits(soldier?.Faction ?? 0);
+        string[] labels = ["rifleman", "marksman", "heavy", "medic", "engineer"];
+        bool canRevive = seat.Modifier("kCharModResuscitatePercent") > 0;
+        List<ChoiceOption> options = [];
+        List<int> indexes = [];
+        for (int i = 0; i < 5; i++)
+        {
+            MagLoadout? own = soldier is not null && i < soldier.Loadouts.Length ? soldier.Loadouts[i] : null;
+            MagLoadout loadout = own is not null && own.Items.Any(item => item != MagLoadout.Empty) ? own
+                : i < defaults.Count ? new MagLoadout { Items = [.. defaults[i]] } : new MagLoadout();
+            if (loadout.Items.All(item => item == MagLoadout.Empty))
+                continue;
+            ChoiceOption option = BotGear.Option(loadout, _data!.Items, labels[i], canRevive);
+            if (option.Items.Contains(BotGear.Medkit) && (soldier?.Level ?? 0) < BotGear.MedkitLevel)
+                continue;
+            options.Add(option);
+            indexes.Add(i);
+        }
+        bot.OfferedLoadouts = [.. indexes];
+        int current = indexes.IndexOf(seat.SelectedLoadout ?? soldier?.LastUsedLoadout ?? 0);
+        return new ChoiceMessage { Slot = bot.Slot, Kind = "loadout", Options = options, Current = current };
+    }
+
+    private void SendChoices()
+    {
+        ChoiceMessage[] choices;
+        PhaseMessage[] phases;
+        Bot[] giveUps;
+        lock (_gate)
+        {
+            choices = [.. _choices];
+            _choices.Clear();
+            phases = [.. _phases];
+            _phases.Clear();
+            giveUps = [.. _giveUps];
+            _giveUps.Clear();
+        }
+        foreach (ChoiceMessage choice in choices)
+            _frames!.WriteJson(MessageType.Choice, choice);
+        foreach (PhaseMessage phase in phases)
+            _frames!.WriteJson(MessageType.Phase, phase);
+        foreach (Bot bot in giveUps)
+            _host.BotGiveUp(bot.Seat);
+    }
+
+    /// <summary>A new life: the gear in the carried loadout's Heavy, Gear1 and Gear2 slots, with full counts.</summary>
+    private void Equip(Bot bot)
+    {
+        bot.Gear.Clear();
+        bot.BusyUntil = 0;
+        bot.HandSlot = -1;
+        bot.SentHandSlot = -1;
+        if (bot.Seat.Carried is not { } carried || _data is null)
+            return;
+        foreach (int slot in BotGear.GearSlots)
+        {
+            if (slot >= carried.Items.Length || BotGear.ManifestId(_data.Items.Find(carried.Items[slot]), _data.Items) is not { } id
+                || !_gearSpecs.TryGetValue(id, out ItemSpec? spec))
+                continue;
+            bot.Gear.Add(new BotGearItem { Id = id, ItemSlot = (byte)slot, Left = spec.Count > 0 ? spec.Count : -1, Spec = spec });
+        }
+    }
+
+    /// <summary>The cooldown bytes the brain reads (AgentRecord.Cooldowns): per gear item, tenths of a second to wait, 255 none left.</summary>
+    private static ulong Cooldowns(Bot bot, uint now)
+    {
+        ulong bytes = 0;
+        for (int i = 0; i < bot.Gear.Count && i < 8; i++)
+        {
+            BotGearItem g = bot.Gear[i];
+            int wait = unchecked((int)(g.ReadyAt - now));
+            ulong b = g.Left == 0 ? 255UL : (ulong)Math.Clamp((wait + 99) / 100, 0, 254);
+            bytes |= b << (8 * i);
+        }
+        return bytes;
+    }
+
+    /// <summary>
+    /// The brain's "use item" commands, outside the lock (a heal goes to
+    /// every client): checked by the rules a person's own client enforces
+    /// and our server does not (the item is carried, has uses left, is off
+    /// cooldown, the hands are free), then carried out through the person's
+    /// own message path. Built: the self heal (BotHeal). Anything else is
+    /// refused until its item is built.
+    /// </summary>
+    private void DoGear()
+    {
+        (Bot Bot, CommandRecord Command)[] uses;
+        lock (_gate)
+        {
+            if (_uses.Count == 0)
+                return;
+            uses = [.. _uses];
+            _uses.Clear();
+        }
+        uint now = _host.Now;
+        foreach ((Bot bot, CommandRecord command) in uses)
+        {
+            MagReservation seat = bot.Seat;
+            BotGearItem item;
+            MagReservation? patient;
+            bool revive;
+            bool throwing;
+            Vector3 hand = default, target = default;
+            lock (_gate)
+            {
+                int k = bot.Gear.FindIndex(g => g.Id == command.Id);
+                patient = command.TargetEntity == EntityId(seat) ? seat
+                    : _game.Seats.FirstOrDefault(s => s.CharacterCreated && EntityId(s) == command.TargetEntity);
+                ItemSpec? spec = k >= 0 ? bot.Gear[k].Spec : null;
+                throwing = spec?.Use == "throw" && float.IsFinite(command.X);
+                bool raising = spec?.Use == "aim_fire" && !float.IsFinite(command.X);
+                if (raising)
+                {
+                    // Brought up; the held fire fires it (Launcher). Only when other consoles can see it.
+                    if (k >= 0 && _host.BotThrowsVisible && seat.Alive && !seat.Incapacitated && !bot.Parachuting && bot.Gear[k].Left != 0
+                        && unchecked((int)(now - bot.Gear[k].ReadyAt)) >= 0)
+                    {
+                        bot.LauncherSlot = bot.Gear[k].ItemSlot;
+                        bot.LauncherRaisedAt = now;
+                        bot.LauncherUntil = now + 6000;
+                        bot.LauncherFired = false;
+                        bot.HandSlot = bot.LauncherSlot;
+                        bot.BusyUntil = bot.LauncherUntil;
+                    }
+                    continue;
+                }
+                if (throwing)
+                {
+                    hand = BotMath.ToMag(bot.Position, bot.Height + 1.5f);
+                    target = BotMath.ToMag(new Vector2(command.X, command.Y), command.Z);
+                }
+                revive = patient is not null && patient != seat && patient.Incapacitated && spec?.Effects?.Contains("revive") == true;
+                bool heal = patient is not null && patient.Alive && !patient.Incapacitated && spec?.Effects?.Contains("heal") == true
+                    && (patient == seat || spec.Use == "ally");
+                string? refused = !seat.Alive || seat.Incapacitated || bot.Parachuting ? "not able"
+                    : k < 0 ? "not carried"
+                    : bot.Gear[k].Left == 0 ? "none left"
+                    : unchecked((int)(now - bot.Gear[k].ReadyAt)) < 0 ? "cooling down"
+                    : unchecked((int)(now - bot.BusyUntil)) < 0 ? "hands busy"
+                    : throwing && !_host.BotThrowsVisible ? "throws wait for projectiles other consoles can see (MagSettings.ReplicateProjectiles, E0b)"
+                    : !(revive || heal || throwing) ? "not built yet, or no one to use it on"
+                    : !throwing && patient != seat && patient!.Team != seat.Team ? "not a teammate"
+                    : !throwing && patient != seat && !InReach(bot, patient!, spec!) ? "out of reach or out of sight"
+                    : null;
+                if (refused is not null)
+                {
+                    Log.Debug("[mag/bots] game {Game}: {Name}'s use of item {Item} refused: {Reason}", _game.Id, seat.AccountName, command.Id, refused);
+                    continue;
+                }
+                item = bot.Gear[k];
+                if (item.Left > 0)
+                    item.Left--;
+                item.ReadyAt = now + (uint)(item.Spec.CooldownS * 1000);
+                bot.Gear[k] = item;
+                bot.BusyUntil = now + (uint)(Math.Max(item.Spec.UseS, 0.3f) * 1000);
+                bot.HandSlot = item.ItemSlot;
+            }
+            if (throwing)
+                _host.BotThrow(seat, item.ItemSlot, hand, target);
+            else if (revive)
+                _host.BotRevive(seat, patient!);
+            else
+                _host.BotHeal(seat, patient!, item.ItemSlot);
+        }
+    }
+
+    private void DoLaunches()
+    {
+        (Bot Bot, byte Slot, Vector3 Hand, Vector3 Along)[] launches;
+        lock (_gate)
+        {
+            if (_launches.Count == 0)
+                return;
+            launches = [.. _launches];
+            _launches.Clear();
+        }
+        foreach ((Bot bot, byte slot, Vector3 hand, Vector3 along) in launches)
+            _host.BotLaunch(bot.Seat, slot, hand, along);
+    }
+
+    private void DoRepairs()
+    {
+        (Bot Bot, ObjectiveRun Run)[] uses;
+        (Bot Bot, VehicleRun Vehicle)[] vehicles;
+        lock (_gate)
+        {
+            if (_repairUses.Count == 0 && _vehicleRepairs.Count == 0)
+                return;
+            uses = [.. _repairUses];
+            _repairUses.Clear();
+            vehicles = [.. _vehicleRepairs];
+            _vehicleRepairs.Clear();
+        }
+        foreach ((Bot bot, ObjectiveRun run) in uses)
+            _host.BotRepair(bot.Seat, run);
+        foreach ((Bot bot, VehicleRun vehicle) in vehicles)
+            _host.BotRepairVehicle(bot.Seat, vehicle);
+    }
+
+    /// <summary>
+    /// What the server does not check for a heal or a revive and a person's
+    /// client does: the patient within the kit's reach (+0.5 m for the two
+    /// bodies' sizes [guess]) and in sight (MAG wants sight [wiki]).
+    /// </summary>
+    private bool InReach(Bot bot, MagReservation patient, ItemSpec spec)
+    {
+        if (patient.Position is not { } at)
+            return false;
+        Vector3 p = BotMath.ToBrain(at);
+        if (Vector2.Distance(bot.Position, new Vector2(p.X, p.Y)) > MathF.Max(1f, spec.ReachM) + 0.5f)
+            return false;
+        Vector3 eye = new(bot.Position, bot.Height + EyeHeight);
+        return _map.LineOfSight(eye, p + new Vector3(0, 0, patient.Incapacitated ? 0.3f : 1.2f));
+    }
+
     /// <summary>The server respawned the bot's character: put its body there.</summary>
     private void Spawned(Bot bot)
     {
@@ -707,6 +1429,10 @@ internal sealed class BotGame : IDisposable
         if (seat.Position is not { } position)
             return;
         Vector3 at = BotMath.ToBrain(position);
+        // At a bunker with no seat left (12; a wave can bring more): not at the point, which is inside the bunker,
+        // solid on the map since 2026-12-05, but out at one of its dismount points, as a seated one gets out.
+        if (_host.BotSeatOf(seat) is null && BunkerExit(seat.SpawnPoint) is { } exit)
+            at = BotMath.ToBrain(exit);
         Vector2 ground = new(at.X, at.Y);
         bot.Polygon = 0;
         bot.Parachuting = false;
@@ -764,6 +1490,249 @@ internal sealed class BotGame : IDisposable
         bot.SentState = -1;
         bot.SentAmmo = -1;
         bot.SentKit = false;
+        bot.LauncherSlot = -1;
+        Equip(bot);
+        // Spawned at a bunker: the server put it in the bunker's last free seat (SpawnInVehicle), as it does a person.
+        bot.Motion = null;
+        bot.Vehicle = null;
+        bot.VehicleSeat = -1;
+        if (_host.BotSeatOf(seat) is { } inside)
+            Mounted(bot, inside.Vehicle, inside.Seat);
+    }
+
+    /// <summary>
+    /// The body has a bot in a seat: where it sits, which mode that is, and
+    /// for a gun its turret, numbers and spread (the turret weapon's, from
+    /// weapons.lua). The aim starts where the bot was looking, inside the arc.
+    /// </summary>
+    private void Mounted(Bot bot, VehicleRun vehicle, int seat)
+    {
+        bot.Vehicle = vehicle;
+        bot.VehicleSeat = seat;
+        bot.Mode = BotTurret.ModeOf(vehicle.Model.Data, seat);
+        bot.Turret = vehicle.TurretAt(seat);
+        bot.TurretData = BotTurret.TurretOf(vehicle.Model.Data, seat);
+        bot.Heat = bot.LockedFor = 0;
+        bot.SinceGunShot = 100f;
+        bot.GunSpreadNow = 0;
+        bot.GunRounds = 250;
+        bot.SentGunRounds = -1;
+        bot.SentGunYaw = bot.SentGunPitch = float.NaN;
+        bot.Velocity = default;
+        bot.FallSpeed = 0;
+        bot.Parachuting = false;
+        bot.Held = 0;
+        bot.GunYaw = bot.Yaw;
+        bot.GunPitch = Math.Clamp(bot.Pitch, GunPitchLo(bot), GunPitchHi(bot));
+        PlaceSeated(bot);
+        KeepInArc(bot);
+        bot.Motion = bot.Mode == ControlMode.Drive ? TakeWheel(vehicle) : null; // BotGame.Drive.cs
+        string? weapon = bot.TurretData?.Weapon1;
+        bot.GunSpread = _spreads?.Find(weapon) ?? WeaponSpread.Rifle;
+        PlaceSeated(bot);
+    }
+
+    private static float GunPitchLo(Bot bot) => bot.TurretData is { } t ? BotTurret.PitchDeg(t)[0] * MathF.PI / 180f : -1.3f;
+    private static float GunPitchHi(Bot bot) => bot.TurretData is { } t ? BotTurret.PitchDeg(t)[1] * MathF.PI / 180f : 1.3f;
+
+    /// <summary>
+    /// A seated bot is where its vehicle is, a gunner's eye at the gun: a
+    /// gunport's at its own place on the vehicle (SeatPosOffset, turned with
+    /// it [data]), else at the vehicle's middle [guess: the main gun's place
+    /// on the model isn't read].
+    /// </summary>
+    private static void PlaceSeated(Bot bot)
+    {
+        VehicleRun vehicle = bot.Vehicle!;
+        SpawnPosition at;
+        Vector3 velocity;
+        Quaternion rotation;
+        lock (vehicle)
+        {
+            at = vehicle.Position;
+            velocity = BotMath.ToBrain(vehicle.Velocity);
+            rotation = vehicle.Rotation;
+        }
+        Vector3 offset = (uint)bot.VehicleSeat < (uint)vehicle.Model.Data.Seats.Count && BotTurret.SeatOffset(vehicle.Model.Data.Seats[bot.VehicleSeat]) is { } o
+            ? Vector3.Transform(o, rotation) : default;
+        Vector3 p = BotMath.ToBrain(at.ToVector() + offset);
+        bot.Position = new Vector2(p.X, p.Y);
+        // Going where the vehicle goes: the brain leads its aim by it (a moving gun's targets slide across the view).
+        bot.Velocity = new Vector2(velocity.X, velocity.Y);
+        float eye = offset != default ? BotTurret.GunportEye : vehicle.Model.Data.IsStationary ? BotTurret.EmplacementEye : BotTurret.GroundEye;
+        bot.Height = p.Z + eye - EyeHeight;
+    }
+
+    /// <summary>A gunport's facing (SeatYawOffset, MAG degrees), 0 for any other seat.</summary>
+    private static float SeatFacing(Bot bot) =>
+        bot.Vehicle is { } v && (uint)bot.VehicleSeat < (uint)v.Model.Data.Seats.Count ? v.Model.Data.Seats[bot.VehicleSeat].SeatYawOffset ?? 0 : 0;
+
+    /// <summary>A gunport's gun stays inside its yaw arc as the vehicle turns (the turret's yaw limits about the port's facing [data]).</summary>
+    private static void KeepInArc(Bot bot)
+    {
+        if (bot.TurretData is not { } turret || bot.Vehicle is not { } vehicle || (uint)bot.VehicleSeat >= (uint)vehicle.Model.Data.Seats.Count
+            || BotTurret.YawArcDeg(turret, vehicle.Model.Data.Seats[bot.VehicleSeat]) is not [float lo, float hi])
+            return;
+        Quaternion rotation;
+        lock (vehicle)
+            rotation = vehicle.Rotation;
+        float facing = BotTurret.BrainYaw(rotation);
+        float rel = BotMath.Wrap(bot.GunYaw - facing);
+        bot.GunYaw = BotMath.Wrap(facing + Math.Clamp(rel, lo * MathF.PI / 180f, hi * MathF.PI / 180f));
+    }
+
+    /// <summary>
+    /// One tick of a seated bot: a gun turns by the turret's look curve inside
+    /// its pitch arc and fires by its own numbers and heat; a rider only looks.
+    /// The character's own fields stay as the vehicle had them; the turret's
+    /// aim goes to the clients in <see cref="Replicate"/>.
+    /// </summary>
+    private void Seated(Bot bot)
+    {
+        MagReservation seat = bot.Seat;
+        if (bot.Mode == ControlMode.Drive)
+            Drive(bot); // BotGame.Drive.cs: the server moves the vehicle
+        PlaceSeated(bot);
+        if (bot.Mode == ControlMode.Turret)
+        {
+            LookSpec look = BotTurret.Look;
+            bot.GunYaw = BotMath.Wrap(bot.GunYaw - BotMath.StickCurve(bot.LookX, look.Deadzone, look.CurveExponent) * look.MaxTurnDegS * MathF.PI / 180f * Dt);
+            bot.GunPitch = Math.Clamp(bot.GunPitch + BotMath.StickCurve(bot.LookY, look.Deadzone, look.CurveExponent) * look.MaxPitchDegS * MathF.PI / 180f * Dt,
+                GunPitchLo(bot), GunPitchHi(bot));
+            KeepInArc(bot);
+            bot.Yaw = bot.GunYaw;
+            bot.Pitch = bot.GunPitch;
+            GunWeapon(bot);
+        }
+        else
+            Turn(bot);
+        seat.Position = BotMath.ToMag(bot.Position, bot.Height);
+        seat.Yaw = BotMath.MagYaw(bot.Yaw);
+        seat.Pitch = BotMath.MagPitch(bot.Pitch);
+    }
+
+    /// <summary>The gun's trigger: its refire, heat and spread (weapons.lua, the turret's .zpr); rounds never run out (infinite_ammo [data]).</summary>
+    private void GunWeapon(Bot bot)
+    {
+        bot.FireCooldown -= Dt;
+        bot.SinceGunShot += Dt;
+        bot.GunSpreadNow = bot.GunSpread.Settle(bot.GunSpreadNow, 0, Dt);
+        if (bot.TurretData is not { } turret || bot.Turret is not { } run)
+            return;
+        if (!BotTurret.CanFire(ref bot.Heat, ref bot.LockedFor, bot.SinceGunShot, bot.GunSpread.RefireTime, turret, Dt))
+            return;
+        if ((bot.Held & BitFire) == 0 || bot.FireCooldown > 0)
+            return;
+        bot.FireCooldown = bot.GunSpread.RefireTime;
+        bot.SinceGunShot = 0;
+        if (BotTurret.Fired(ref bot.Heat, ref bot.LockedFor, turret))
+            Log.Debug("[mag/bots] game {Game}: {Bot}'s gun overheated", _game.Id, bot.Seat.AccountName);
+        bot.GunRounds = bot.GunRounds <= 1 ? 250 : bot.GunRounds - 1; // the count the clients see run down, refilled at once [guess]
+        Vector2 off = bot.GunSpread.Scatter(bot.GunSpreadNow, (float)_random.NextDouble(), (float)_random.NextDouble());
+        bot.GunSpreadNow = bot.GunSpread.Fired(bot.GunSpreadNow);
+        Shoot(bot, bot.GunYaw + off.X, bot.GunPitch + off.Y, BotTurret.Range, run.Items.Count > 0 ? run.Items[0] : null);
+    }
+
+    /// <summary>
+    /// Seat commands (BotBrain's "seat"): get in (in reach of the vehicle, by
+    /// the game's own mount rules), change seats, or get out, as a person's
+    /// NetMessageMountSeat and NetMessageDisMountSeat. A refusal is silent.
+    /// </summary>
+    private void DoSeats()
+    {
+        (Bot Bot, CommandRecord Command)[] asks;
+        lock (_gate)
+        {
+            if (_seatAsks.Count == 0)
+                return;
+            asks = [.. _seatAsks];
+            _seatAsks.Clear();
+        }
+        IReadOnlyList<VehicleRun> vehicles = _host.BotVehicles(_game);
+        foreach ((Bot bot, CommandRecord command) in asks)
+        {
+            MagReservation seat = bot.Seat;
+            if (!seat.Alive || seat.Incapacitated)
+                continue;
+            if (command.TargetEntity == 0)
+            {
+                if (_host.BotDismount(seat) is not { } at)
+                    continue;
+                lock (_gate)
+                    OnFoot(bot, at);
+                continue;
+            }
+            int index = (int)(command.TargetEntity - BotTurret.VehicleIdBase);
+            if (index < 0 || index >= vehicles.Count)
+                continue;
+            VehicleRun vehicle = vehicles[index];
+            int place;
+            lock (vehicle)
+                place = float.IsNaN(command.X) ? FreeSeat(vehicle, command.Y == SeatCommand.AnyGunner) : (int)command.X;
+            if (place < 0)
+                continue;
+            if (bot.Vehicle is null)
+            {
+                // In reach, as a person must be at the vehicle's prompt [guess: the reach].
+                Vector3 at;
+                lock (vehicle)
+                    at = BotMath.ToBrain(vehicle.Position.ToVector());
+                float reach = vehicle.Model.Data.IsStationary ? BotTurret.EmplacementReach : BotTurret.GroundReach;
+                // A fixed gun up on a structure (a bunker's, 4.5 m up) from the ground beside it, as its repairs (2026-12-05).
+                float up = vehicle.Model.Data.IsStationary ? EmplacementRepairHeight : 4f;
+                if (Vector2.Distance(bot.Position, new Vector2(at.X, at.Y)) > reach + 0.5f || MathF.Abs(bot.Height - at.Z) > up)
+                    continue;
+            }
+            else if (bot.Vehicle != vehicle)
+                continue;
+            if (!_host.BotMount(seat, vehicle, place))
+                continue;
+            lock (_gate)
+                Mounted(bot, vehicle, place);
+        }
+    }
+
+    /// <summary>The first free seat of a kind: a gun a bot can work, or a passenger's.</summary>
+    private static int FreeSeat(VehicleRun vehicle, bool gunner)
+    {
+        for (int seat = 0; seat < vehicle.Model.Data.Seats.Count; seat++)
+        {
+            VehicleSeatData data = vehicle.Model.Data.Seats[seat];
+            bool fits = gunner ? BotTurret.ModeOf(vehicle.Model.Data, seat) == ControlMode.Turret && vehicle.TurretAt(seat) is not null
+                : !data.IsDriver && !data.IsGunner;
+            if (fits && !vehicle.Occupants.Any(o => vehicle.SeatOf(o) == seat))
+                return seat;
+        }
+        return -1;
+    }
+
+    /// <summary>Out of the seat, standing where the server put it, on the floor there.</summary>
+    private void OnFoot(Bot bot, SpawnPosition at)
+    {
+        bot.Motion = null;
+        bot.Vehicle = null;
+        bot.VehicleSeat = -1;
+        bot.Turret = null;
+        bot.TurretData = null;
+        bot.Mode = ControlMode.FootShooter;
+        Vector3 p = BotMath.ToBrain(at.ToVector());
+        Vector2 ground = new(p.X, p.Y);
+        bot.Polygon = 0;
+        if (_map.Nav is { } nav && nav.Snap(p, 4f, out Vector3 floor))
+        {
+            ground = new Vector2(floor.X, floor.Y);
+            p.Z = floor.Z;
+        }
+        else if (!_map.OnMesh)
+            p.Z = _map.GroundAt(ground);
+        bot.Position = ground;
+        bot.Height = p.Z;
+        bot.Velocity = default;
+        bot.FallSpeed = 0;
+        bot.Yaw = bot.GunYaw;
+        bot.Pitch = 0;
+        bot.SentState = _host.BotStateBasic; // the dismount told everyone Basic and the place
+        bot.SentPosition = at;
     }
 
     private static void Turn(Bot bot)
@@ -781,10 +1750,15 @@ internal sealed class BotGame : IDisposable
         float magnitude = MathF.Min(1f, stick.Length());
         Vector2 wanted = default;
         bot.Sprinting = false;
+        bool busy = unchecked((int)(_host.Now - bot.BusyUntil)) < 0;
+        if (busy)
+            magnitude = MathF.Min(magnitude, BusyWalk); // hands busy with an item: a slow walk at most [guess]
         if (magnitude >= 0.15f)
         {
-            bot.Sprinting = (bot.Held & BitSprint) != 0 && bot.MoveY > 0.7f && magnitude > 0.8f && bot.ReloadTimer <= 0 && (bot.Held & BitFire) == 0;
-            wanted = (right * stick.X + forward * stick.Y) / stick.Length() * magnitude * (bot.Sprinting ? SprintSpeed : RunSpeed);
+            bot.Sprinting = !busy && (bot.Held & BitSprint) != 0 && bot.MoveY > 0.7f && magnitude > 0.8f && bot.ReloadTimer <= 0 && (bot.Held & BitFire) == 0;
+            // Move with a Purpose (kCharModMovementSpeed +0.15) from a squad leader near (MagGameComponent.Leaders.cs).
+            wanted = (right * stick.X + forward * stick.Y) / stick.Length() * magnitude * Speed(stick, bot.Sprinting)
+                * (1 + bot.Seat.Perk("kCharModMovementSpeed"));
         }
         Vector2 change = wanted - bot.Velocity;
         float limit = 40f * Dt;
@@ -793,6 +1767,22 @@ internal sealed class BotGame : IDisposable
         bot.Velocity += change;
 
         Vector2 target = bot.Position + bot.Velocity * Dt;
+        // Not out of its side's boundary: MAG kills a player who stays out (Boundaries); a step that would leave
+        // stops there, and the brain's stuck check takes it another way.
+        if (OutOfBounds(bot.Seat.Team, target) && !OutOfBounds(bot.Seat.Team, bot.Position))
+        {
+            target = bot.Position;
+            bot.Velocity = default;
+        }
+        // Not into a vehicle's hull (2026-12-05: a bot stood inside a parked transport's container, unseen, and
+        // shot the owner from it): it slides along the side, as along a wall.
+        if (IntoVehicle(target) && !IntoVehicle(bot.Position))
+        {
+            Vector2 alongX = new(target.X, bot.Position.Y), alongY = new(bot.Position.X, target.Y);
+            target = !IntoVehicle(alongX) ? alongX : !IntoVehicle(alongY) ? alongY : bot.Position;
+            if (target == bot.Position)
+                bot.Velocity = default;
+        }
         if (_map.Nav is { } nav)
         {
             WalkOnMesh(bot, nav, target);
@@ -873,28 +1863,12 @@ internal sealed class BotGame : IDisposable
             && nav.Mesh.GetPolyHeight(tile, poly, BotBrain.Maps.NavMap.ToRecast(new Vector3(bot.Position, bot.Height)), out float h)
             ? h : bot.Height;
 
-    /// <summary>The floor straight under a point in the air: the level's collision, then the mesh's floor there (or the grid's ground).</summary>
-    internal static bool LandingUnder(GridMap map, Vector3 at, out float height, out long polygon)
-    {
-        polygon = 0;
-        height = 0;
-        if (map.Mesh is { } mesh)
-        {
-            float down = mesh.Raycast(at, -Vector3.UnitZ, 400f);
-            if (down >= 400f)
-                return false;
-            Vector3 hit = at - new Vector3(0, 0, down);
-            height = hit.Z;
-            if (map.Nav is { } nav && nav.Floor(hit, out long p, out Vector3 floor, across: 1.5f, below: 1.5f, above: 1f))
-            {
-                polygon = p;
-                height = floor.Z;
-            }
-            return true;
-        }
-        height = map.GroundAt(new Vector2(at.X, at.Y));
-        return true;
-    }
+    /// <summary>
+    /// The floor straight under a point in the air (<see cref="GridMap.LandingUnder"/>). A parachutist
+    /// does not stop on collision with no walkable floor (a leaning tree trunk on Darien, 2026-11-24):
+    /// the game's physics pushes a person off it, so the bot keeps falling to the first floor below.
+    /// </summary>
+    internal static bool LandingUnder(GridMap map, Vector3 at, out float height, out long polygon) => map.LandingUnder(at, out height, out polygon);
 
     /// <summary>Under the canopy: straight down at <see cref="ParachuteSpeed"/>, then on its feet.</summary>
     internal static void Descend(Bot bot)
@@ -913,6 +1887,10 @@ internal sealed class BotGame : IDisposable
     {
         bot.FireCooldown -= Dt;
         bot.Spread = bot.Gun.Settle(bot.Spread, bot.Velocity.Length() / RunSpeed, Dt);
+        if (Launcher(bot))
+            return; // the launcher is up: no rifle
+        if (unchecked((int)(_host.Now - bot.BusyUntil)) < 0)
+            return; // hands busy with an item: no firing, no reloading
         if (bot.ReloadTimer > 0)
         {
             bot.ReloadTimer -= Dt;
@@ -922,7 +1900,7 @@ internal sealed class BotGame : IDisposable
         }
         if ((bot.Held & BitReload) != 0 && bot.Ammo < Magazine)
         {
-            bot.ReloadTimer = 2.4f;
+            bot.ReloadTimer = 2.4f * MathF.Max(0.5f, 1 + bot.Seat.Perk("kCharModReloadTime")); // Rapid Fire (-0.1) from a squad leader near
             return;
         }
         if ((bot.Held & BitFire) != 0 && bot.FireCooldown <= 0 && bot.Ammo > 0 && !bot.Sprinting)
@@ -947,15 +1925,33 @@ internal sealed class BotGame : IDisposable
         Vector2 off = bot.Gun.Scatter(bot.Spread, (float)_random.NextDouble(), (float)_random.NextDouble());
         bot.Spread = bot.Gun.Fired(bot.Spread);
         float yaw = bot.Yaw + off.X, pitch = bot.Pitch + off.Y;
+        Shoot(bot, yaw, pitch, 200f, null);
+        // Recoil: the muzzle climbs and wanders, and the bot has to pull it back like anyone.
+        bot.Pitch += 0.006f;
+        bot.Yaw += Gaussian() * 0.003f;
+    }
+
+    /// <summary>
+    /// One bullet from the bot's eye along a direction, stopped by the
+    /// level's collision: the first enemy in its way is hit, with the gun in
+    /// hand or the turret weapon it fires (<paramref name="turretItem"/>).
+    /// </summary>
+    /// <summary>A ground vehicle's hull for a bot's bullet: a ball this far above its position, this wide, metres [guess].</summary>
+    private const float VehicleHullMiddle = 1.4f, VehicleHullRadius = 2.2f;
+
+    private void Shoot(Bot bot, float yaw, float pitch, float range, int? turretItem)
+    {
         Vector3 aim = new(MathF.Cos(yaw) * MathF.Cos(pitch), MathF.Sin(yaw) * MathF.Cos(pitch), MathF.Sin(pitch));
         Vector3 eye = new(bot.Position, bot.Height + EyeHeight);
-        float reach = _map.Mesh?.Raycast(eye, aim, 200f) ?? 200f;
+        float reach = _map.Mesh?.Raycast(eye, aim, range) ?? range;
 
         MagReservation? hit = null;
         foreach (MagReservation other in _game.Seats)
         {
             if (ReferenceEquals(other, bot.Seat) || !other.Alive || !other.CharacterCreated || other.Team == bot.Seat.Team || other.Position is not { } position)
                 continue;
+            if (_riding.Contains(other.CharacterIndex))
+                continue; // inside a vehicle: out of a bullet's reach [guess]
             Vector3 feet = BotMath.ToBrain(position);
             if (_humanMotion.TryGetValue(other.CharacterIndex, out var motion) && !other.IsBot)
             {
@@ -973,17 +1969,44 @@ internal sealed class BotGame : IDisposable
                 continue;
             float distance = along / flatLength;
             float height = eye.Z + aim.Z * distance - feet.Z;
-            if (distance >= reach || height < 0 || height > BodyHeight)
+            if (distance >= reach || height < (_atGuns.Contains(other.CharacterIndex) ? BodyHeight - GunnerExposed : 0) || height > BodyHeight)
                 continue;
             reach = distance;
             hit = other;
         }
+        // The other side's vehicles stop the bullet too (as a person's client reports a hit on one): the
+        // hull as a ball about its middle, its hit size [guess: the hull is in the model, which isn't read].
+        VehicleRun? struck = null;
+        foreach (VehicleRun vehicle in _host.BotVehicles(_game))
+        {
+            Vector3 centre;
+            float radius;
+            lock (vehicle)
+            {
+                if (vehicle.Destroyed || vehicle.Team == bot.Seat.Team || ReferenceEquals(vehicle, bot.Vehicle))
+                    continue;
+                centre = BotMath.ToBrain(vehicle.Position.ToVector()) + new Vector3(0, 0, VehicleHullMiddle);
+                radius = vehicle.Model.Data.IsStationary ? vehicle.HitRadius : VehicleHullRadius;
+            }
+            Vector3 toCentre = centre - eye;
+            float along = Vector3.Dot(toCentre, aim);
+            if (along <= 0 || along >= reach)
+                continue;
+            float miss = (toCentre - aim * along).LengthSquared();
+            if (miss > radius * radius)
+                continue;
+            float entry = along - MathF.Sqrt(radius * radius - miss);
+            if (entry >= reach)
+                continue;
+            reach = MathF.Max(0, entry);
+            struck = vehicle;
+            hit = null;
+        }
         _events.Add(new EventRecord { Kind = EventKind.Shot, A = EntityId(bot.Seat), X = bot.Position.X, Y = bot.Position.Y, Z = eye.Z });
-        if (hit is not null)
-            _host.BotShot(bot.Seat, hit);
-        // Recoil: the muzzle climbs and wanders, and the bot has to pull it back like anyone.
-        bot.Pitch += 0.006f;
-        bot.Yaw += Gaussian() * 0.003f;
+        if (struck is not null)
+            _host.BotShotVehicle(bot.Seat, struck, turretItem);
+        else if (hit is not null)
+            _host.BotShot(bot.Seat, hit, turretItem);
     }
 
     private float Gaussian()
@@ -1008,6 +2031,12 @@ internal sealed class BotGame : IDisposable
         frame.Tick = _tick;
         frame.TimeMs = now;
         frame.EntityCount = frame.AgentCount = frame.ObserverCount = 0;
+        // Vehicles and who sits where (BotTurret): the vehicles as entities, a seat per character.
+        Dictionary<ushort, (uint Vehicle, int Index, int Seat)> aboard = FillVehicles(frame);
+        _aboard.Clear();
+        _aboard.UnionWith(aboard.Keys);
+        _riding.Clear();
+        _atGuns.Clear();
 
         foreach (MagReservation seat in seats)
         {
@@ -1017,7 +2046,20 @@ internal sealed class BotGame : IDisposable
             EntityFlags flags = alive ? EntityFlags.Alive : EntityFlags.None;
             if (seat.Incapacitated)
                 flags |= EntityFlags.Downed;
-            EntityRecord record = new() { Id = EntityId(seat), Kind = EntityKind.Player, Team = (byte)seat.Team, HeldItem = 1 };
+            EntityRecord record = new() { Id = EntityId(seat), Kind = EntityKind.Player, Team = (byte)seat.Team, HeldItem = 1, Seat = 255 };
+            if (aboard.TryGetValue(seat.CharacterIndex, out var place))
+            {
+                flags |= EntityFlags.InSeat;
+                record.Parent = place.Vehicle;
+                record.Seat = (byte)place.Seat;
+                VehicleRun vehicle = _host.BotVehicles(_game)[place.Index];
+                // Inside: a passenger, and a ground vehicle's driver and gunner (BotTurret, shielded seats).
+                if (!vehicle.Model.Data.IsStationary || (BotTurret.ModeOf(vehicle.Model.Data, place.Seat) != ControlMode.Turret && !vehicle.Model.Data.Seats[place.Seat].IsDriver))
+                    _riding.Add(seat.CharacterIndex);
+                else if (vehicle.Model.Data.Seats[place.Seat].IsGunner)
+                    _atGuns.Add(seat.CharacterIndex);
+            }
+            SeatEvent(seat, record.Parent, record.Seat);
             if (_bySeat.TryGetValue(seat, out Bot? bot))
             {
                 record.X = bot.Position.X;
@@ -1029,14 +2071,23 @@ internal sealed class BotGame : IDisposable
                 record.Pitch = bot.Pitch;
                 if (bot.Sprinting)
                     flags |= EntityFlags.Sprinting;
+                bool gun = bot.Vehicle is not null && bot.Mode == ControlMode.Turret;
+                ControlMode mode = bot.Vehicle is null ? ControlMode.FootShooter : bot.Mode;
                 frame.Agents[frame.AgentCount++] = new AgentRecord
                 {
                     Slot = (ushort)bot.Slot,
                     Entity = record.Id,
-                    ControlMode = ControlMode.FootShooter,
-                    AmmoInMag = (ushort)bot.Ammo,
+                    ControlMode = mode,
+                    // At a gun: rounds never run out, and the cooldown bytes are its heat (BotBrain's turret mode).
+                    AmmoInMag = gun ? TurretHeat.Unlimited : (ushort)bot.Ammo,
                     AmmoReserve = 999,
+                    Cooldowns = gun ? BotTurret.HeatByte(bot.Heat, bot.LockedFor) : Cooldowns(bot, now),
                 };
+                if (mode != bot.SentMode)
+                {
+                    bot.SentMode = mode;
+                    _events.Add(new EventRecord { Kind = EventKind.ControlMode, A = record.Id, B = (uint)mode, C = mode == ControlMode.FootShooter ? record.Id : record.Parent });
+                }
             }
             else
             {
@@ -1044,6 +2095,13 @@ internal sealed class BotGame : IDisposable
                 if (seat.Position is not { } position)
                     continue; // not spawned yet: nowhere to be
                 Vector3 at = BotMath.ToBrain(position);
+                if (record.Parent != 0)
+                {
+                    // Aboard: where the vehicle is, which its driver's client keeps up to date.
+                    VehicleRun vehicle = _host.BotVehicles(_game)[(int)(record.Parent - BotTurret.VehicleIdBase)];
+                    lock (vehicle)
+                        at = BotMath.ToBrain(vehicle.Position.ToVector());
+                }
                 Vector2 velocity = HumanVelocity(seat.CharacterIndex, at, now);
                 record.X = at.X;
                 record.Y = at.Y;
@@ -1065,15 +2123,120 @@ internal sealed class BotGame : IDisposable
             }
             record.Flags = flags;
             record.Health = (byte)Math.Clamp(seat.MaxHealth > 0 ? seat.Health / seat.MaxHealth * 254 : 0, 0, 254);
+            // The vehicles went in first: with 256 players (Domination) the frame's first 256 are not enough.
+            if (frame.EntityCount == frame.Entities.Length)
+                Array.Resize(ref frame.Entities, frame.EntityCount * 2);
             frame.Entities[frame.EntityCount++] = record;
         }
 
+        // Gear on the ground (WO-v2-equipment): grenades with their fuse running, at the point they go off, and clouds.
+        if (_data is not null)
+        {
+            foreach (PendingGrenade grenade in _game.Grenades)
+            {
+                if (BotGear.ManifestIdOfAmmo(grenade.Ammo.Id, _data.Items) is not { } item)
+                    continue;
+                Vector3 at = BotMath.ToBrain(grenade.Position);
+                if (frame.EntityCount == frame.Entities.Length)
+                    Array.Resize(ref frame.Entities, frame.EntityCount * 2);
+                frame.Entities[frame.EntityCount++] = new EntityRecord
+                {
+                    Id = 0x40000000u | (grenade.ThrownAt & 0xFFFFF) << 8 | (uint)(grenade.Thrower.CharacterIndex & 0xFF), Kind = EntityKind.Projectile,
+                    Team = (byte)grenade.Thrower.Team, Flags = EntityFlags.Alive, X = at.X, Y = at.Y, Z = at.Z, HeldItem = (ushort)item,
+                    Parent = EntityId(grenade.Thrower), Health = 255,
+                };
+            }
+            _clouds.RemoveAll(c => unchecked((int)(now - c.Until)) >= 0);
+            foreach ((uint id, Vector3 at, int item, int team, _) in _clouds)
+            {
+                if (frame.EntityCount == frame.Entities.Length)
+                    Array.Resize(ref frame.Entities, frame.EntityCount * 2);
+                frame.Entities[frame.EntityCount++] = new EntityRecord { Id = id, Kind = EntityKind.Deployable, Team = (byte)team, Flags = EntityFlags.Alive,
+                    X = at.X, Y = at.Y, Z = at.Z, HeldItem = (ushort)item, Health = 255 };
+            }
+        }
         _objectives?.Poll(now, _events);
         batch.Tick = _tick;
         batch.Count = 0;
         foreach (EventRecord e in _events)
             batch.Add(e);
         _events.Clear();
+    }
+
+    /// <summary>
+    /// The game's vehicles as entities (kind vehicle, the class as their
+    /// appearance, id <see cref="BotTurret.VehicleIdBase"/> plus their place in
+    /// the list), and who sits in which seat of each.
+    /// </summary>
+    private Dictionary<ushort, (uint Vehicle, int Index, int Seat)> FillVehicles(ObserveFrame frame)
+    {
+        Dictionary<ushort, (uint, int, int)> aboard = [];
+        IReadOnlyList<VehicleRun> vehicles = _host.BotVehicles(_game);
+        for (int i = 0; i < vehicles.Count; i++)
+        {
+            VehicleRun vehicle = vehicles[i];
+            int kind = _guns.ClassOf(vehicle.Model);
+            if (kind < 0)
+                continue;
+            uint id = BotTurret.VehicleIdBase + (uint)i;
+            SpawnPosition at;
+            Quaternion rotation;
+            bool alive;
+            float health;
+            lock (vehicle)
+            {
+                at = vehicle.Position;
+                rotation = vehicle.Rotation;
+                alive = !vehicle.Destroyed && !vehicle.Returning;
+                health = vehicle.Health;
+                foreach (ushort character in vehicle.Occupants)
+                    if (vehicle.SeatOf(character) is { } seat)
+                        aboard[character] = (id, i, seat);
+            }
+            Vector3 p = BotMath.ToBrain(at.ToVector());
+            Vector2 velocity = VehicleVelocity(id, p);
+            float max = vehicle.Model.Data.MaxHitpoints ?? 0;
+            if (frame.EntityCount == frame.Entities.Length)
+                Array.Resize(ref frame.Entities, frame.EntityCount * 2);
+            frame.Entities[frame.EntityCount++] = new EntityRecord
+            {
+                Id = id, Kind = EntityKind.Vehicle, Team = (byte)vehicle.Team, Flags = alive ? EntityFlags.Alive : EntityFlags.None,
+                X = p.X, Y = p.Y, Z = p.Z, Vx = velocity.X, Vy = velocity.Y, Yaw = BotTurret.BrainYaw(rotation),
+                Appearance = (ushort)kind, Health = (byte)(max > 0 ? Math.Clamp(health / max * 254, 0, 254) : 255), Seat = 255,
+            };
+        }
+        return aboard;
+    }
+
+    private readonly Dictionary<uint, (Vector3 At, uint Time, Vector2 Velocity)> _vehicleMotion = [];
+
+    /// <summary>A vehicle's speed, from where its driver's client last put it (the server has no vehicle physics).</summary>
+    private Vector2 VehicleVelocity(uint id, Vector3 at)
+    {
+        uint now = _host.Now;
+        if (!_vehicleMotion.TryGetValue(id, out var last) || last.At == at)
+        {
+            Vector2 held = _vehicleMotion.TryGetValue(id, out last) && unchecked((int)(now - last.Time)) < 400 ? last.Velocity : default;
+            if (!_vehicleMotion.ContainsKey(id))
+                _vehicleMotion[id] = (at, now, default);
+            return held;
+        }
+        float dt = unchecked((int)(now - last.Time)) / 1000f;
+        Vector2 velocity = dt is > 0.02f and < 1f ? new Vector2(at.X - last.At.X, at.Y - last.At.Y) / dt : default;
+        if (velocity.Length() > 40f)
+            velocity = default; // a respawn, not driving
+        _vehicleMotion[id] = (at, now, velocity);
+        return velocity;
+    }
+
+    /// <summary>A seat_change event when a character's vehicle or seat changed since the last tick (BotBrain's seat_change: A the player, B the vehicle or 0, C the seat or 255).</summary>
+    private void SeatEvent(MagReservation seat, uint vehicle, byte place)
+    {
+        (uint, byte) now = (vehicle, place);
+        if (_seatsSeen.TryGetValue(seat.CharacterIndex, out var before) ? before == now : vehicle == 0)
+            return;
+        _seatsSeen[seat.CharacterIndex] = now;
+        _events.Add(new EventRecord { Kind = EventKind.SeatChange, A = EntityId(seat), B = vehicle, C = place });
     }
 
     /// <summary>A person's speed, from how far their reported position moved between updates; none once the updates stop.</summary>
@@ -1114,6 +2277,14 @@ internal sealed class BotGame : IDisposable
                 if (!seat.Alive || seat.Incapacitated || seat.Position is not { } position)
                     continue;
                 Dictionary<int, Action<FieldWriter>> fields = [];
+                if (bot.Vehicle is not null)
+                {
+                    // In a seat: the character is Mounted (sent when it took the seat) and goes with the
+                    // vehicle; only a gun's aim and rounds go out, on the turret (BotTurret).
+                    if (bot.Mode == ControlMode.Turret && bot.Turret is { } run && GunFields(bot) is { Count: > 0 } aim)
+                        _aims.Add((run, aim));
+                    continue;
+                }
                 int state = bot.Parachuting ? parachuting : bot.Sprinting ? sprint : basic;
                 if (state != bot.SentState)
                 {
@@ -1147,6 +2318,49 @@ internal sealed class BotGame : IDisposable
         }
         if (changes.Count > 0)
             _host.ReplicateBots(_game, changes);
+        (TurretRun Run, Dictionary<int, Action<FieldWriter>> Values)[] aims;
+        lock (_gate)
+        {
+            aims = [.. _aims];
+            _aims.Clear();
+        }
+        foreach ((TurretRun run, Dictionary<int, Action<FieldWriter>> values) in aims)
+            _host.BotAimTurret(_game, run, values);
+    }
+
+    /// <summary>
+    /// The turret's fields a gunner's client reports: the yaw and pitch
+    /// floats (<see cref="BotTurret.MagYaw"/>, [guess] at their meaning) and,
+    /// as it fires, its first NetInventoryItem with the rounds running down,
+    /// as a character's gun is reported [guess for a turret]. Only what changed.
+    /// </summary>
+    private Dictionary<int, Action<FieldWriter>>? GunFields(Bot bot)
+    {
+        if (_host.BotTurretLayout is not { } layout || bot.Vehicle is not { } vehicle)
+            return null;
+        Dictionary<int, Action<FieldWriter>> values = [];
+        Quaternion rotation;
+        lock (vehicle)
+            rotation = vehicle.Rotation;
+        float yaw = BotTurret.MagYaw(bot.GunYaw, BotTurret.BrainYaw(rotation), SeatFacing(bot)), pitch = BotTurret.MagPitch(bot.GunPitch);
+        if (float.IsNaN(bot.SentGunYaw) || MathF.Abs(BotMath.Wrap(yaw - bot.SentGunYaw)) > 0.005f)
+        {
+            bot.SentGunYaw = yaw;
+            values[layout.Yaw] = f => f.Value(w => BotTurret.WriteSigned(w, yaw, 3, 7));
+        }
+        if (float.IsNaN(bot.SentGunPitch) || MathF.Abs(pitch - bot.SentGunPitch) > 0.005f)
+        {
+            bot.SentGunPitch = pitch;
+            values[layout.Pitch] = f => f.Value(w => BotTurret.WriteSigned(w, pitch, 1, 8));
+        }
+        int held = layout.Fields.FirstOrDefault(f => f.Type == "NetInventoryItem")?.Index ?? -1;
+        if (held >= 0 && bot.GunRounds != bot.SentGunRounds)
+        {
+            bot.SentGunRounds = bot.GunRounds;
+            NetInventoryItem rounds = new(1, 0, 0, (byte)Math.Min(255, bot.GunRounds), false);
+            values[held] = f => f.Value(rounds.Write);
+        }
+        return values;
     }
 
     /// <summary>
@@ -1176,6 +2390,7 @@ internal sealed class BotGame : IDisposable
         if (!bot.SentKit)
         {
             bot.SentKit = true;
+            bot.SentHandSlot = -1;
             if (carried.Items.Length > 4 && carried.Items[4] != MagLoadout.Empty)
             {
                 NetInventoryItem gear = new(inventory, 4, 0, 1, false);
@@ -1184,6 +2399,55 @@ internal sealed class BotGame : IDisposable
             if (second + 1 < layout.Count && layout.TypeOf(second + 1) == "bool")
                 fields[second + 1] = f => f.Bool(true);
         }
+        // Gear in hand (WO-v2-equipment): while an item is in use, the
+        // selected gear is that item and the flag after it puts it in the
+        // hand, as a person's client reports switching to it (live
+        // 2026-11-01: each client saw the other switch to every inventory
+        // item); then back to the gun.
+        if (bot.HandSlot != bot.SentHandSlot && second + 1 < layout.Count && layout.TypeOf(second + 1) == "bool")
+        {
+            bot.SentHandSlot = bot.HandSlot;
+            if (bot.HandSlot >= 0)
+            {
+                int left = bot.Gear.FirstOrDefault(g => g.ItemSlot == bot.HandSlot).Left;
+                NetInventoryItem gear = new(inventory, (byte)bot.HandSlot, 0, (byte)Math.Clamp(left < 0 ? 1 : left, 0, 255), false);
+                fields[second] = f => f.Value(gear.Write);
+            }
+            bool gun = bot.HandSlot < 0;
+            fields[second + 1] = f => f.Bool(gun);
+        }
+    }
+
+    /// <summary>Smoke and gas clouds the brain is told about (the server does not model them): where (brain space), the item, whose, until when.</summary>
+    private readonly List<(uint Id, Vector3 At, int Item, int Team, uint Until)> _clouds = [];
+    private uint _nextCloudId = 0x50000000;
+
+    /// <summary>
+    /// Something went off, a person's or a bot's (WO-v2-equipment): an
+    /// explosion event naming the thrower and the item (a flash blinds in
+    /// the brain), and for smoke and gas a cloud for the item's duration, so
+    /// bots respect a person's smoke even though other people cannot see it
+    /// yet (E0b).
+    /// </summary>
+    public void OnExplosion(Vector3 magAt, ProjectileAmmo ammo, MagReservation thrower)
+    {
+        if (_data is null || BotGear.ManifestIdOfAmmo(ammo.Id, _data.Items) is not { } item)
+            return;
+        Vector3 at = BotMath.ToBrain(magAt);
+        lock (_gate)
+        {
+            _events.Add(new EventRecord { Kind = EventKind.Explosion, A = EntityId(thrower), C = (uint)item, X = at.X, Y = at.Y, Z = at.Z,
+                Value = MathF.Max(ammo.FullDamageRadius, 1f) });
+            if (item is BotGear.Smoke or BotGear.Gas)
+                _clouds.Add((_nextCloudId++, at, item, thrower.Team, _host.Now + (uint)((ammo.Duration ?? 30) * 1000)));
+        }
+    }
+
+    /// <summary>Someone was revived (a person's revive or a bot's): the brain hears it (A patient, B medic).</summary>
+    public void OnRevived(MagReservation patient, MagReservation doctor)
+    {
+        lock (_gate)
+            _events.Add(new EventRecord { Kind = EventKind.Revive, A = EntityId(patient), B = EntityId(doctor) });
     }
 
     /// <summary>Someone was hurt (the game server's damage, whoever dealt it): bots feel it and hear about deaths.</summary>
@@ -1210,6 +2474,20 @@ internal sealed class BotGame : IDisposable
     }
 
     /// <summary>A person's shot landed: the only time the server hears their gun, so the only time the bots do.</summary>
+    /// <summary>A vehicle took damage: the brain hears it as a damage event on the vehicle (its gunner weighs getting off).</summary>
+    public void OnVehicleHurt(VehicleRun vehicle, MagReservation attacker, float damage)
+    {
+        int index = -1;
+        IReadOnlyList<VehicleRun> vehicles = _host.BotVehicles(_game);
+        for (int i = 0; i < vehicles.Count && index < 0; i++)
+            if (ReferenceEquals(vehicles[i], vehicle))
+                index = i;
+        if (index < 0)
+            return;
+        lock (_gate)
+            _events.Add(new EventRecord { Kind = EventKind.Damage, A = BotTurret.VehicleIdBase + (uint)index, B = EntityId(attacker), Value = damage });
+    }
+
     public void OnHumanShot(MagReservation shooter)
     {
         if (shooter.Position is not { } position)

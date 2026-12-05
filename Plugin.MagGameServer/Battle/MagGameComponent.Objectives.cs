@@ -93,7 +93,7 @@ public sealed partial class MagGameComponent
             state = run.State;
         if (objectiveStates.ForwardSpawnUsable(state, SpawnPoints.Info(game.Level, point)?.Active == true) is not { } active)
             return;
-        active &= !VehiclesOf(game).Any(v => v.SpawnPoint == point && v.Model.Data.IsSpawningVehicle == true && v.Destroyed);
+        active &= !VehiclesOf(game).Any(v => v.SpawnPoint == point && SpawnsInto(game.Level, v) && v.Destroyed);
         if (game.SetSpawnPointActive(point, active))
             Log.Information("{Tag}: {Objective} is {State}: spawn point {Point} of {Level} is {Usable}",
                 Tag, run.Info, objectiveStates.NameOf(state), point, game.Level, active ? "usable" : "not usable");
@@ -333,7 +333,7 @@ public sealed partial class MagGameComponent
                         return;
                     }
                     Answer(connection, message, ObjectiveEvents.Accept);
-                    run.Start(activating, objectiveStates, seat.CharacterIndex, now);
+                    run.Start(activating, objectiveStates, seat.CharacterIndex, now, DemolitionScale(seat, run));
                     break;
 
                 case ObjectiveEvents.ActionRelease:
@@ -449,16 +449,31 @@ public sealed partial class MagGameComponent
     /// the repairer counting 1 + kCharModRepairAmount (Improved Repairing).
     /// Retail's handler (1.00 0x7d7290) added a repair
     /// instance for the character (SimObjective::AddRepairInstance 0x80533c)
-    /// after the objective's team check [C]. Vehicles and turrets aren't kept,
-    /// so other objects are only logged.
+    /// after the objective's team check [C]. A vehicle (or its turret) is
+    /// repaired since 2026-12-01 (<see cref="RepairVehicle"/>); other objects
+    /// are only logged.
     /// </summary>
     private void Repair(ScertConnection connection, uint objectId, byte[] raw)
     {
         if (ReservationOf(connection) is not { } seat)
             return;
+        Repair(connection, seat, objectId, raw);
+    }
+
+    /// <summary>A bot's repair kit on a structure (WO-v2-equipment item 3): the person's NetMessageRepair path, by the objective's handle.</summary>
+    internal void BotRepair(MagReservation seat, ObjectiveRun run) =>
+        Repair(null, seat, ((uint)types.Objective << 24) | NetHit.HandleFlag | run.Info.Index, []);
+
+    private void Repair(ScertConnection? connection, MagReservation seat, uint objectId, byte[] raw)
+    {
         int type = (int)(objectId >> 24);
         ushort index = (ushort)objectId;
         IReadOnlyList<ObjectiveRun> objectives = seat.Game.ObjectivesWith(objectiveStates);
+        if (type != types.Objective && VehicleHit(seat.Game, type, index) is { } vehicle)
+        {
+            RepairVehicle(connection, seat, vehicle); // a vehicle (2026-12-01, MagGameComponent.Armour.cs)
+            return;
+        }
         if (type != types.Objective || index >= objectives.Count)
         {
             Log.Debug("{Tag} {Connection}: {Account} repairs object 0x{Object:X8}, which isn't an objective ({Bytes})",

@@ -19,7 +19,9 @@ namespace Plugin.MagGameServer.Battle;
 /// second, and that moving holds up at SpreadMove (rising at MoveSpreadReturn
 /// a second); the cone's full width is cone_width_range min..max at that
 /// level, in degrees, times cone_width_rangeScale aiming down the sight
-/// (bots always fire that way); shots land anywhere in the cone, evenly.
+/// (bots always fire that way) and times the gun's sight's own
+/// cone_width_rangeScale (attachments.lua: iron sights 0.4, scopes 0.001; the
+/// two multiplied); shots land anywhere in the cone, evenly.
 /// Read as degrees, an M4A1 at rest is about as tight as the old fixed
 /// scatter, so this mostly adds bloom and the cost of moving.
 /// </summary>
@@ -57,6 +59,10 @@ public sealed class WeaponSpread
     [JsonPropertyName("aimConeScale")]
     public float AimConeScale { get; init; } = 1f;
 
+    /// <summary>The required sight's cone_width_rangeScale (attachments.lua): iron sights 0.4 (1.00: 0.3), scopes 0.001.</summary>
+    [JsonPropertyName("sightConeScale")]
+    public float SightConeScale { get; init; } = 1f;
+
     [JsonPropertyName("stand")]
     public StanceSpread Stand { get; init; } = new();
 
@@ -72,6 +78,7 @@ public sealed class WeaponSpread
         Item = "WEAPON_M4A1",
         RefireTime = 0.095f,
         AimConeScale = 0.8f,
+        SightConeScale = 0.4f,
         Stand = new StanceSpread { ConeMin = 1.6f, ConeMax = 2.6f, SpreadFire = 0.1f, SpreadMove = 0.3f, SpreadReturn = 3f, MoveSpreadReturn = 3f },
     };
 
@@ -89,7 +96,7 @@ public sealed class WeaponSpread
 
     /// <summary>Half the cone's width at this spread level, radians.</summary>
     public float HalfAngle(float spread) =>
-        0.5f * (Stand.ConeMin + (Stand.ConeMax - Stand.ConeMin) * Math.Clamp(spread, 0f, 1f)) * AimConeScale * MathF.PI / 180f;
+        0.5f * (Stand.ConeMin + (Stand.ConeMax - Stand.ConeMin) * Math.Clamp(spread, 0f, 1f)) * AimConeScale * SightConeScale * MathF.PI / 180f;
 
     /// <summary>A shot's direction off the aim, (yaw, pitch) radians, from two even random numbers in [0, 1).</summary>
     public Vector2 Scatter(float spread, float u, float v)

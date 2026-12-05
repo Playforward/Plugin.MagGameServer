@@ -218,16 +218,28 @@ public sealed class MagGame
 
     /// <summary>
     /// Takes a held seat for a player who connected, with the lowest client
-    /// index from <paramref name="firstIndex"/> on that no other seated player has.
+    /// index from <paramref name="firstIndex"/> on that no other seated player has,
+    /// kept below the game's player count: past it, the lowest free index under
+    /// <paramref name="firstIndex"/>. A full 256-player game with firstIndex 1
+    /// gave its last seat client 256, and the person's client froze as that
+    /// character was shown (Domination, 2026-12-03) [guess: the client's
+    /// characters are 0-255].
     /// </summary>
     public void Seat(MagReservation seat, ushort firstIndex = 0)
     {
         lock (_seats)
         {
             _held.Remove(seat);
+            int limit = Rules.MaxPlayersPerTeam * TeamCount;
             ushort index = firstIndex;
             while (_seats.Any(s => s.ClientIndex == index))
                 index++;
+            if (index >= limit && limit > 0)
+            {
+                index = 0;
+                while (_seats.Any(s => s.ClientIndex == index))
+                    index++;
+            }
             seat.ClientIndex = index;
             _seats.Add(seat);
         }
@@ -259,6 +271,16 @@ public sealed class MagGame
     {
         lock (_rockets)
             _rockets.Remove(rocket);
+    }
+
+    /// <summary>Grenades still waiting for their fuse.</summary>
+    public IReadOnlyList<PendingGrenade> Grenades
+    {
+        get
+        {
+            lock (_grenades)
+                return [.. _grenades];
+        }
     }
 
     public void Throw(PendingGrenade grenade)

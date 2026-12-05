@@ -125,4 +125,29 @@ public sealed class BotPartyTests
         // hash it would wrongly fit in squad 0.
         Assert.All(party, s => Assert.Equal((ushort)1, homed[s]));
     }
+
+    [Fact]
+    public void A_party_that_fits_nowhere_does_not_overfill_the_squad_it_stays_in()
+    {
+        // Domination 2026-12-03 (squads of 15 and 12): party 1 (slots 0-3, seated in squad 2) is homed into
+        // squad 0, whose four solos left room; party 2 (slots 4-7) was seated in squad 0 too and fits nowhere,
+        // so it stays there: twelve in squad 0. The spill moves the extra four out, party 1 kept together.
+        List<MagReservation> seats = [.. Enumerable.Range(0, 20).Select(i => Seat(i, 0, i < 4 ? 2 : i < 12 ? 0 : 1))];
+        List<(int Party, List<MagReservation> Members)> parties = [(1, [.. seats[0..4]]), (2, [.. seats[4..8]])];
+        IEnumerable<int> Homing(int team) => [0, 1];
+        IEnumerable<int> All(int team) => [0, 1, 2, 3];
+
+        Dictionary<MagReservation, ushort> homed = BotGame.PartySquads(seats, parties, Homing, MemberSlots);
+        foreach ((MagReservation seat, ushort squad) in homed)
+            seat.SquadIndex = squad;
+        Assert.Equal(12, seats.Count(s => s.SquadIndex == 0));          // the bug, before the spill
+
+        HashSet<MagReservation> keep = new(homed.Keys, ReferenceEqualityComparer.Instance);
+        foreach ((MagReservation seat, ushort squad) in BotGame.SpillOverfull(seats, All, MemberSlots, keep))
+            seat.SquadIndex = squad;
+
+        Assert.All(seats.GroupBy(s => s.SquadIndex), g => Assert.True(g.Count() <= MemberSlots, $"squad {g.Key} has {g.Count()}"));
+        Assert.Single(parties[0].Members.Select(s => s.SquadIndex).Distinct());
+        Assert.Equal(20, seats.Count);
+    }
 }

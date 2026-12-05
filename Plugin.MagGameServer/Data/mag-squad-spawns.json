@@ -3,6 +3,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#6c1a9813",
    "squads": [
     [
      {
@@ -75,6 +76,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#b99779af",
    "squads": [
     [
      {
@@ -147,6 +149,7 @@
   {
    "team": 2,
    "platoon": 0,
+   "name": "#fc7d5aa0",
    "squads": [
     [
      {
@@ -221,6 +224,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#b0d488ac",
    "squads": [
     [
      {
@@ -293,6 +297,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#30564269",
    "squads": [
     [
      {
@@ -365,6 +370,7 @@
   {
    "team": 2,
    "platoon": 0,
+   "name": "#cd78dc8b",
    "squads": [
     [
      {
@@ -439,6 +445,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#6ebaf9e8",
    "squads": [
     [
      {
@@ -511,6 +518,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#26fb1b9c",
    "squads": [
     [
      {
@@ -583,6 +591,7 @@
   {
    "team": 2,
    "platoon": 0,
+   "name": "#ef4217a3",
    "squads": [
     [
      {
@@ -657,6 +666,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#e3273418",
    "squads": [
     [
      {
@@ -757,6 +767,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#7f7bc2e8",
    "squads": [
     [
      {
@@ -857,6 +868,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#d02fa75d",
    "squads": [
     [
      {
@@ -957,6 +969,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#4c7351ad",
    "squads": [
     [
      {
@@ -1059,6 +1072,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#0348b996",
    "squads": [
     [
      {
@@ -1155,6 +1169,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#9f144f66",
    "squads": [
     [
      {
@@ -1251,6 +1266,7 @@
   {
    "team": 0,
    "platoon": 2,
+   "name": "#728916ef",
    "squads": [
     [
      {
@@ -1347,6 +1363,7 @@
   {
    "team": 0,
    "platoon": 3,
+   "name": "#7cdca4c7",
    "squads": [
     [
      {
@@ -1443,6 +1460,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#abb5cecf",
    "squads": [
     [
      {
@@ -1539,6 +1557,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#37e9383f",
    "squads": [
     [
      {
@@ -1635,6 +1654,7 @@
   {
    "team": 1,
    "platoon": 2,
+   "name": "#da7461b6",
    "squads": [
     [
      {
@@ -1731,6 +1751,7 @@
   {
    "team": 1,
    "platoon": 3,
+   "name": "#d421d39e",
    "squads": [
     [
      {
@@ -1829,6 +1850,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#9bd044cf",
    "squads": [
     [
      {
@@ -1925,6 +1947,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#078cb23f",
    "squads": [
     [
      {
@@ -2021,6 +2044,7 @@
   {
    "team": 0,
    "platoon": 2,
+   "name": "#ea11ebb6",
    "squads": [
     [
      {
@@ -2117,6 +2141,7 @@
   {
    "team": 0,
    "platoon": 3,
+   "name": "#e444599e",
    "squads": [
     [
      {
@@ -2213,6 +2238,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#307b73f8",
    "squads": [
     [
      {
@@ -2309,6 +2335,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#ac278508",
    "squads": [
     [
      {
@@ -2405,6 +2432,7 @@
   {
    "team": 1,
    "platoon": 2,
+   "name": "#41badc81",
    "squads": [
     [
      {
@@ -2501,6 +2529,7 @@
   {
    "team": 1,
    "platoon": 3,
+   "name": "#4fef6ea9",
    "squads": [
     [
      {
@@ -2599,6 +2628,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#c078e489",
    "squads": [
     [
      {
@@ -2691,6 +2721,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#d14b5a8e",
    "squads": [
     [
      {
@@ -2765,6 +2796,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#882ceb04",
    "squads": [
     [
      {
@@ -2841,6 +2873,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#26b2b783",
    "squads": [
     [
      {
@@ -2917,6 +2950,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#7fa3f44b",
    "squads": [
     [
      {
@@ -2993,6 +3027,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#d13da8cc",
    "squads": [
     [
      {
@@ -3071,6 +3106,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#e96746b9",
    "squads": [
     [
      {
@@ -3147,6 +3183,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#47f91a3e",
    "squads": [
     [
      {
@@ -3223,6 +3260,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#1ee859f6",
    "squads": [
     [
      {
@@ -3299,6 +3337,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#b0760571",
    "squads": [
     [
      {
@@ -3377,6 +3416,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#8d4f915d",
    "squads": [
     [
      {
@@ -3453,6 +3493,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#23d1cdda",
    "squads": [
     [
      {
@@ -3529,6 +3570,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#7ac08e12",
    "squads": [
     [
      {
@@ -3605,6 +3647,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#d45ed295",
    "squads": [
     [
      {
@@ -3683,6 +3726,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#6d73f1c0",
    "squads": [
     [
      {
@@ -3775,6 +3819,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#7c404fc7",
    "squads": [
     [
      {
@@ -3849,6 +3894,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#7a8f48c0",
    "squads": [
     [
      {
@@ -3949,6 +3995,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#e6d3be30",
    "squads": [
     [
      {
@@ -4049,6 +4096,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#e132e4c3",
    "squads": [
     [
      {
@@ -4149,6 +4197,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#7d6e1233",
    "squads": [
     [
      {
@@ -4251,6 +4300,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#c94115d3",
    "squads": [
     [
      {
@@ -4311,6 +4361,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#dde42c35",
    "squads": [
     [
      {
@@ -4373,6 +4424,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#1893bbdc",
    "squads": [
     [
      {
@@ -4465,6 +4517,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#09a005db",
    "squads": [
     [
      {
@@ -4539,6 +4592,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#a36e510f",
    "squads": [
     [
      {
@@ -4599,6 +4653,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#52eb9d8e",
    "squads": [
     [
      {
@@ -4661,6 +4716,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#fd17a069",
    "squads": [
     [
      {
@@ -4701,6 +4757,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#d91879c3",
    "squads": [
     [
      {
@@ -4743,6 +4800,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#c4e6e464",
    "squads": [
     [
      {
@@ -4785,6 +4843,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#e0e93dce",
    "squads": [
     [
      {
@@ -4827,6 +4886,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#327e92bd",
    "squads": [
     [
      {
@@ -4869,6 +4929,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#16714b17",
    "squads": [
     [
      {
@@ -4911,6 +4972,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#aef7b4ab",
    "squads": [
     [
      {
@@ -5007,6 +5069,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#32ab425b",
    "squads": [
     [
      {
@@ -5103,6 +5166,7 @@
   {
    "team": 0,
    "platoon": 2,
+   "name": "#df361bd2",
    "squads": [
     [
      {
@@ -5199,6 +5263,7 @@
   {
    "team": 0,
    "platoon": 3,
+   "name": "#d163a9fa",
    "squads": [
     [
      {
@@ -5295,6 +5360,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#41949210",
    "squads": [
     [
      {
@@ -5391,6 +5457,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#ddc864e0",
    "squads": [
     [
      {
@@ -5487,6 +5554,7 @@
   {
    "team": 1,
    "platoon": 2,
+   "name": "#30553d69",
    "squads": [
     [
      {
@@ -5583,6 +5651,7 @@
   {
    "team": 1,
    "platoon": 3,
+   "name": "#3e008f41",
    "squads": [
     [
      {
@@ -5681,6 +5750,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#38de3e8d",
    "squads": [
     [
      {
@@ -5741,6 +5811,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#51c6cfed",
    "squads": [
     [
      {
@@ -5803,6 +5874,7 @@
   {
    "team": 0,
    "platoon": 0,
+   "name": "#20ada497",
    "squads": [
     [
      {
@@ -5903,6 +5975,7 @@
   {
    "team": 0,
    "platoon": 1,
+   "name": "#bcf15267",
    "squads": [
     [
      {
@@ -6003,6 +6076,7 @@
   {
    "team": 1,
    "platoon": 0,
+   "name": "#8f083d87",
    "squads": [
     [
      {
@@ -6103,6 +6177,7 @@
   {
    "team": 1,
    "platoon": 1,
+   "name": "#1354cb77",
    "squads": [
     [
      {

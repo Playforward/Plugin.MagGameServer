@@ -33,6 +33,22 @@ public sealed class CharacterObject
     /// <summary>The build's character fields (<see cref="CharacterFields"/>).</summary>
     public required CharacterFields Layout { get; init; }
 
+    /// <summary>NetDataMagInfo, written with the info when the build has it (2.12 field 19); null leaves it.</summary>
+    public MagInfo? Soldier { get; init; }
+
+    /// <summary>
+    /// The skill words, written with the info (2.12 field 21). The client applies
+    /// a character's skills to its modifiers once, when it builds the
+    /// character's entity (0x4c6e8: 0x36f6c4 clears the modifiers at +0x868,
+    /// then 0x6fa868 adds the faction's skill effects for the words at net
+    /// object +0x890, field 21's value) [C]. Sent only with respawns before
+    /// 2026-12-01, they came too late: other clients built every remote soldier
+    /// with no skills, so a medic's revive icon (medkit and
+    /// kCharModResuscitatePercent &gt; 0, 0xb242c → 0x517ae8) never showed.
+    /// Null leaves them.
+    /// </summary>
+    public IReadOnlyList<uint>? Skills { get; init; }
+
     /// <summary>
     /// Writes every field of the layout in order: the given values, the rest
     /// unchanged. A field without a value after the last given one is still
@@ -49,13 +65,28 @@ public sealed class CharacterObject
         }
     }
 
-    /// <summary>Activates the character, owned by the server, with its info.</summary>
-    public void WriteCreate(FieldWriter fields) => Write(fields, Layout, new Dictionary<int, Action<FieldWriter>>
+    /// <summary>Activates the character, owned by the server, with its info (and in 2.12 its NetDataMagInfo).</summary>
+    public void WriteCreate(FieldWriter fields)
     {
-        [0] = f => f.Bool(true),                                  // NetObject: active
-        [1] = f => f.U16(FieldUpdateHeader.ServerPeer),           // NetObject: owner
-        [Layout.Info] = f => f.Value(Info.Write),
-    });
+        Dictionary<int, Action<FieldWriter>> values = new()
+        {
+            [0] = f => f.Bool(true),                                  // NetObject: active
+            [1] = f => f.U16(FieldUpdateHeader.ServerPeer),           // NetObject: owner
+            [Layout.Info] = f => f.Value(Info.Write),
+        };
+        if (Soldier is { } info && Layout.MagInfo is { } at)
+            values[at] = f => f.Value(info.Write);
+        if (Skills is { } skills && Layout.MagInfo is not null)
+            values[Layout.Skills] = f => f.Value(w => WriteSkillWords(w, skills));
+        Write(fields, Layout, values);
+    }
+
+    /// <summary>2.12 field 20: the leadership level the character inherits from a leader near it (0 none, 1 squad, 2 platoon, 3 OIC).</summary>
+    public static void WriteInheritedLeadership(FieldWriter fields, CharacterFields layout, byte level)
+    {
+        if (layout.InheritedLeadership is { } at)
+            Write(fields, layout, new Dictionary<int, Action<FieldWriter>> { [at] = f => f.U8(level) });
+    }
 
     /// <summary>
     /// Respawns the character: the fields SimCharacter::Respawn (0x7d374c)
@@ -223,6 +254,41 @@ public sealed record CharacterInfo(sbyte Faction, sbyte Class, string Name, usho
         writer.WriteU32(Unknown30);         //                   +0x30
         for (int i = 0; i < 36; i++)        // NetNpId, 36 bytes +0x34
             writer.WriteU8(i < NpId.Length ? NpId[i] : (byte)0);
+    }
+}
+
+/// <summary>
+/// NetDataMagInfo (2.12, MagNetObjectCharacter field 19, markup; builder
+/// 0x715690, members by Member&lt;NetDataMagInfo, getter, setter&gt;, each read
+/// by its slot 5 with no per-member bits) [C]. The in-client server fills it
+/// from the soldier's record when the character is made (0x754de4); the record
+/// offsets are MagNetCharacterRecord's (MagCharacter.WriteRecord). Who reads
+/// what [C]:
+/// <list type="table">
+/// <item><term>+0 u8</term><description>leadership nominations, record +0x1e0 masked by the leadership level (0x754948): bit 0 squad, 1 platoon, 2 OIC (Lua PlayerNominations)</description></item>
+/// <item><term>+1 u8</term><description>the level, record +0xc (getter 0x7149d8, Lua PlayerLevel 0xa1ab8: the scoreboard and name tags)</description></item>
+/// <item><term>+2 u8</term><description>the leadership level, record +0x1a4 (Lua PlayerLeadershipLevel 0xa1e9c)</description></item>
+/// <item><term>+4 MagCharacterSkillSpecialty</term><description>record +0x8; 8 bits on the wire (the enum Member reads a byte, 0x703328 → 0xf711c, the same reader as NetDataCharacterInfo's faction): FieldSupport 0, RapidAssault 1, Sniper 2, DirectAction 3, Commando 4 (Lua PlayerSkillSpecialty 0xa1de8, kScoreboardStatSpecialty)</description></item>
+/// <item><term>+8 u8</term><description>head id, record +0x1d8</description></item>
+/// <item><term>+9 u8</term><description>voice id, record +0x1dc (also read when the character's entity is built, 0x4cac0)</description></item>
+/// <item><term>+0xa u8</term><description>veteran level, record +0x224 (Lua PlayerVeteranLevel; the name tag's badge, 0xb242c: above 0 shows one)</description></item>
+/// <item><term>+0xb u8</term><description>flags, record +0x228 (bits 1 and 2 pick other badges on the name tag, 0xb242c)</description></item>
+/// </list>
+/// Never sent before 2026-12-01: every other player's level, specialty and
+/// veteran badge read 0 on the clients.
+/// </summary>
+public readonly record struct MagInfo(byte Nominations, byte Level, byte LeadershipLevel, byte Specialty, byte HeadId, byte VoiceId, byte VeteranLevel, byte Flags)
+{
+    public void Write(ZipperBitWriter writer)
+    {
+        writer.WriteU8(Nominations);
+        writer.WriteU8(Level);
+        writer.WriteU8(LeadershipLevel);
+        writer.WriteU8(Specialty);
+        writer.WriteU8(HeadId);
+        writer.WriteU8(VoiceId);
+        writer.WriteU8(VeteranLevel);
+        writer.WriteU8(Flags);
     }
 }
 

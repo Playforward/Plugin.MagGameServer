@@ -453,6 +453,22 @@ public sealed class SeatingTests
         Assert.Equal(0, c.ClientIndex);                         // a's index is free again
     }
 
+    /// <summary>A full Domination (256) seated from client 1 on: the last seat takes 0, not 256.</summary>
+    [Fact]
+    public void A_full_game_never_seats_a_client_past_its_player_count()
+    {
+        GameTypes table = Battle.GameData.For(Plugin.Medius.Extensions.Mag.MagClientVersion.Patch212).GameTypes;
+        GameTypeRules rules = table.Find(Plugin.Medius.Extensions.Mag.MagGameTypes.Domination)!;
+        MagGame game = new(1, rules, rules.Levels[0], GameLevels.Valor, GameLevels.Raven, 0);
+        int players = rules.MaxPlayersPerTeam * game.TeamCount;
+        Assert.Equal(256, players);
+        List<MagReservation> seats = [.. Enumerable.Range(1, players).Select(i => Reservation(game, i, i % 2))];
+        foreach (MagReservation seat in seats)
+            game.Seat(seat, firstIndex: 1);
+        Assert.Equal(Enumerable.Range(0, players).Select(i => (ushort)i), seats.Select(s => s.ClientIndex).Order());
+        Assert.Equal(0, seats[^1].ClientIndex);
+    }
+
     /// <summary>A squad lists its members' character indexes in its member slots, after active and owner.</summary>
     [Fact]
     public void Squad_writes_one_slot_per_member()

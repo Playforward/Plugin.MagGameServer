@@ -68,7 +68,7 @@ public sealed partial class MagGameComponent
             VehicleSpawn spawn;
             lock (vehicle)
                 spawn = new VehicleSpawn(vehicle.Model.Token, vehicle.Model.Faction, vehicle.Model.Variant, vehicle.Health, vehicle.Team, vehicle.Position, vehicle.Rotation,
-                    vehicle.SpawnPoint, vehicle.Owner, vehicle.State, [.. vehicle.Turrets.Select(t => t.Index)]);
+                    vehicle.SpawnPoint, HolderForClients(seat.Game, vehicle.Owner), vehicle.State, [.. vehicle.Turrets.Select(t => t.Index)]);
             builder.Object(types.IdOf(vehicle.NetClass), vehicle.Index, fields => VehicleObject.WriteCreate(fields, layout, spawn));
         }
         byte[] update = BuildUpdate(seat, builder);
@@ -96,7 +96,7 @@ public sealed partial class MagGameComponent
             {
                 ushort @operator;
                 lock (vehicle)
-                    @operator = run.Operator;
+                    @operator = HolderForClients(seat.Game, run.Operator);
                 builder.Object(turret.Type, run.Index, fields => TurretObject.WriteCreate(fields, turret.Layout, run.Items, @operator));
                 count++;
             }
@@ -106,6 +106,25 @@ public sealed partial class MagGameComponent
         Log.Information("{Tag} {Connection}: sending {Count} turrets to {Account}: {Bytes}", Tag, connection, count, seat.AccountName, Convert.ToHexString(update));
         Reply(connection, update);
     }
+
+    /// <summary>
+    /// Who holds a vehicle or gun, as the clients are told it: the holder's
+    /// client index, or the server's peer when a bot holds it. A bot's
+    /// character index names a client that doesn't exist.
+    /// <list type="bullet">
+    /// <item>In a create, it froze the entering client right after "entered
+    /// the game", twice on 2026-12-01 (09:07 and 09:30), each time with bots
+    /// already driving and at the guns.</item>
+    /// <item>As a change in play, the client took it without freezing, but
+    /// once bots drove the APCs (their mobile spawn points), the deploy
+    /// screen's spawn options read "Undefined" (live, 2026-12-01 23:24,
+    /// screenshots) and only the squad's default point could be picked.</item>
+    /// </list>
+    /// A bot's vehicle and gun are the server's to simulate anyway. [Logs;
+    /// that the unknown holder causes both is the [guess] this tests.]
+    /// </summary>
+    private static ushort HolderForClients(MagGame game, ushort holder) =>
+        holder != FieldUpdateHeader.ServerPeer && game.Seats.Any(s => s.IsBot && s.CharacterIndex == holder) ? FieldUpdateHeader.ServerPeer : holder;
 
     /// <summary>Sends a turret update to everyone who has been sent the turrets.</summary>
     private void ToEveryoneTurret(MagGame game, int type, TurretRun turret, Action<FieldWriter> fields, string what, MagReservation? except = null)
@@ -131,8 +150,9 @@ public sealed partial class MagGameComponent
             ushort now;
             lock (vehicle)
                 now = run.Operator;
-            if (now != before[i])
-                ToEveryoneTurret(game, turret.Type, run, fields => TurretObject.WriteOperator(fields, turret.Layout, now), "gunner");
+            ushort shown = HolderForClients(game, now);
+            if (shown != HolderForClients(game, before[i]))
+                ToEveryoneTurret(game, turret.Type, run, fields => TurretObject.WriteOperator(fields, turret.Layout, shown), "gunner");
         }
     }
 
@@ -186,7 +206,7 @@ public sealed partial class MagGameComponent
     }
 
     private void SendVehicleOwner(MagGame game, VehicleRun vehicle, ushort owner) =>
-        ToEveryoneVehicle(game, vehicle, fields => VehicleObject.WriteOwner(fields, data.NetFields.Vehicle(vehicle.NetClass)!, owner), "owner");
+        ToEveryoneVehicle(game, vehicle, fields => VehicleObject.WriteOwner(fields, data.NetFields.Vehicle(vehicle.NetClass)!, HolderForClients(game, owner)), "owner");
 
     /// <summary>
     /// Takes a character's seat on their behalf, if the vehicle allows it, and
@@ -348,9 +368,16 @@ public sealed partial class MagGameComponent
     /// Damages a vehicle: <paramref name="damage"/> is the ammo's vehicle
     /// damage, less its armour (<see cref="VehicleArmor.Reduce"/>) and
     /// friendly fire. At 0 it is destroyed: everyone aboard dies and the
-    /// client tears it down. A ground vehicle comes back at its spawn point at
-    /// its team's next wave [guess: field 6 of the game state is a vehicle
-    /// wave]; a bunker comes back when its objective is repaired.
+    /// client tears it down. It comes back at its spawn point at its team's
+    /// next wave [guess: field 6 of the game state is a vehicle wave], unless
+    /// the objective on its point is down (a bunker's C4): then it comes back
+    /// when that is repaired (<see cref="RunVehicleRespawns"/>,
+    /// <see cref="RestoreVehicles"/>). Until 2026-12-03 a bunker shot out by
+    /// rockets or an APC's gun never came back, its objective never having gone
+    /// down, and its spawn stayed shut: on Unalaska 11 of the defenders' 16
+    /// were gone in the first two minutes and the defence spawned 250 m back
+    /// for the rest of the match. The wiki has weapons destroy a bunker's
+    /// turret, never the bunker (Bunker (Structure)).
     /// </summary>
     private void HurtVehicle(MagGame game, VehicleRun vehicle, MagReservation attacker, float damage, string what)
     {
@@ -366,18 +393,19 @@ public sealed partial class MagGameComponent
             destroyed = vehicle.Hurt(through);
             health = vehicle.Health;
             aboard = vehicle.Occupants;
-            if (destroyed && !vehicle.Model.Data.IsStationary)
+            if (destroyed)
                 vehicle.RespawnAt = game.NextWave(vehicle.Team);
         }
         Log.Information("{Tag}: {What} from {Attacker} on {Type} #{Vehicle}: {Damage:0.#} of {Base:0.#} damage; {Health:0.#} left", Tag, what, attacker.AccountName,
             vehicle.Model.TypeName, vehicle.Index, through, damage, health);
         if (through <= 0)
             return;
+        BotsOf(game)?.OnVehicleHurt(vehicle, attacker, through); // a bot gunner weighs getting off (BotBrain World.Guns.cs)
         ToEveryoneVehicle(game, vehicle, fields => VehicleObject.WriteDamage(fields, layout, health, destroyed ? VehicleObject.Dead : null), "damaged");
         if (!destroyed)
             return;
         Log.Information("{Tag}: {Type} #{Vehicle} destroyed by {Attacker}, with {Count} aboard", Tag, vehicle.Model.TypeName, vehicle.Index, attacker.AccountName, aboard.Count);
-        if (vehicle.Model.Data.IsSpawningVehicle == true)
+        if (SpawnsInto(game.Level, vehicle))
             game.SetSpawnPointActive(vehicle.SpawnPoint, false);
         LoseTransport(game, vehicle);
         foreach (MagReservation occupant in game.Seats.Where(s => aboard.Contains(s.CharacterIndex) && s.Alive))
@@ -491,7 +519,7 @@ public sealed partial class MagGameComponent
         Log.Information("{Tag}: {Type} #{Vehicle} is back at spawn point {Point}", Tag, vehicle.Model.TypeName, vehicle.Index, vehicle.SpawnPoint);
         foreach (MagReservation seat in game.Seats.Where(s => s.EnteredGame))
             SendVehicles(seat, [vehicle]);
-        if (vehicle.Model.Data.IsSpawningVehicle == true)
+        if (SpawnsInto(game.Level, vehicle))
             game.SetSpawnPointActive(vehicle.SpawnPoint, true);
     }
 
@@ -507,16 +535,17 @@ public sealed partial class MagGameComponent
                 yield return new RocketTarget(vehicle.Position.ToVector(), vehicle.HitRadius);
     }
 
-    /// <summary>
-    /// The lowest a rocket flies: under the firer and everything it could hit,
-    /// so shooting down from a height still reaches them. The server has no
-    /// terrain, so this stands in for the ground.
-    /// </summary>
-    private float RocketFloor(MagGame game, MagReservation firer) =>
-        new[] { firer.Position?.Y ?? float.MaxValue }.Concat(RocketTargets(game, firer).Select(t => t.Position.Y)).Min() - 1;
+    /// <summary>The lowest a rocket flies (<see cref="Grenades.RocketFloor"/>): the server has no terrain, so this stands in for the ground.</summary>
+    private float RocketFloor(MagGame game, MagReservation firer) => Grenades.RocketFloor(firer.Position?.Y, RocketTargets(game, firer));
 
     /// <summary>An ammo's blast. Grenades and rockets end here, and targets' own explosions take the same path (<see cref="Blast"/>).</summary>
-    private void Explode(MagGame game, Vector3 at, ProjectileAmmo ammo, MagReservation thrower) =>
+    private void Explode(MagGame game, Vector3 at, ProjectileAmmo ammo, MagReservation thrower)
+    {
+        BotsOf(game)?.OnExplosion(at, ammo, thrower); // the brain hears every blast, flash and cloud (WO-v2-equipment)
+        ExplodeDamage(game, at, ammo, thrower);
+    }
+
+    private void ExplodeDamage(MagGame game, Vector3 at, ProjectileAmmo ammo, MagReservation thrower) =>
         Blast(game, at, distance => Grenades.Damage(ammo, distance), distance => Grenades.VehicleDamage(ammo, distance), ammo.Id, thrower,
             new KillCause(data.Items.CategoryOfAmmo(ammo.Id)));
 
@@ -564,6 +593,7 @@ public sealed partial class MagGameComponent
             if (rocket.Fly(flown, RocketTargets(game, rocket.Thrower)) is not { } at)
                 continue;
             game.Land(rocket);
+            EndProjectile(game, rocket.Replica, at);
             Log.Information("{Tag}: {Ammo} from {Thrower} went off at {At}, {Distance:0.0} m from where it was fired", Tag, rocket.Ammo.Id, rocket.Thrower.AccountName, at, Vector3.Distance(at, rocket.From));
             Explode(game, at, rocket.Ammo, rocket.Thrower);
         }
@@ -584,7 +614,7 @@ public sealed partial class MagGameComponent
             if (vehicle.Owner != seat.ClientIndex)
                 return;
             if (moved.Position is { } position)
-                vehicle.Position = position;
+                vehicle.MovedTo(position, server.Now);
             if (moved.Rotation is { } rotation)
                 vehicle.Rotation = rotation;
         }
@@ -603,18 +633,238 @@ public sealed partial class MagGameComponent
     }
 
     /// <summary>
-    /// The state of a player spawning at a point: in a seat of the point's
-    /// spawning vehicle, if it has one with room (SimCharacter's respawn,
+    /// A seat for a player spawning at a point: the last free one of the
+    /// point's spawning vehicle, if it has room (SimCharacter's respawn,
     /// 2.12 0x68df68: 0x6de494 picks the seat, 0x6dea20 mounts, and Basic if
-    /// that fails) [C]; null to spawn on foot.
+    /// that fails) [C]. Taken on the server at once; the clients are told by
+    /// <see cref="MountAfterSpawn"/>. Null to spawn on foot.
     /// </summary>
-    private NetCharacterState? SpawnInVehicle(MagReservation seat, ushort point)
+    private (NetCharacterState Mounted, VehicleRun Vehicle, int Seat)? SpawnInVehicle(MagReservation seat, ushort point)
     {
-        if (VehiclesOf(seat.Game).FirstOrDefault(v => v.SpawnPoint == point && v.Model.Data.IsSpawningVehicle == true) is not { } vehicle)
+        if (VehiclesOf(seat.Game).FirstOrDefault(v => v.SpawnPoint == point && SpawnsInto(seat.Game.Level, v)) is not { } vehicle)
             return null;
         int? place;
         lock (vehicle)
             place = vehicle.LastFreeSeat();
-        return place is { } free ? TakeSeat(seat, vehicle, free) : null;
+        return place is { } free && TakeSeat(seat, vehicle, free) is { } mounted ? (mounted, vehicle, free) : null;
+    }
+
+    /// <summary>The spawn point type of an APC that players spawn into wherever it has been driven.</summary>
+    internal const string ApcSpawnType = "SpawnPointAPC";
+
+    /// <summary>
+    /// Whether a player who picks this vehicle's spawn point spawns in it: a
+    /// bunker (its properties' IsSpawningVehicle [data]), or a vehicle parked
+    /// on a SpawnPointAPC point. Every APC's properties say false, but MAG's
+    /// APCs were mobile spawns [owner, 2026-11-30; the point type's name],
+    /// and players spawning at the point were left standing inside the parked
+    /// hull, on foot (live, 2026-11-30). That a point of this type seats the
+    /// player in its APC is the [guess] that the client agrees with.
+    /// </summary>
+    internal static bool SpawnsInto(string level, VehicleRun vehicle) =>
+        vehicle.Model.Data.IsSpawningVehicle == true || SpawnPoints.Info(level, vehicle.SpawnPoint)?.TypeName == ApcSpawnType;
+
+    /// <summary>
+    /// How long after the respawn the spawned-in player's seat goes out, ms
+    /// [guess: the client applies one state a frame, as with <see cref="EjectDelayMs"/>].
+    /// </summary>
+    private const uint SpawnMountDelayMs = 400;
+
+    /// <summary>
+    /// Tells everyone a player who spawned at a vehicle is in its seat, as a
+    /// state change of its own after the respawn: the mount the server makes
+    /// for a seat asked for at the prompt (<see cref="MountSeat"/>). A client
+    /// seats a character only on that change. Sent inside the respawn, the
+    /// Mounted state left the character standing inside the hull, not seated
+    /// in it (live, 2026-11-30): Mounted_State never gets its seat (character
+    /// +0x590, journal 2026-11-06). Skipped if the player has since died or
+    /// left the seat.
+    /// </summary>
+    private void MountAfterSpawn(MagReservation seat, VehicleRun vehicle, int place, NetCharacterState mounted, int spawnCount)
+    {
+        _later.Add(server.Now + SpawnMountDelayMs, () =>
+        {
+            if (!seat.Alive || seat.Incapacitated || seat.SpawnCount != spawnCount)
+                return;
+            lock (vehicle)
+                if (vehicle.SeatOf(seat.CharacterIndex) != place)
+                    return;
+            ToEveryone(seat.Game, seat.CharacterIndex, fields => CharacterObject.WriteState(fields, fieldsLayout, mounted), "mounted at spawn");
+        });
+    }
+
+    // ---- bots at guns and in seats (BotGame, BotTurret; BotBrain's turret and ride modes) ----
+
+    /// <summary>The game's vehicles, for the bots' body.</summary>
+    internal IReadOnlyList<VehicleRun> BotVehicles(MagGame game) => VehiclesOf(game);
+
+    /// <summary>The vehicle and seat a bot sits in, or null.</summary>
+    internal (VehicleRun Vehicle, int Seat)? BotSeatOf(MagReservation seat)
+    {
+        if (VehicleOf(seat) is not { } vehicle)
+            return null;
+        lock (vehicle)
+            return vehicle.SeatOf(seat.CharacterIndex) is { } place ? (vehicle, place) : null;
+    }
+
+    /// <summary>
+    /// A bot takes a seat, as a person's NetMessageMountSeat would (<see cref="MountSeat"/>):
+    /// the same rules, the same Mounted state to everyone. False when refused.
+    /// </summary>
+    internal bool BotMount(MagReservation seat, VehicleRun vehicle, int place)
+    {
+        if (!seat.Alive || seat.Incapacitated || !Mountable(seat.Game, vehicle))
+            return false;
+        if (TakeSeat(seat, vehicle, place) is not { } state)
+            return false;
+        ToEveryone(seat.Game, seat.CharacterIndex, fields => CharacterObject.WriteState(fields, fieldsLayout, state), "bot mounted");
+        return true;
+    }
+
+    /// <summary>A bot gets out, as a person's NetMessageDisMountSeat (<see cref="DisMountSeat"/>); where it stands, or null if it sat nowhere.</summary>
+    internal SpawnPosition? BotDismount(MagReservation seat)
+    {
+        // Out by any of its dismount points, as a person picks a side (a bunker lists six); one exit for all bunched them [guess: evenly].
+        if (VehicleOf(seat) is not { } vehicle)
+            return null;
+        uint point = vehicle.Model.Data.DismountPoints is { Count: > 1 } points ? (uint)Random.Shared.Next(points.Count) : uint.MaxValue;
+        if (LeaveVehicle(seat, vehicle, point) is not { } at)
+            return null;
+        Log.Information("{Tag}: bot {Account} left {Type} #{Vehicle} at {Position}", Tag, seat.AccountName, vehicle.Model.TypeName, vehicle.Index, at);
+        PutOnFoot(seat, at);
+        return at;
+    }
+
+    /// <summary>The build's turret fields, null without the class.</summary>
+    internal TurretFields? BotTurretLayout => TurretClass?.Layout;
+
+    /// <summary>Where a bot's gun points, and its rounds, to everyone, as a gunner's client reports its turret (<see cref="TurretMoved"/>).</summary>
+    internal void BotAimTurret(MagGame game, TurretRun run, IReadOnlyDictionary<int, Action<FieldWriter>> values)
+    {
+        if (TurretClass is { } turret && values.Count > 0)
+            ToEveryoneTurret(game, turret.Type, run, fields => TurretObject.Write(fields, turret.Layout, values), "bot aimed");
+    }
+
+    // ---- bots at the wheel (BotDrive, BotGame.Drive.cs; BotBrain's drive mode) ----
+
+    /// <summary>Where a bot-driven vehicle now is, kept as a driver's report is (<see cref="VehicleMoved"/>); the clients hear at <see cref="BotReplicateVehicle"/>.</summary>
+    internal void BotMoveVehicle(VehicleRun vehicle, SpawnPosition at, Quaternion rotation)
+    {
+        lock (vehicle)
+        {
+            vehicle.MovedTo(at, server.Now);
+            vehicle.Rotation = rotation;
+        }
+    }
+
+    /// <summary>
+    /// A bot-driven vehicle's position, rotation and throttle to everyone, as
+    /// <see cref="VehicleMoved"/> passes on a driver's client's (fields 16, 17
+    /// and the throttle; the owner is the bot, set by its mount). An
+    /// Acquisition transport arriving counts as for a person.
+    /// </summary>
+    internal void BotReplicateVehicle(MagGame game, VehicleRun vehicle, SpawnPosition at, Quaternion rotation, float throttle)
+    {
+        VehicleFields layout = data.NetFields.Vehicle(vehicle.NetClass)!;
+        Dictionary<int, Action<FieldWriter>> values = [];
+        if (layout.Position is { } positionField)
+            values[positionField] = f => f.Value(at.Write);
+        if (layout.Rotation is { } rotationField)
+            values[rotationField] = f => f.Value(w => VehicleObject.WriteRotation(w, rotation));
+        // The throttle as the client packs it: sign, 1-bit whole, 8-bit fraction (VehicleObject.ThrottleBits), the same
+        // layout as the rotation's floats; decoded people's throttles came out within ±1 (JOURNAL 2026-11-05).
+        if (layout.Throttle is { } throttleField)
+            values[throttleField] = f => f.Value(w => BotTurret.WriteSigned(w, throttle, 1, 8));
+        if (values.Count > 0)
+            ToEveryoneVehicle(game, vehicle, fields => VehicleObject.Write(fields, layout, values), "bot driven");
+        MagReservation? driver;
+        lock (vehicle)
+            driver = game.Seats.FirstOrDefault(s => s.CharacterIndex == vehicle.Owner && s.IsBot);
+        if (driver is not null)
+            CheckArrival(game, vehicle, driver, at);
+    }
+
+    /// <summary>A bot's vehicle hits someone on foot: the same damage as a person's run-over (<see cref="VehicleStruck"/>), credited to the bot.</summary>
+    internal void BotRunOver(MagReservation driver, VehicleRun vehicle, MagReservation victim, float speed)
+    {
+        if (!driver.Alive || !victim.Alive || victim == driver || VehicleOf(victim) is not null)
+            return;
+        RunOver(driver, vehicle, victim, speed, "bot");
+    }
+
+    // ---- running people over (NetMessageVehicle) ----
+
+    /// <summary>VehicleCollisionDamageMinVelocity, server.zpr 2.12 [data]: slower than this, m/s, a vehicle hurts no one (1.00 has 5).</summary>
+    internal const float CollisionMinSpeed = 7f;
+
+    /// <summary>VehicleCollisionDamageFactor, server.zpr [data].</summary>
+    internal const float CollisionDamageFactor = 35f;
+
+    /// <summary>fMaxVehicleImpactTeamDamage, character_gameplay.zpr [data]: "cap any hit and run vehicle damage on teammates to this value".</summary>
+    internal const float CollisionTeamCap = 50f;
+
+    /// <summary>
+    /// What a vehicle at <paramref name="speed"/> (m/s) does to a character it
+    /// hits [guess at how MAG combines its numbers]: the factor times the
+    /// speed over the threshold. The driver's Cow Catcher skill lowers the
+    /// threshold by its kCharModVehicleMinDamageCausingVel (read as m/s) and
+    /// adds its kCharModVehicleImpactDamage share; the victim's
+    /// kCharModImpactDamageTaken takes some off; a teammate gets the rules'
+    /// friendly-fire share, at most <see cref="CollisionTeamCap"/>.
+    /// </summary>
+    internal static float CollisionDamage(float speed, float minSpeedMod, float damageMod, float takenMod, bool teammate, float friendlyShare)
+    {
+        float over = speed - MathF.Max(0f, CollisionMinSpeed + minSpeedMod);
+        if (over <= 0)
+            return 0;
+        float damage = CollisionDamageFactor * over * (1 + damageMod) * MathF.Max(0f, 1 + takenMod);
+        return teammate ? MathF.Min(damage * friendlyShare, CollisionTeamCap) : damage;
+    }
+
+    /// <summary>
+    /// NetMessageVehicle (2.12 0x21F: u8 kind, u32 vehicle handle, u32
+    /// character handle), from a driver's client. Kind 1 is its vehicle
+    /// hitting a character; kind 2 the same with the character prone or not
+    /// pushed aside (sender 0x5fca98, which also holds off repeats per
+    /// character); the in-client server's handler (0x664450) gives kinds 1
+    /// and 2 to the vehicle [C]. Kind 0 comes from the vehicle's own wheel
+    /// check (0x607d90) and is only logged. The server stands in for the
+    /// host, so it does the damage, to bots and people alike, credited to
+    /// the driver.
+    /// </summary>
+    private void VehicleStruck(ScertConnection connection, byte kind, uint vehicleHandle, uint characterHandle, byte[] raw)
+    {
+        if (ReservationOf(connection) is not { } driver)
+            return;
+        if (kind is not (1 or 2) || characterHandle >> 24 != (uint)types.Character
+            || VehicleAt(driver.Game, (int)(vehicleHandle >> 24), (ushort)vehicleHandle) is not { } vehicle)
+        {
+            Log.Debug("{Tag} {Connection}: vehicle message {Bytes} not a hit on a character; ignored", Tag, connection, Convert.ToHexString(raw));
+            return;
+        }
+        float speed;
+        lock (vehicle)
+        {
+            if (vehicle.Owner != driver.ClientIndex)
+                return;
+            speed = vehicle.Speed;
+        }
+        ushort index = (ushort)characterHandle;
+        if (driver.Game.Seats.FirstOrDefault(s => s.CharacterIndex == index && s.CharacterCreated) is not { Alive: true } victim
+            || victim == driver || VehicleOf(victim) is not null)
+            return;
+        RunOver(driver, vehicle, victim, speed, $"{connection} kind {kind}");
+    }
+
+    /// <summary>The run-over itself, a person's or a bot's: <see cref="CollisionDamage"/> with both sides' skills, credited to the driver.</summary>
+    private void RunOver(MagReservation driver, VehicleRun vehicle, MagReservation victim, float speed, string how)
+    {
+        bool teammate = victim.Team == driver.Team;
+        float damage = CollisionDamage(speed, driver.Modifier("kCharModVehicleMinDamageCausingVel"), driver.Modifier("kCharModVehicleImpactDamage"),
+            victim.Modifier("kCharModImpactDamageTaken"), teammate, driver.Game.LevelData.FriendlyFireDamageMultiplier);
+        Log.Information("{Tag} {How}: {Driver}'s {Type} #{Vehicle} hit {Victim}{Teammate} at {Speed:0.0} m/s: {Damage:0.#} damage",
+            Tag, how, driver.AccountName, vehicle.Model.TypeName, vehicle.Index, victim.AccountName, teammate ? " (teammate)" : "", speed, damage);
+        if (damage > 0)
+            Hurt(victim.Connection, victim, damage, driver, new KillCause(null));
     }
 }

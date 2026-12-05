@@ -34,7 +34,14 @@ public sealed partial class MagGameComponent
     internal bool BotShowWeapons => settings.Bots.ShowWeapons;
 
     /// <summary>The game's objectives as the brain is to see them (<see cref="BotObjectives"/>).</summary>
-    internal BotObjectives BotObjectivesFor(MagGame game) => new(game.GameType, game.ObjectivesWith(objectiveStates), objectiveStates);
+    internal BotObjectives BotObjectivesFor(MagGame game) => new(game.GameType, game.ObjectivesWith(objectiveStates), objectiveStates,
+        game.Level, VehiclesOf(game), actor => game.Seats.FirstOrDefault(s => s.CharacterIndex == actor)?.Team, LanesOf(game));
+
+    /// <summary>A seat's squad's spawn points (the level's platoon objects).</summary>
+    internal IReadOnlyList<SquadSpawnPoint> SquadSpawnPointsOf(MagReservation seat) => SquadSpawns.Of(seat.Level, seat.SquadIndex, types);
+
+    /// <summary>Each objective's squads, for the brain (<see cref="BotObjectives.Lanes"/>).</summary>
+    internal Dictionary<int, int[]> LanesOf(MagGame game) => BotObjectives.Lanes(game.Level, game.TeamCount, types);
 
     /// <summary>
     /// A bot holding interact at an objective: starts what a person's
@@ -53,7 +60,7 @@ public sealed partial class MagGameComponent
                 activate = false;
             else
                 return false;
-            if (!run.Start(activate, objectiveStates, bot.CharacterIndex, server.Now))
+            if (!run.Start(activate, objectiveStates, bot.CharacterIndex, server.Now, DemolitionScale(bot, run)))
                 return false;
         }
         Log.Information("{Tag}: bot {Account} starts to {Step} {Objective}", Tag, bot.AccountName, activate ? "activate" : "deactivate", run.Info);
@@ -225,11 +232,43 @@ public sealed partial class MagGameComponent
     /// leaves that free for people), eight seats to each
     /// (SquadObject.MemberSlots).
     /// </summary>
-    internal IEnumerable<int> SquadSearch(int team)
+    /// <summary><see cref="SquadSearch"/>, then the team's squads it leaves free for people: where an overfull squad's extra bots may go.</summary>
+    internal IEnumerable<int> SquadSearchThenAll(int team, MagGame? game = null) =>
+        SquadSearch(team, game).Concat(Enumerable.Range(team * types.SquadsPerCompany, types.SquadsPerCompany)).Distinct();
+
+    internal IEnumerable<int> SquadSearch(int team, MagGame? game = null)
     {
-        int first = team * types.SquadsPerCompany;
-        for (int squad = first; squad < first + types.SquadsPerPlatoon - 1; squad++)
-            yield return squad;
+        // A mode bigger than one platoon a side (Acquisition and Interdiction
+        // 64, Domination 128) fills every platoon it has room for: each
+        // platoon's squads but its last, platoon by platoon. One platoon is
+        // the same search as before.
+        int first = team * types.SquadsPerCompany, per = types.SquadsPerPlatoon;
+        for (int platoon = 0; platoon < PlatoonsFor(game); platoon++)
+            for (int squad = first + platoon * per; squad < first + platoon * per + per - 1; squad++)
+                yield return squad;
+    }
+
+    /// <summary>How many platoons a side of this game fills: its team size over a platoon's eight-seat squads.</summary>
+    internal int PlatoonsFor(MagGame? game) =>
+        game is null ? 1 : PlatoonsFor(game.Rules.MaxPlayersPerTeam, types.SquadsPerPlatoon, types.PlatoonsPerCompany);
+
+    internal static int PlatoonsFor(int playersPerTeam, int squadsPerPlatoon, int platoonsPerCompany)
+    {
+        int seats = squadsPerPlatoon * SquadObject.MemberSlots;
+        return Math.Clamp((playersPerTeam + seats - 1) / seats, 1, platoonsPerCompany);
+    }
+
+    /// <summary>The squads a team's bots fill in order: <see cref="SquadSearch"/>'s, then each platoon's last squad (people's) when those are full.</summary>
+    internal static List<int> SquadFillOrder(int team, int squadsPerCompany, int squadsPerPlatoon, int platoons)
+    {
+        int first = team * squadsPerCompany;
+        List<int> order = [];
+        for (int platoon = 0; platoon < platoons; platoon++)
+            for (int squad = first + platoon * squadsPerPlatoon; squad < first + (platoon + 1) * squadsPerPlatoon - 1; squad++)
+                order.Add(squad);
+        for (int platoon = 0; platoon < platoons; platoon++)
+            order.Add(first + (platoon + 1) * squadsPerPlatoon - 1);
+        return order;
     }
 
     /// <summary>
@@ -254,12 +293,19 @@ public sealed partial class MagGameComponent
         {
             soldier.Level = (byte)BotPersona.LevelOf(known, table.MaxLevel);
             (soldier.Skills, soldier.SkillPoints) = BotPersona.BuySkills(known, soldier.Level, soldier.Faction, table);
+            // The specialty the client shows (NetDataMagInfo, the scoreboard's icon) follows the skills, as the lobby works it out for people.
+            soldier.SkillSpecialty = table.SkillSpecialty(id => id < MagCharacter.SkillCount && soldier.HasSkill(id));
             // Kits follow the persona's style: the brain already fights at
             // style-shaped ranges (phase 1b), and the gun's real spread and
             // refire are looked up from what is carried at the first shot
             // (<see cref="BotGun"/>), so the index is all this needs to set.
             soldier.LastUsedLoadout = (byte)BotPersona.KitOf(known);
         }
+        // Gear (BotBrain WO-v2-equipment): loadouts 3 and 4 are a medic's and
+        // an engineer's (BotGear.FieldSupport); the brain picks among all five
+        // at every spawn, and the body offers only those the level allows.
+        if (DefaultKits(soldier.Faction) is { Count: > 0 } kits)
+            (soldier.Loadouts[3], soldier.Loadouts[4]) = BotGear.FieldSupport(kits, data.Items, soldier.Level);
         MagReservation seat = new(accountId, -(1000 + number), name, game.Id, 0, DateTime.MaxValue, 0)
         {
             Game = game,
@@ -269,12 +315,14 @@ public sealed partial class MagGameComponent
         };
         game.Hold(seat);
         game.Seat(seat, settings.Matchmaking.FirstClientIndex);
-        // Squads hold eight (SquadObject.MemberSlots); the level's first platoon has four of them.
-        int first = team * types.SquadsPerCompany, squad = first;
+        // Squads hold eight (SquadObject.MemberSlots); a platoon has four. Bots
+        // fill each platoon's squads but its last (left for people), platoon
+        // by platoon (SquadSearch); when those are full, the last squads, and
+        // past that the last one takes the rest, as before.
         IReadOnlyList<MagReservation> seats = game.Seats;
-        while (squad < first + types.SquadsPerPlatoon - 1 && seats.Count(s => !ReferenceEquals(s, seat) && s.SquadIndex == squad && s.Team == team) >= SquadObject.MemberSlots)
-            squad++;
-        seat.SquadIndex = (ushort)squad;
+        int Count(int squad) => seats.Count(s => !ReferenceEquals(s, seat) && s.SquadIndex == squad && s.Team == team);
+        List<int> order = SquadFillOrder(team, types.SquadsPerCompany, types.SquadsPerPlatoon, PlatoonsFor(game));
+        seat.SquadIndex = (ushort)(order.FirstOrDefault(squad => Count(squad) < SquadObject.MemberSlots, order[^1]));
         seat.Modifiers = table.Modifiers(soldier.HasSkill, soldier.Faction);
 
         seat.EnteredGame = true;
@@ -332,17 +380,115 @@ public sealed partial class MagGameComponent
     /// by the rules a player's NetMessageHit goes through (<see cref="Shot"/>).
     /// </summary>
     /// <summary>The spread of the gun a bot carries (its first item), or an M4A1's if it is not a gun with a cone.</summary>
+    /// <summary>
+    /// A bot uses the healing item in its carried loadout at
+    /// <paramref name="itemSlot"/> on <paramref name="patient"/> (itself for a
+    /// self heal): the same path as a person's NetMessageHeal, which names its
+    /// targets the same way (object handles) [C]. The bot's body has checked
+    /// what the server does not: uses, cooldown, reach and sight.
+    /// </summary>
+    internal void BotHeal(MagReservation healer, MagReservation patient, byte itemSlot)
+    {
+        if (!healer.Alive || healer.Incapacitated)
+            return;
+        uint handle = ((uint)types.Character << 24) | NetHit.HandleFlag | patient.CharacterIndex;
+        Heal(null, healer, new NetHeal([handle], itemSlot));
+    }
+
+    /// <summary>
+    /// A bot throws the grenade at <paramref name="itemSlot"/> of its carried
+    /// loadout from <paramref name="hand"/> (MAG space) to land as near
+    /// <paramref name="target"/> as the throw can reach: the server's own
+    /// flight (<see cref="Grenades.Detonation"/>) is tried at pitches from
+    /// level to 60° up and the lower arc that lands closest is thrown, at
+    /// full strength (every person's throw seen live had 1.0 [live]); then
+    /// it goes the person's way (the FireGrenade handler).
+    /// </summary>
+    internal void BotThrow(MagReservation seat, byte itemSlot, System.Numerics.Vector3 hand, System.Numerics.Vector3 target)
+    {
+        if (!seat.Alive || seat.Incapacitated || seat.Carried is not { } carried || itemSlot >= carried.Items.Length
+            || data.Items.Find(carried.Items[itemSlot])?.Details?.Ammo is not { } ammoId || data.Ammo.FindProjectile(ammoId) is not { } ammo)
+            return;
+        System.Numerics.Vector2 flat = new(target.X - hand.X, target.Z - hand.Z);
+        float want = flat.Length();
+        System.Numerics.Vector2 dir = want > 1e-3f ? flat / want : new System.Numerics.Vector2(0, 1);
+        uint owner = ((uint)types.Character << 24) | NetHit.HandleFlag | seat.CharacterIndex;
+        FireGrenade best = default;
+        float bestError = float.MaxValue;
+        for (int degrees = -10; degrees <= 60; degrees += 2)
+        {
+            float pitch = degrees * MathF.PI / 180f;
+            System.Numerics.Vector3 forward = new(dir.X * MathF.Cos(pitch), MathF.Sin(pitch), dir.Y * MathF.Cos(pitch));
+            System.Numerics.Quaternion turn = RotationTo(System.Numerics.Vector3.UnitZ, forward);
+            FireGrenade thrown = new(hand, turn, default, itemSlot, 1f, 0xffffffff, owner, 0, 0);
+            System.Numerics.Vector3 lands = Grenades.Detonation(thrown, ammo, seat.Position?.Y ?? hand.Y - 1.5f);
+            float error = MathF.Abs(new System.Numerics.Vector2(lands.X - hand.X, lands.Z - hand.Z).Length() - want);
+            if (error < bestError - 0.05f)
+            {
+                bestError = error;
+                best = thrown;
+            }
+        }
+        Throw(null, seat, best);
+    }
+
+    /// <summary>A bot fires the launcher at <paramref name="itemSlot"/> from <paramref name="hand"/> toward <paramref name="along"/> (MAG space): the person's FireGrenade path, which flies it as a rocket.</summary>
+    internal void BotLaunch(MagReservation seat, byte itemSlot, System.Numerics.Vector3 hand, System.Numerics.Vector3 along)
+    {
+        if (!seat.Alive || seat.Incapacitated)
+            return;
+        System.Numerics.Vector3 dir = along - hand;
+        if (dir.LengthSquared() < 1e-6f)
+            return;
+        uint owner = ((uint)types.Character << 24) | NetHit.HandleFlag | seat.CharacterIndex;
+        Throw(null, seat, new FireGrenade(hand, RotationTo(System.Numerics.Vector3.UnitZ, System.Numerics.Vector3.Normalize(dir)), default, itemSlot, 1f, 0xffffffff, owner, 0, 0));
+    }
+
+    /// <summary>The rotation that turns <paramref name="from"/> onto <paramref name="to"/> (both unit length).</summary>
+    private static System.Numerics.Quaternion RotationTo(System.Numerics.Vector3 from, System.Numerics.Vector3 to)
+    {
+        System.Numerics.Vector3 axis = System.Numerics.Vector3.Cross(from, to);
+        float dot = Math.Clamp(System.Numerics.Vector3.Dot(from, to), -1f, 1f);
+        if (axis.LengthSquared() < 1e-8f)
+            return dot > 0 ? System.Numerics.Quaternion.Identity : System.Numerics.Quaternion.CreateFromAxisAngle(System.Numerics.Vector3.UnitY, MathF.PI);
+        return System.Numerics.Quaternion.CreateFromAxisAngle(System.Numerics.Vector3.Normalize(axis), MathF.Acos(dot));
+    }
+
+    /// <summary>Whether other consoles can be shown a bot's throw (the experimental projectile objects, E0b): bots throw only then, never an invisible grenade.</summary>
+    internal bool BotThrowsVisible => settings.ReplicateProjectiles;
+
+    /// <summary>A downed bot gives up (the brain's give_up): as a downed person's press to respawn early, it dies now, the kill staying with whoever downed it; it then waits for the next wave.</summary>
+    internal void BotGiveUp(MagReservation seat)
+    {
+        if (seat.Alive && seat.Incapacitated)
+            Die(seat, seat.DownedBy ?? seat, "gave up (bot)");
+    }
+
+    /// <summary>A bot revives a downed teammate: the same path as a person's NetMessageResuscitate (the patient's handle) [C]. The body has checked reach and sight.</summary>
+    internal void BotRevive(MagReservation doctor, MagReservation patient)
+    {
+        if (!doctor.Alive || doctor.Incapacitated)
+            return;
+        Resuscitate(null, doctor, new NetResuscitate(((uint)types.Character << 24) | NetHit.HandleFlag | patient.CharacterIndex));
+    }
+
+    /// <summary>The bot's kits: the class's three defaults, then a medic and an engineer (<see cref="BotGear.FieldSupport"/>).</summary>
+    internal IReadOnlyList<ushort[]> DefaultKits(int faction) => data.CharacterClasses.Find(faction, data.CharacterClasses.Mag)?.DefaultLoadouts ?? [];
+
+    internal GameData Data => data;
+
     internal WeaponSpread BotGun(MagReservation bot)
     {
         int item = bot.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1;
         return WeaponSpreadTable.For(settings.Version).Find(data.Items.Find(item)?.Name) ?? WeaponSpread.Rifle;
     }
 
-    internal void BotShot(MagReservation shooter, MagReservation victim)
+    /// <summary>A bot's bullet hit: the gun in its hands, or the turret weapon it fires (<paramref name="turretItem"/>, as <see cref="GunnerItem"/> for a person).</summary>
+    internal void BotShot(MagReservation shooter, MagReservation victim, int? turretItem = null)
     {
         if (!victim.Alive)
             return;
-        int item = shooter.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1;
+        int item = turretItem ?? (shooter.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1);
         string? ammoId = data.Items.Find(item)?.Details?.Ammo;
         if (ammoId is null || data.Ammo.FindHitscan(ammoId) is not { Damage: { } damage })
         {
@@ -350,5 +496,19 @@ public sealed partial class MagGameComponent
             return;
         }
         Hurt(victim.Connection, victim, damage.Character * (1 - damage.CharacterArmorReduction) * FriendlyFire(shooter, victim), shooter);
+    }
+
+    /// <summary>
+    /// A bot's bullet that hit a vehicle: the bullet's vehicle damage through
+    /// the vehicle's armour, as a person's hit on a vehicle does
+    /// (<see cref="Shot"/>). An APC's main gun does 108–120 a round [data];
+    /// a rifle's is mostly stopped by the armour.
+    /// </summary>
+    internal void BotShotVehicle(MagReservation shooter, VehicleRun vehicle, int? turretItem = null)
+    {
+        int item = turretItem ?? (shooter.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1);
+        if (data.Items.Find(item)?.Details?.Ammo is not { } ammoId || data.Ammo.FindHitscan(ammoId) is not { Damage: { } damage } round)
+            return;
+        HurtVehicle(shooter.Game, vehicle, shooter, damage.Vehicle, round.Id);
     }
 }

@@ -136,6 +136,10 @@ public sealed class VehicleSeatData
     [JsonPropertyName("SeatType")] public string? SeatType { get; init; }
     [JsonPropertyName("SeatCount")] public int? SeatCount { get; init; }
     [JsonPropertyName("TurretIndex")] public int? TurretIndex { get; init; }
+    /// <summary>A gunport's facing, degrees from the vehicle's front, growing as MAG's yaw grows (toward the model's +X) [data: 0, 90, 270 on the APCs].</summary>
+    [JsonPropertyName("SeatYawOffset")] public float? SeatYawOffset { get; init; }
+    /// <summary>A gunport's place in the vehicle's frame, "x y z" (x right, y up, z forward), metres [data].</summary>
+    [JsonPropertyName("SeatPosOffset")] public string? SeatPosOffset { get; init; }
 
     /// <summary>The seat that steers the vehicle (entry +8 null in SimVehicle's seat list, 0x6d8584 keeps its occupant as the driver) [C].</summary>
     [JsonIgnore]
@@ -146,11 +150,18 @@ public sealed class VehicleSeatData
     public bool IsGunner => TurretIndex is not null;
 }
 
-/// <summary>One entry of a vehicle's TurretProps: its weapons, by item name.</summary>
+/// <summary>One entry of a vehicle's TurretProps: its weapons, by item name, its arc and its heat [data: the vehicle .zpr].</summary>
 public sealed class VehicleTurretData
 {
     [JsonPropertyName("Weapon1")] public string? Weapon1 { get; init; }
     [JsonPropertyName("Weapon2")] public string? Weapon2 { get; init; }
+    [JsonPropertyName("ShotsToOverheat")] public int? ShotsToOverheat { get; init; }
+    [JsonPropertyName("TimeToCool")] public float? TimeToCool { get; init; }
+    [JsonPropertyName("OverheatTime")] public float? OverheatTime { get; init; }
+    /// <summary>"lo hi", radians; "0 0" is read as all the way round [guess].</summary>
+    [JsonPropertyName("YawLimits")] public string? YawLimits { get; init; }
+    /// <summary>"lo hi", radians, MAG's sign (negative read as up [guess]).</summary>
+    [JsonPropertyName("PitchLimits")] public string? PitchLimits { get; init; }
 }
 
 /// <summary>
@@ -219,6 +230,31 @@ public sealed class VehicleRun(ushort index, ushort spawnPoint, int team, Vehicl
     public SpawnPosition Position { get; set; } = position;
     public Quaternion Rotation { get; set; } = rotation;
     public float Health { get; set; } = model.Data.MaxHitpoints ?? 0;
+
+    /// <summary>How fast it went between its driver's last two position updates, m/s (0 until it has moved).</summary>
+    public float Speed => Velocity.Length();
+
+    /// <summary>Its velocity over the same stretch, in MAG's axes (y up), m/s.</summary>
+    public Vector3 Velocity { get; private set; }
+
+    private uint _movedAt;
+
+    /// <summary>
+    /// Takes a position its driver reported at <paramref name="now"/> (server
+    /// ms) and works out its speed from the last one. Updates closer than
+    /// 30 ms apart keep the last speed (too short to measure), and after a
+    /// second's silence the speed starts again from rest.
+    /// </summary>
+    public void MovedTo(SpawnPosition position, uint now)
+    {
+        int ms = _movedAt == 0 ? int.MaxValue : unchecked((int)(now - _movedAt));
+        if (ms >= 30)
+        {
+            Velocity = ms <= 1000 ? (position.ToVector() - Position.ToVector()) * (1000f / ms) : Vector3.Zero;
+            _movedAt = now;
+        }
+        Position = position;
+    }
 
     /// <summary>The vehicle's state (<see cref="VehicleFields.State"/>).</summary>
     public byte State { get; private set; } = VehicleObject.Spawned;

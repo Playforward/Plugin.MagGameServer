@@ -6,7 +6,15 @@ namespace Plugin.MagGameServer.Battle;
 /// <summary>A thrown grenade waiting for its fuse.</summary>
 /// <param name="ExplodesAt">Game server clock, ms.</param>
 /// <param name="Position">Where it explodes.</param>
-public sealed record PendingGrenade(uint ExplodesAt, Vector3 Position, ProjectileAmmo Ammo, MagReservation Thrower);
+public sealed record PendingGrenade(uint ExplodesAt, Vector3 Position, ProjectileAmmo Ammo, MagReservation Thrower)
+{
+    /// <summary>The throw, its ground and when (for the flying object other consoles draw: <see cref="MagGameComponent"/>'s projectiles, experimental).</summary>
+    public FireGrenade? Thrown { get; init; }
+    public float Ground { get; init; }
+    public uint ThrownAt { get; init; }
+    /// <summary>Its NetObjectProjectile index while other consoles are shown it; -1 for none.</summary>
+    public int Replica { get; set; } = -1;
+}
 
 /// <summary>Something that can stop a rocket: where it is and how far out it is hit.</summary>
 public readonly record struct RocketTarget(Vector3 Position, float Radius);
@@ -27,6 +35,9 @@ public sealed record PendingRocket(Vector3 From, Vector3 Velocity, uint FiredAt,
 
     /// <summary>How long it has flown when last checked, s.</summary>
     public float Flown { get; set; }
+
+    /// <summary>Its NetObjectProjectile index while other consoles are shown it; -1 for none (experimental).</summary>
+    public int Replica { get; set; } = -1;
 
     /// <summary>Its position after <paramref name="seconds"/>.</summary>
     public Vector3 At(float seconds) => Ammo.IsRocket
@@ -82,6 +93,17 @@ public static class Grenades
     public static Vector3 AimOf(FireGrenade thrown) => Vector3.Normalize(Vector3.Transform(Vector3.UnitZ, thrown.Orientation));
 
     /// <summary>Starts a rocket or launched round: thrown rounds lift by their loft, rockets don't.</summary>
+    /// <summary>
+    /// The lowest a rocket flies, for want of terrain: 1 m under the firer and
+    /// under the bottom of everything it could hit (a target's position less
+    /// its hit radius), so shooting down from a height still reaches them.
+    /// Until 2026-12-01 the floor went under targets' positions only, which
+    /// cut off the lower half of a vehicle's hit ball: a person's rocket aimed
+    /// 21° down at an APC went off on that floor 6.7 m out (live, 00:51:54).
+    /// </summary>
+    public static float RocketFloor(float? firerY, IEnumerable<RocketTarget> targets) =>
+        new[] { firerY ?? float.MaxValue }.Concat(targets.Select(t => t.Position.Y - t.Radius)).Min() - 1;
+
     public static PendingRocket Launch(FireGrenade thrown, ProjectileAmmo ammo, MagReservation thrower, uint now, float ground)
     {
         Vector3 aim = AimOf(thrown);
@@ -100,6 +122,22 @@ public static class Grenades
         Vector3 velocity = Loft(aim, ammo.LoftAngle) * ammo.LaunchVelocity * thrown.Strength;
         Vector3 position = thrown.Position;
         for (float t = 0; t < ammo.DetonationTimer; t += Step)
+        {
+            velocity.Y -= Gravity * Step;
+            Vector3 next = position + velocity * Step;
+            if (next.Y <= groundY)
+                return next with { Y = groundY };
+            position = next;
+        }
+        return position;
+    }
+
+    /// <summary>Where a throw is <paramref name="seconds"/> after it left the hand: on its arc, or where it came down (it stays there).</summary>
+    public static Vector3 PositionAt(FireGrenade thrown, ProjectileAmmo ammo, float groundY, float seconds)
+    {
+        Vector3 velocity = Loft(AimOf(thrown), ammo.LoftAngle) * ammo.LaunchVelocity * thrown.Strength;
+        Vector3 position = thrown.Position;
+        for (float t = 0; t < MathF.Min(seconds, ammo.DetonationTimer); t += Step)
         {
             velocity.Y -= Gravity * Step;
             Vector3 next = position + velocity * Step;

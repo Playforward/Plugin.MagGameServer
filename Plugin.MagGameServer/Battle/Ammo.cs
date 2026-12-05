@@ -73,6 +73,10 @@ public sealed class ProjectileAmmo
     [JsonIgnore]
     public bool IsRocket => PropulsionStrategy.StartsWith("kWepPropulsionStrategyRocket", StringComparison.Ordinal);
 
+    /// <summary>How long a cloud lasts, or a flash blinds, s (smoke and gas 30, flash 10).</summary>
+    [JsonPropertyName("m_fDuration")]
+    public float? Duration { get; init; }
+
     /// <summary>Degrees the throw is lifted above the aim.</summary>
     [JsonPropertyName("m_fLoftAngle")]
     public float LoftAngle { get; init; }

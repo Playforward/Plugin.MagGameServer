@@ -468,7 +468,7 @@ public sealed class ObjectiveRun(ObjectiveInfo info, byte state, uint since = 0)
     /// (the activation or deactivation time is now). Undoing a timed hold
     /// pauses it. False when it starts nothing from here.
     /// </summary>
-    public bool Start(bool activate, ObjectiveStates states, ushort actor, uint now)
+    public bool Start(bool activate, ObjectiveStates states, ushort actor, uint now, float timeScale = 1f)
     {
         if (StartTarget(activate, states) is not { } target)
             return false;
@@ -482,7 +482,11 @@ public sealed class ObjectiveRun(ObjectiveInfo info, byte state, uint since = 0)
             ActivationTime = now;
         else if (step.Timing == "deactivate")
             DeactivationTime = now;
-        StepEndsAt = now + (Info.TimeTo(step.Timing) ?? 0);
+        uint time = Info.TimeTo(step.Timing) ?? 0;
+        // A worked step (arming, pulling a charge) goes faster for an actor with Cut the Blue Wire (kCharModDemolitionTime).
+        if (step.Timing is "activate" or "deactivate" && timeScale is > 0f and < 1f)
+            time = (uint)(time * timeScale);
+        StepEndsAt = now + time;
         return true;
     }
 

@@ -11,12 +11,13 @@ public sealed record SquadSpawnPoint(
     [property: JsonPropertyName("category")] string? Category,
     [property: JsonPropertyName("active")] bool? Active);
 
-/// <summary>A level platoon object: its team, number and each squad's spawn points.</summary>
+/// <summary>A level platoon object: its team, number, each squad's spawn points, and its name (the hash its level's scripts call it by).</summary>
 public sealed record PlatoonSpawns(
     [property: JsonPropertyName("team")] int Team,
     [property: JsonPropertyName("platoon")] int Platoon,
     [property: JsonPropertyName("squads")] List<List<SquadSpawnPoint>> Squads,
-    [property: JsonPropertyName("squadObjectives")] List<List<ushort>>? SquadObjectives = null);
+    [property: JsonPropertyName("squadObjectives")] List<List<ushort>>? SquadObjectives = null,
+    [property: JsonPropertyName("name")] string? Name = null);
 
 /// <summary>
 /// Each level's squads and the spawn points they deploy from, embedded as
@@ -46,6 +47,9 @@ public static class SquadSpawns
     /// <summary>The objectives on net squad <paramref name="squad"/>'s list, by net index (the same numbering as <see cref="Of"/>); empty for none.</summary>
     public static IReadOnlyList<ushort> ObjectivesOf(string? level, int squad, NetObjectTypes types) =>
         PlatoonOf(level, squad, types, out int inPlatoon)?.SquadObjectives?.ElementAtOrDefault(inPlatoon) ?? [];
+
+    /// <summary>The name of net squad <paramref name="squad"/>'s platoon object ("#0348b996"), as the level's scripts pass it (CommandAbility_Disable_*); null when unknown.</summary>
+    public static string? PlatoonNameOf(string? level, int squad, NetObjectTypes types) => PlatoonOf(level, squad, types, out _)?.Name;
 
     private static PlatoonSpawns? PlatoonOf(string? level, int squad, NetObjectTypes types, out int inPlatoon)
     {

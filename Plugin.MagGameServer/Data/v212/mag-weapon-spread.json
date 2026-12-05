@@ -7,13 +7,15 @@
   "SpreadReturn per second, and that moving holds up at SpreadMove (reached at",
   "MoveSpreadReturn per second); the cone's full width is cone_width_range",
   "min..max at that level, in degrees, times cone_width_rangeScale when aiming",
-  "down the sight; shots land anywhere in the cone, evenly."
+  "down the sight and the sight's own cone_width_rangeScale (the two multiplied);",
+  "shots land anywhere in the cone, evenly."
  ],
  "weapons": {
   "M9": {
    "item": "WEAPON_M9",
    "refireTime": 0.3,
    "aimConeScale": 0.95,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.5,
     "coneMax": 3.0,
@@ -43,6 +45,7 @@
    "item": "WEAPON_F57",
    "refireTime": 0.27,
    "aimConeScale": 0.95,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.5,
     "coneMax": 3.0,
@@ -72,6 +75,7 @@
    "item": "WEAPON_MP_443",
    "refireTime": 0.32,
    "aimConeScale": 0.95,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.5,
     "coneMax": 3.0,
@@ -101,6 +105,7 @@
    "item": "WEAPON_STG_MP",
    "refireTime": 0.085,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.3,
     "coneMax": 3.0,
@@ -130,6 +135,7 @@
    "item": "WEAPON_HK7",
    "refireTime": 0.08,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.3,
     "coneMax": 3.0,
@@ -159,6 +165,7 @@
    "item": "WEAPON_Kurtis_45ACP",
    "refireTime": 0.095,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.3,
     "coneMax": 3.0,
@@ -188,6 +195,7 @@
    "item": "WEAPON_HK5",
    "refireTime": 0.09,
    "aimConeScale": 0.95,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 2.8,
@@ -217,6 +225,7 @@
    "item": "WEAPON_F90",
    "refireTime": 0.085,
    "aimConeScale": 0.95,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 2.8,
@@ -246,6 +255,7 @@
    "item": "WEAPON_Bizon_2",
    "refireTime": 0.1,
    "aimConeScale": 0.95,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 2.8,
@@ -275,6 +285,7 @@
    "item": "WEAPON_12_Gauge_Pump",
    "refireTime": 0.52,
    "aimConeScale": 1.0,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 5.0,
     "coneMax": 5.0,
@@ -304,6 +315,7 @@
    "item": "WEAPON_Boudini_12_gauge",
    "refireTime": 0.45,
    "aimConeScale": 1.0,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 5.0,
     "coneMax": 5.0,
@@ -333,6 +345,7 @@
    "item": "WEAPON_T_195",
    "refireTime": 0.49,
    "aimConeScale": 1.0,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 5.0,
     "coneMax": 5.0,
@@ -362,6 +375,7 @@
    "item": "WEAPON_M4A1",
    "refireTime": 0.095,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.6,
     "coneMax": 2.6,
@@ -391,6 +405,7 @@
    "item": "WEAPON_STG_A3",
    "refireTime": 0.09,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.6,
     "coneMax": 2.6,
@@ -420,6 +435,7 @@
    "item": "WEAPON_AK_74U",
    "refireTime": 0.1,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.6,
     "coneMax": 2.6,
@@ -449,6 +465,7 @@
    "item": "WEAPON_SFCR_LW",
    "refireTime": 0.09,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.4,
     "coneMax": 2.4,
@@ -478,6 +495,7 @@
    "item": "WEAPON_ATAC_2000",
    "refireTime": 0.085,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.4,
     "coneMax": 2.4,
@@ -507,6 +525,7 @@
    "item": "WEAPON_AK_94",
    "refireTime": 0.095,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.4,
     "coneMax": 2.4,
@@ -536,6 +555,7 @@
    "item": "WEAPON_SFCR_HW",
    "refireTime": 0.1,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.6,
     "coneMax": 2.6,
@@ -565,6 +585,7 @@
    "item": "WEAPON_R_553",
    "refireTime": 0.095,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.6,
     "coneMax": 2.6,
@@ -594,6 +615,7 @@
    "item": "WEAPON_AK_103",
    "refireTime": 0.105,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.6,
     "coneMax": 2.6,
@@ -623,6 +645,7 @@
    "item": "WEAPON_MK_14_mod_0_EBR",
    "refireTime": 0.25,
    "aimConeScale": 0.7,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 5.0,
@@ -652,6 +675,7 @@
    "item": "WEAPON_H_M_90",
    "refireTime": 0.25,
    "aimConeScale": 0.7,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 5.0,
@@ -681,6 +705,7 @@
    "item": "WEAPON_SASR",
    "refireTime": 0.2,
    "aimConeScale": 0.7,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 5.0,
@@ -710,6 +735,7 @@
    "item": "WEAPON_L96AW",
    "refireTime": 1.0,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 10.0,
@@ -739,6 +765,7 @@
    "item": "WEAPON_Janus_SWS",
    "refireTime": 1.0,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -768,6 +795,7 @@
    "item": "WEAPON_SV_98",
    "refireTime": 1.0,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -797,6 +825,7 @@
    "item": "WEAPON_M200_LRRS",
    "refireTime": 1.5,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -826,6 +855,7 @@
    "item": "WEAPON_AM50",
    "refireTime": 1.5,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -855,6 +885,7 @@
    "item": "WEAPON_AGVK",
    "refireTime": 1.5,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -884,6 +915,7 @@
    "item": "WEAPON_MK46_Mod0",
    "refireTime": 0.09,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.8,
     "coneMax": 4.0,
@@ -913,6 +945,7 @@
    "item": "WEAPON_APEX_100",
    "refireTime": 0.095,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.8,
     "coneMax": 3.5,
@@ -942,6 +975,7 @@
    "item": "WEAPON_RTK_74",
    "refireTime": 0.1,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.8,
     "coneMax": 4.0,
@@ -971,6 +1005,7 @@
    "item": "WEAPON_MK43_Mod1",
    "refireTime": 0.105,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 4.5,
@@ -1000,6 +1035,7 @@
    "item": "WEAPON_HK45_MG",
    "refireTime": 0.11,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 4.5,
@@ -1029,6 +1065,7 @@
    "item": "WEAPON_PKP_MG",
    "refireTime": 0.11,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 4.5,
@@ -1058,6 +1095,7 @@
    "item": "ATTACH_M320_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1087,6 +1125,7 @@
    "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1116,6 +1155,7 @@
    "item": "ATTACH_M203_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1145,6 +1185,7 @@
    "item": "ATTACH_ATAC2000_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.9,
     "coneMax": 2.5,
@@ -1174,6 +1215,7 @@
    "item": "WEAPON_KPVT_MG",
    "refireTime": 0.5,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.3,
     "coneMax": 1.0,
@@ -1203,6 +1245,7 @@
    "item": "WEAPON_PASSENGER_GUN",
    "refireTime": 0.1,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 1.0,
     "coneMax": 1.0,
@@ -1232,6 +1275,7 @@
    "item": "WEAPON_M312_MG",
    "refireTime": 0.1,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 1.0,
     "coneMax": 1.0,
@@ -1261,6 +1305,7 @@
    "item": "WEAPON_M2HB_MG",
    "refireTime": 0.1,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 1.0,
     "coneMax": 1.0,
@@ -1290,6 +1335,7 @@
    "item": "WEAPON_Kord_MG",
    "refireTime": 0.1,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 1.0,
     "coneMax": 1.0,
@@ -1319,6 +1365,7 @@
    "item": "WEAPON_M134_Minigun",
    "refireTime": 0.065,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 1.0,
@@ -1348,6 +1395,7 @@
    "item": "WEAPON_M214_Minigun",
    "refireTime": 0.065,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 1.0,
@@ -1377,6 +1425,7 @@
    "item": "WEAPON_GShG_Minigun",
    "refireTime": 0.065,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 1.0,
@@ -1406,6 +1455,7 @@
    "item": "WEAPON_YaKB_Minigun",
    "refireTime": 0.15,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 1.0,
@@ -1435,6 +1485,7 @@
    "item": "WEAPON_M134_Minigun",
    "refireTime": 0.065,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 1.0,
@@ -1464,6 +1515,7 @@
    "item": "WEAPON_M214_Minigun",
    "refireTime": 0.08,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 1.0,
@@ -1493,6 +1545,7 @@
    "item": "ATTACH_M203_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1522,6 +1575,7 @@
    "item": "ATTACH_M203_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1551,6 +1605,7 @@
    "item": "ATTACH_M320_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1580,6 +1635,7 @@
    "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1609,6 +1665,7 @@
    "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -1638,6 +1695,7 @@
    "item": "WEAPON_M312_MG",
    "refireTime": 0.4,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.3,
     "coneMax": 1.0,
@@ -1667,6 +1725,7 @@
    "item": "WEAPON_M2HB_MG",
    "refireTime": 0.45,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.3,
     "coneMax": 1.0,
@@ -1696,6 +1755,7 @@
    "item": "WEAPON_MK46_Mod0_DLC",
    "refireTime": 0.085,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.8,
     "coneMax": 4.0,
@@ -1725,6 +1785,7 @@
    "item": "WEAPON_APEX_100_DLC",
    "refireTime": 0.09,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.8,
     "coneMax": 3.5,
@@ -1754,6 +1815,7 @@
    "item": "WEAPON_RTK_74_DLC",
    "refireTime": 0.095,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.8,
     "coneMax": 4.0,
@@ -1783,6 +1845,7 @@
    "item": "WEAPON_MK_14_Mod_1_EBR",
    "refireTime": 0.225,
    "aimConeScale": 0.7,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 5.0,
@@ -1812,6 +1875,7 @@
    "item": "WEAPON_H_M_90SE",
    "refireTime": 0.225,
    "aimConeScale": 0.7,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 5.0,
@@ -1841,6 +1905,7 @@
    "item": "WEAPON_SASR_M",
    "refireTime": 0.175,
    "aimConeScale": 0.7,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 5.0,
@@ -1870,6 +1935,7 @@
    "item": "WEAPON_remington_MSR",
    "refireTime": 1.3,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 10.0,
@@ -1899,6 +1965,7 @@
    "item": "WEAPON_Precision_DSR1",
    "refireTime": 1.3,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -1928,6 +1995,7 @@
    "item": "WEAPON_TRG_22",
    "refireTime": 1.3,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.001,
    "stand": {
     "coneMin": 10.0,
     "coneMax": 20.0,
@@ -1957,6 +2025,7 @@
    "item": "WEAPON_PASSENGER_GUN",
    "refireTime": 0.1,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 1.0,
     "coneMax": 1.0,
@@ -1986,6 +2055,7 @@
    "item": "WEAPON_PASSENGER_GUN",
    "refireTime": 0.1,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 1.0,
     "coneMax": 1.0,
@@ -2015,6 +2085,7 @@
    "item": "WEAPON_m240b_MG",
    "refireTime": 0.125,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 4.5,
@@ -2044,6 +2115,7 @@
    "item": "WEAPON_m21e_MG",
    "refireTime": 0.13,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 4.5,
@@ -2073,6 +2145,7 @@
    "item": "WEAPON_negev_MG",
    "refireTime": 0.135,
    "aimConeScale": 0.9,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 2.0,
     "coneMax": 4.5,
@@ -2102,6 +2175,7 @@
    "item": "WEAPON_remington_acr",
    "refireTime": 0.095,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.5,
     "coneMax": 2.5,
@@ -2131,6 +2205,7 @@
    "item": "WEAPON_fal_osw",
    "refireTime": 0.085,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.5,
     "coneMax": 2.5,
@@ -2160,6 +2235,7 @@
    "item": "WEAPON_daewoo_k2",
    "refireTime": 0.09,
    "aimConeScale": 0.8,
+   "sightConeScale": 0.4,
    "stand": {
     "coneMin": 1.5,
     "coneMax": 2.5,
@@ -2189,6 +2265,7 @@
    "item": "WEAPON_M2HB_MG",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.3,
     "coneMax": 1.0,
@@ -2218,6 +2295,7 @@
    "item": "WEAPON_M312_MG",
    "refireTime": 0.2,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.3,
     "coneMax": 1.0,
@@ -2247,6 +2325,7 @@
    "item": "WEAPON_KPVT_MG",
    "refireTime": 0.3,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.3,
     "coneMax": 1.0,
@@ -2276,6 +2355,7 @@
    "item": "ATTACH_M203_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -2305,6 +2385,7 @@
    "item": "ATTACH_M320_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
@@ -2334,6 +2415,7 @@
    "item": "ATTACH_GP30_Grenade_Launcher_Attachment",
    "refireTime": 0.25,
    "aimConeScale": 1.0,
+   "sightConeScale": 1.0,
    "stand": {
     "coneMin": 0.5,
     "coneMax": 3.0,
