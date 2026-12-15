@@ -17,13 +17,79 @@ internal static class BotGear
     // Manifest ids. Guns first (their class steers the brain's loadout pick), then gear.
     public const int Rifle = 1, Sniper = 2, MachineGun = 3, Shotgun = 4;
     public const int FirstAid = 10, Medkit = 11, Frag = 12, Smoke = 13, RepairKit = 14, Rocket = 15, GuidedRocket = 16,
-        Flash = 17, Gas = 18, Claymore = 19, AntiTankMine = 20;
+        Flash = 17, Gas = 18, Claymore = 19, AntiTankMine = 20,
+        // Passive gear (2026-12-10): it changes only what the carrier's side knows (BotBrain World.Gear.Passive.cs).
+        AcousticLocator = 21, MotionTracker = 22, ExplosiveDetector = 23, SatelliteJammer = 24;
+    /// <summary>The item of a resupply point (a pickup entity, BotSupply.cs): not carried.</summary>
+    public const ushort SupplyPoint = 30;
 
     /// <summary>Gear item slots of a MAG loadout, in the order their cooldown bytes go to the brain: Heavy, Gear1, Gear2.</summary>
     public static readonly int[] GearSlots = [3, 4, 5];
 
-    /// <summary>The ItemSlot MAG's kits carry the primary in.</summary>
-    public const int PrimarySlot = 0;
+    /// <summary>The ItemSlot MAG's kits carry weapons and magazine attachments in (mag-items.json ITEM_SLOT).</summary>
+    public const int PrimarySlot = 0, SecondarySlot = 1, PrimaryMagSlot = 15, SecondaryMagSlot = 19;
+
+    /// <summary>
+    /// Returns the carried weapon's magazine capacity (applying an extended magazine attachment in
+    /// <see cref="PrimaryMagSlot"/>/<see cref="SecondaryMagSlot"/> if equipped) and reserve ammo
+    /// (<c>magazineCapacity * (initialMagazineCount - 1)</c>) from <see cref="Items"/>.
+    /// </summary>
+    public static (int MagCapacity, int Reserve) WeaponAmmo(MagLoadout? carried, int weaponSlot, Items items)
+    {
+        if (carried is null || (uint)weaponSlot >= (uint)carried.Items.Length)
+            return (BotGame.Magazine, BotGame.Magazine * 5);
+        int itemId = carried.Items[weaponSlot];
+        ItemDetails? details = items.Find(itemId)?.Details;
+        if (details is null)
+            return (BotGame.Magazine, BotGame.Magazine * 5);
+        int magSlot = weaponSlot == PrimarySlot ? PrimaryMagSlot : SecondaryMagSlot;
+        bool hasExtendedMag = (uint)magSlot < (uint)carried.Items.Length
+            && carried.Items[magSlot] != MagLoadout.Empty
+            && items.IsExtendedMagazine(carried.Items[magSlot]);
+        int mag = hasExtendedMag && details.ExtendedMagazineCapacity is > 0 and var ext ? ext
+            : details.MagazineCapacity is > 0 and var cap ? cap
+            : BotGame.Magazine;
+        int initialMags = details.InitialMagazineCount is > 0 and var count ? count : 6;
+        int reserve = mag * Math.Max(0, initialMags - 1);
+        return (mag, reserve);
+    }
+
+    /// <summary>
+    /// How far a suppressed shot carries, as a share of a plain one's (the
+    /// shot event's Value; spec 6.3): MAG's data has no number for it, so
+    /// 0.35 is a [guess] (the owner's live check), and the Suppressor Sound
+    /// Signature skill (kCharModSuppressorSoundSignature, negative) makes it
+    /// quieter still. 0 means full loudness (no suppressor, or a turret).
+    /// </summary>
+    public const float SuppressedLoudness = 0.35f;
+
+    /// <summary>The shot event's loudness for a shot from <paramref name="weaponSlot"/> of <paramref name="carried"/>: 0 (full) or a share below 1.</summary>
+    public static float Loudness(MagLoadout? carried, int weaponSlot, Items items, float soundSignatureModifier = 0)
+    {
+        int muzzle = weaponSlot == SecondarySlot ? 20 : weaponSlot == PrimarySlot ? 16 : -1;
+        if (carried is null || muzzle < 0 || muzzle >= carried.Items.Length || carried.Items[muzzle] == MagLoadout.Empty
+            || items.Find(carried.Items[muzzle])?.Details?.AttachType != AttachTypeSuppressor)
+            return 0;
+        return Math.Clamp(SuppressedLoudness * (1 + soundSignatureModifier), 0.05f, 0.99f);
+    }
+
+    /// <summary>kAttachTypeSuppressor (mag-items.json enums.ATTACH_TYPE).</summary>
+    public const int AttachTypeSuppressor = 3;
+
+    /// <summary>
+    /// A name for a loadout, for logs and the viewer: its gun, then its heavy
+    /// and gear, by MAG's item names ("m4a1 + medkit + grenade_smoke_green").
+    /// </summary>
+    public static string LabelOf(MagLoadout loadout, Items items)
+    {
+        List<string> parts = [];
+        foreach (int slot in new[] { PrimarySlot, 3, 4, 5 })
+            if (slot < loadout.Items.Length && items.Find(loadout.Items[slot]) is { } item)
+                parts.Add(item.Name);
+        if (loadout.Items.Length > 16 && items.Find(loadout.Items[16]) is { Details.AttachType: AttachTypeSuppressor })
+            parts.Insert(Math.Min(1, parts.Count), "suppressed");
+        return parts.Count == 0 ? "empty" : string.Join(" + ", parts);
+    }
 
     /// <summary>The manifest id of a MAG item; null for what the brain need not know (sidearm, knife, armour, PDA...).</summary>
     public static int? ManifestId(ItemData? item, Items items)
@@ -43,6 +109,13 @@ internal static class BotGear
         if (name.StartsWith("grenade_gas", StringComparison.Ordinal)) return Gas;
         if (name.StartsWith("claymore_mine", StringComparison.Ordinal)) return Claymore;
         if (name.StartsWith("anti_tank_mine", StringComparison.Ordinal)) return AntiTankMine;
+        switch (name)
+        {
+            case "acoustic_locator": return AcousticLocator;
+            case "motion_tracker": return MotionTracker;
+            case "explosive_detector": return ExplosiveDetector;
+            case "satellite_jammer": return SatelliteJammer;
+        }
         return items.CategoryOf(item.Id) switch
         {
             "RocketLauncher" => name.EndsWith("_dumb", StringComparison.Ordinal) ? Rocket : GuidedRocket,
@@ -115,6 +188,16 @@ internal static class BotGear
                 BlastM = claymore?.FullDamageRadius ?? 15, BlastHalfM = claymore?.HalfDamageRadius ?? 8, UseS = 2.5f, ReachM = 1.5f, Targets = ["person"] },
             new ItemSpec { Id = AntiTankMine, Class = "deployable", Use = "place", Effects = ["blast"], Count = Count("anti_tank_mine_green", 3), MaxPlaced = 3,
                 BlastM = mine?.FullDamageRadius ?? 7, BlastHalfM = mine?.HalfDamageRadius ?? 5, UseS = 2.5f, ReachM = 1.5f, Targets = ["vehicle"] },
+            // Passive gear, numbers from passive_items.lua [data]: the motion tracker sees movers within 20 m; the
+            // acoustic locator hears gunshots 15 m further than the plain ear (read as 40 + 15 m [guess]); the
+            // explosive detector shows mines within 12 m (people not: targets left empty); the jammer covers
+            // its squadmates within 15 m (squadmate_range, read as its reach [guess]).
+            new ItemSpec { Id = MotionTracker, Class = "", Use = "passive", Effects = ["reveal"], ReachM = 20f, Targets = ["person"] },
+            new ItemSpec { Id = AcousticLocator, Class = "", Use = "passive", Effects = ["reveal"], ReachM = 55f, Targets = ["person"] },
+            new ItemSpec { Id = ExplosiveDetector, Class = "", Use = "passive", Effects = ["reveal"], ReachM = 12f, Targets = [] },
+            new ItemSpec { Id = SatelliteJammer, Class = "", Use = "passive", Effects = ["jam"], ReachM = 15f },
+            // A resupply point (BotSupply.cs): a ring of crates usable from any side, 8-18 m reach; a bot stands within 0.7 of this of the middle.
+            new ItemSpec { Id = SupplyPoint, Class = "", Effects = ["resupply"], AreaM = 7f },
         ];
     }
 
@@ -158,6 +241,27 @@ internal static class BotGear
         engineer.Items[5] = frag;
         return (medic, engineer);
     }
+
+    /// <summary>
+    /// The heavy kit's empty Gear2 slot takes passive gear once the armory
+    /// allows it (2026-12-10): the satellite jammer from level 40, the
+    /// explosive detector from 30, the acoustic locator from 6 [data: armory
+    /// levels]. Which of them a heavy carries is a [guess]; people's kits
+    /// varied. A kit whose slot is taken is left as it is.
+    /// </summary>
+    public static MagLoadout HeavyWithSensor(ushort[] heavy, Items items, int level)
+    {
+        MagLoadout kit = new() { Items = [.. heavy] };
+        if (kit.Items.Length <= 5 || kit.Items[5] != MagLoadout.Empty)
+            return kit;
+        string? name = level >= JammerLevel ? "satellite_jammer" : level >= DetectorLevel ? "explosive_detector" : level >= LocatorLevel ? "acoustic_locator" : null;
+        if (name is not null && items.FindByName(name)?.Id is int id)
+            kit.Items[5] = (ushort)id;
+        return kit;
+    }
+
+    /// <summary>Armory levels of the passive gear in 2.12 [data].</summary>
+    public const int LocatorLevel = 6, DetectorLevel = 30, JammerLevel = 40;
 
     /// <summary>The level the medkit unlocks at in 2.12's armory (armory.zpr, level 3 for every PMC [data]).</summary>
     public const int MedkitLevel = 3;

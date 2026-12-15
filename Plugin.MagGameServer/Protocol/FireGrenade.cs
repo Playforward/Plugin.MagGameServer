@@ -17,12 +17,33 @@ namespace Plugin.MagGameServer.Protocol;
 /// <param name="Slot">+0x40: u8; 4 = ItemSlot Gear1, where the kits carry grenades [guess].</param>
 /// <param name="Strength">+0x44: 10 bits divided by 511 (TOC+0x7ee4 of 0x457604); 1.0 seen.</param>
 /// <param name="Unknown48">+0x48: u32; 0xffffffff seen.</param>
-/// <param name="Owner">+0x4c: u32; 0x03800000 seen = object type 3 (character) index 0, the thrower [guess].</param>
-/// <param name="Unknown50">+0x50: u16; 0 seen.</param>
-/// <param name="Sequence">+0x52: u16; counts the player's throws.</param>
+/// <param name="Owner">
+/// +0x4c: u32, the thrower's character handle (type 3 &lt;&lt; 24 | 0x800000 |
+/// index; 0x03800000 seen = character 0): the thrower's virtual slot 0x5c,
+/// stored by 2.12 0x643120 [C]. Its index is the slot the console checks in
+/// NetObjectProjectile<see cref="Pool"/> (<see cref="CharacterIndex"/>).
+/// </param>
+/// <param name="OwnerPeer">
+/// +0x50: u16, the thrower's own peer (its NetObjectManager +0x95d6, the client
+/// index of NetMessageClientReservationResponse) when its console made its own
+/// projectile (2.12 0x642ff0 → 0x6430cc), or 0x105 (<see cref="FieldUpdateHeader.ServerPeer"/>)
+/// when it made none (0x642d98) [C]. 0 seen in 1.00 (the console was client 0).
+/// </param>
+/// <param name="Pool">
+/// +0x52: u16, the projectile pool (0–3, NetObjectProjectile0–3) the console
+/// took for its own projectile: the first one free at its character index
+/// (0x51c710 stores it at +0xa0 bits 9–10; 0x6430d8 sends it) [C]. Read
+/// until 2026-12-14 as a throw counter (0, then 1, in 1.00).
+/// </param>
 public readonly record struct FireGrenade(Vector3 Position, Quaternion Orientation, Vector3 Unknown30, byte Slot, float Strength,
-    uint Unknown48, uint Owner, ushort Unknown50, ushort Sequence)
+    uint Unknown48, uint Owner, ushort OwnerPeer, ushort Pool)
 {
+    /// <summary>The thrower's character index: <see cref="Owner"/>'s low 16 bits, as the console's slot check takes it (0x63e150).</summary>
+    public ushort CharacterIndex => (ushort)(Owner & 0xffff);
+
+    /// <summary>Whether the thrower's console made a projectile of its own (<see cref="OwnerPeer"/> is its peer, not the server's).</summary>
+    public bool ConsoleOwned => OwnerPeer != FieldUpdateHeader.ServerPeer;
+
     public const int StrengthBits = 10;
     public const float StrengthScale = 511f;
 

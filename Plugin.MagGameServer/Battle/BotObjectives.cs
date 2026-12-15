@@ -99,10 +99,30 @@ internal sealed class BotObjectives
         "Mortar" => 0.8f,
         "MotorPool" => 0.6f,
         "Bridge" => 0.6f,
-        "Gate" => 0.5f,
-        "SensorNetwork" => 0.4f,
-        "Fortification" => 0.3f,
+        "Gate" => 0.55f,
+        "SensorNetwork" => 0.5f,
+        "Fortification" => 0.4f,
         _ => 0.3f,
+    };
+
+    /// <summary>
+    /// How close a bot must stand to a structure's centre to arm, defuse or
+    /// repair it, metres [guess]. Large solid structures place their objective
+    /// point inside the hull (bunkers' dismount points sit 5–7 m out, matching
+    /// <see cref="BotTurret.EmplacementReach"/>; Baku's bunkers need up to ~8.1 m,
+    /// motor pools up to ~6.8 m, sensor arrays and mortars up to ~5.6 m).
+    /// </summary>
+    internal static float StructureReach(string? subType) => subType switch
+    {
+        "DefensiveEmplacement" => 9f,
+        "MotorPool" => 7.5f,
+        "Bridge" => 7.5f,
+        "SensorNetwork" => 6f,
+        "Mortar" => 6f,
+        "AntiAircraft" => 6f,
+        "Gate" => 6f,
+        "Fortification" => 6f,
+        _ => Reach,
     };
 
     private readonly Func<ushort, int?> _teamOf;
@@ -308,7 +328,7 @@ internal sealed class BotObjectives
             Vector3 at = BotMath.ToBrain(Position(e.Run));
             message.Objectives.Add(new BotBrain.Protocol.ObjectiveInfo
             {
-                Id = e.Index, Primitive = "interact", Tool = "repair", X = at.X, Y = at.Y, Z = at.Z, Radius = Reach,
+                Id = e.Index, Primitive = "interact", Tool = "repair", X = at.X, Y = at.Y, Z = at.Z, Radius = StructureReach(e.Run.Info.SubType),
                 OwnerTeam = e.Owner, Progress = e.Progress, Value = StructureValue(e.Run.Info.SubType),
                 Squads = e.Squads is { } squads ? [.. squads] : null,
             });
@@ -493,14 +513,15 @@ internal sealed class BotObjectives
     public Entry? Near(Vector3 feet, bool repairs = false)
     {
         Entry? best = null;
-        float bestDistance = Reach;
+        float bestDistance = float.PositiveInfinity;
         foreach (Entry e in repairs ? Repairs : Entries)
         {
             if (e.Carry >= 0)
                 continue; // an arrival is won by driving into it, not worked
             Vector3 at = Position(e.Run);
+            float reach = repairs ? StructureReach(e.Run.Info.SubType) : Reach;
             float flat = MathF.Sqrt((at.X - feet.X) * (at.X - feet.X) + (at.Z - feet.Z) * (at.Z - feet.Z));
-            if (flat <= bestDistance && MathF.Abs(at.Y - feet.Y) <= ReachUp)
+            if (flat <= reach && flat < bestDistance && MathF.Abs(at.Y - feet.Y) <= ReachUp)
             {
                 bestDistance = flat;
                 best = e;

@@ -261,6 +261,9 @@ public sealed class VehicleRun(ushort index, ushort spawnPoint, int team, Vehicl
 
     public bool Destroyed => State == VehicleObject.Dead;
 
+    /// <summary>Whether a stationary emplacement's roof turret was knocked out by weapons while its bunker hull and spawn remain intact.</summary>
+    public bool TurretDestroyed { get; private set; }
+
     /// <summary>When a destroyed vehicle comes back, on the game server's clock; null if it doesn't.</summary>
     public uint? RespawnAt { get; set; }
 
@@ -272,6 +275,19 @@ public sealed class VehicleRun(ushort index, ushort spawnPoint, int team, Vehicl
 
     /// <summary>Who is aboard.</summary>
     public IReadOnlyList<ushort> Occupants => [.. _occupants.OfType<ushort>()];
+
+    /// <summary>Occupants currently manning turret seats.</summary>
+    public IReadOnlyList<ushort> GunnerOccupants
+    {
+        get
+        {
+            List<ushort> gunners = [];
+            for (int seat = 0; seat < _occupants.Length; seat++)
+                if (_occupants[seat] is { } character && Model.Data.Seats[seat].IsGunner)
+                    gunners.Add(character);
+            return gunners;
+        }
+    }
 
     /// <summary>Takes damage; true if that destroyed it. Nothing happens to one already destroyed.</summary>
     public bool Hurt(float damage)
@@ -285,10 +301,35 @@ public sealed class VehicleRun(ushort index, ushort spawnPoint, int team, Vehicl
         return true;
     }
 
+    /// <summary>Damages a bunker's turret without destroying the bunker hull or spawn; returns true if that knocked the turret out.</summary>
+    public bool HurtTurret(float damage)
+    {
+        if (Destroyed || TurretDestroyed || damage <= 0)
+            return false;
+        Health = MathF.Max(0, Health - damage);
+        if (Health > 0)
+            return false;
+        TurretDestroyed = true;
+        return true;
+    }
+
+    /// <summary>Restores health up to <paramref name="max"/> and brings a knocked-out turret back once whole; returns the health restored.</summary>
+    public float Repair(float amount, float max)
+    {
+        if (Destroyed || amount <= 0 || max <= 0 || Health >= max)
+            return 0;
+        float restored = MathF.Min(amount, max - Health);
+        Health += restored;
+        if (Health >= max)
+            TurretDestroyed = false;
+        return restored;
+    }
+
     /// <summary>Back at its spawn point, whole (0x6cbc68 → 0x6def34) [C].</summary>
     public void Respawn()
     {
         State = VehicleObject.Spawned;
+        TurretDestroyed = false;
         Health = Model.Data.MaxHitpoints ?? 0;
         Position = _home;
         Rotation = _homeRotation;
@@ -325,7 +366,7 @@ public sealed class VehicleRun(ushort index, ushort spawnPoint, int team, Vehicl
         if (Destroyed || Aboard >= (Model.Data.MaxOccupancy ?? _occupants.Length))
             return null;
         for (int seat = _occupants.Length - 1; seat >= 0; seat--)
-            if (_occupants[seat] is null && (!Model.Data.Seats[seat].IsGunner || TurretAt(seat) is not null))
+            if (_occupants[seat] is null && (!Model.Data.Seats[seat].IsGunner || (!TurretDestroyed && TurretAt(seat) is not null)))
                 return seat;
         return null;
     }
@@ -349,8 +390,8 @@ public sealed class VehicleRun(ushort index, ushort spawnPoint, int team, Vehicl
             return "it is the other team's";
         if (seat < 0 || seat >= _occupants.Length)
             return "it has no such seat";
-        if (Model.Data.Seats[seat].IsGunner && TurretAt(seat) is null)
-            return "the seat has no turret object";
+        if (Model.Data.Seats[seat].IsGunner && (TurretDestroyed || TurretAt(seat) is null))
+            return TurretDestroyed ? "the turret is destroyed" : "the seat has no turret object";
         if (_occupants[seat] is not null)
             return "the seat is taken";
         if (current is null && Aboard >= (Model.Data.MaxOccupancy ?? _occupants.Length))

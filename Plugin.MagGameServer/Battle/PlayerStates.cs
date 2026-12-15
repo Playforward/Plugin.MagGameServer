@@ -22,6 +22,13 @@ public sealed class PlayerStates
     /// <summary>A spawned character on its feet.</summary>
     public int Basic => IdOf("Basic");
     public int Mounted => IdOf("Mounted");
+    public int Sprint => States.GetValueOrDefault("Sprint", -1);
+    public int Prone => States.GetValueOrDefault("Prone", -1);
+    public int DeployedProne => States.GetValueOrDefault("DeployedProne", -1);
+    public int DeployedWeapon => States.GetValueOrDefault("DeployedWeapon", -1);
+    public int Cover => States.GetValueOrDefault("Cover", -1);
+    public int Jumpfall => States.GetValueOrDefault("Jumpfall", -1);
+    public int Parachuting => States.GetValueOrDefault("Parachuting", -1);
 
     /// <summary>The states a character can't take a seat from (2.12 0x687190, a bit mask of Deployed, DeployedWeapon, DeployEntry, Dying and Respawn) [C].</summary>
     public IReadOnlySet<int> CantMount => _cantMount ??= new HashSet<int>(new[] { "Deployed", "DeployedWeapon", "DeployEntry", "Dying", "Respawn" }.Select(IdOf));

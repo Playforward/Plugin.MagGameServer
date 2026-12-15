@@ -16,6 +16,13 @@ public sealed record PendingGrenade(uint ExplodesAt, Vector3 Position, Projectil
     public int Replica { get; set; } = -1;
 }
 
+/// <summary>A placed mine or claymore waiting for an enemy character or vehicle to enter its trigger volume.</summary>
+public sealed record PendingMine(uint Id, Vector3 Position, Quaternion Orientation, ProjectileAmmo Ammo, MagReservation Owner, uint PlacedAt, uint ArmedAt, int ItemId)
+{
+    /// <summary>Its NetObjectProjectile index while other consoles are shown it; -1 for none.</summary>
+    public int Replica { get; set; } = -1;
+}
+
 /// <summary>Something that can stop a rocket: where it is and how far out it is hit.</summary>
 public readonly record struct RocketTarget(Vector3 Position, float Radius);
 

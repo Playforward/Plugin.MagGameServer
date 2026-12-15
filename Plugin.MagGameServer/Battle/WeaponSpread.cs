@@ -82,30 +82,51 @@ public sealed class WeaponSpread
         Stand = new StanceSpread { ConeMin = 1.6f, ConeMax = 2.6f, SpreadFire = 0.1f, SpreadMove = 0.3f, SpreadReturn = 3f, MoveSpreadReturn = 3f },
     };
 
-    /// <summary>The spread level one step on: toward the moving level, or back down. Bots only stand.</summary>
-    public float Settle(float spread, float speedFraction, float dt)
+    /// <summary>The stance's numbers (weapons.lua's reticule_params_stand / crouch / prone); standing when a stance has none.</summary>
+    public StanceSpread Of(BotStance stance) => stance switch
     {
-        float floor = Stand.SpreadMove * Math.Clamp(speedFraction, 0f, 1f);
+        BotStance.Crouch when Crouch.ConeMax > 0 => Crouch,
+        BotStance.Prone when Prone.ConeMax > 0 => Prone,
+        _ => Stand,
+    };
+
+    /// <summary>The spread level one step on: toward the moving level, or back down.</summary>
+    public float Settle(float spread, float speedFraction, float dt, BotStance stance = BotStance.Stand)
+    {
+        StanceSpread s = Of(stance);
+        float floor = s.SpreadMove * Math.Clamp(speedFraction, 0f, 1f);
         return spread > floor
-            ? MathF.Max(floor, spread - Stand.SpreadReturn * dt)
-            : MathF.Min(floor, spread + Stand.MoveSpreadReturn * dt);
+            ? MathF.Max(floor, spread - s.SpreadReturn * dt)
+            : MathF.Min(floor, spread + s.MoveSpreadReturn * dt);
     }
 
     /// <summary>After a shot.</summary>
-    public float Fired(float spread) => MathF.Min(1f, spread + Stand.SpreadFire);
+    public float Fired(float spread, BotStance stance = BotStance.Stand) => MathF.Min(1f, spread + Of(stance).SpreadFire);
 
-    /// <summary>Half the cone's width at this spread level, radians.</summary>
-    public float HalfAngle(float spread) =>
-        0.5f * (Stand.ConeMin + (Stand.ConeMax - Stand.ConeMin) * Math.Clamp(spread, 0f, 1f)) * AimConeScale * SightConeScale * MathF.PI / 180f;
+    /// <summary>
+    /// Half the cone's width at this spread level, radians. Aimed down the
+    /// sight (the default; guns on vehicles and bots before the <c>aim</c>
+    /// action) the cone is scaled by the gun's aim and sight scales; from the
+    /// hip it is the stance's cone as weapons.lua gives it [guess, as above].
+    /// </summary>
+    public float HalfAngle(float spread, BotStance stance = BotStance.Stand, bool aimed = true)
+    {
+        StanceSpread s = Of(stance);
+        float cone = s.ConeMin + (s.ConeMax - s.ConeMin) * Math.Clamp(spread, 0f, 1f);
+        return 0.5f * cone * (aimed ? AimConeScale * SightConeScale : 1f) * MathF.PI / 180f;
+    }
 
     /// <summary>A shot's direction off the aim, (yaw, pitch) radians, from two even random numbers in [0, 1).</summary>
-    public Vector2 Scatter(float spread, float u, float v)
+    public Vector2 Scatter(float spread, float u, float v, BotStance stance = BotStance.Stand, bool aimed = true)
     {
-        float radius = HalfAngle(spread) * MathF.Sqrt(u);
+        float radius = HalfAngle(spread, stance, aimed) * MathF.Sqrt(u);
         float angle = 2 * MathF.PI * v;
         return new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
     }
 }
+
+/// <summary>How a bot's body stands, for its gun's cone and its height.</summary>
+public enum BotStance : byte { Stand, Crouch, Prone }
 
 public sealed class StanceSpread
 {

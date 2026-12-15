@@ -23,9 +23,17 @@ namespace Plugin.MagGameServer.Protocol;
 /// (0x5bde58: the effect, AIEventExplosion, the camera shake) [C]. Taking it
 /// away (active false) without that is why nobody saw anyone else's
 /// explosions or smoke until 2026-12-01.</item>
-/// <item>The owner's console takes its projectile away 2 s after it went off
+/// <item>The owner's console lets its projectile linger 2 s after it went off
 /// (0x5b5bc0 sets state 2 and +0x1bc = 2.0; 0x5c0cdc counts it down, then
-/// slot 0xb4) [C]: <see cref="LingerMs"/>.</item>
+/// slot 0xb4, 0x5b5d9c, which only sets state 5) [C]: <see cref="LingerMs"/>.
+/// It never deletes it itself. The console's "object removed" listener
+/// (0x4730b0, registered by 0x45d944) does: when a NetObjectProjectile whose
+/// owner is the console's own peer (+0x52 = NetObjectManager +0x95d6) goes
+/// inactive, it destroys the local projectile of that pool (entity
+/// 0x18800000 + pool &lt;&lt; 24) [C]. Each pool has one local slot, so a thrower
+/// that is never sent its own projectile and then its removal can throw
+/// four times a match (one per pool), and never again (live 2026-12-13 and
+/// 2026-12-14) [C, log]. <see cref="WriteOwned"/>.</item>
 /// <item>The token is sent as crc32 of the lowercased ammo id, as vehicle
 /// tokens are of their type name [C]; it shows the right model live. The
 /// u32 is the projectile's +0x80, copied to the net object while the console
@@ -54,7 +62,7 @@ public static class ProjectileObject
         }
     }
 
-    /// <summary>Makes it: active, the server's, what it is, where and which way.</summary>
+    /// <summary>Makes it: active, its owner (the thrower's peer for a person's, the server's for a bot's), what it is, where and which way.</summary>
     public static void WriteCreate(FieldWriter fields, int count, uint token, ushort owner, SpawnPosition at, Quaternion rotation) =>
         Write(fields, count, new()
         {
@@ -63,6 +71,21 @@ public static class ProjectileObject
             [Token] = f => f.Value(w => w.WriteU32(token)),
             [Position] = f => f.Value(at.Write),
             [Rotation] = f => f.Value(w => VehicleObject.WriteRotation(w, rotation)),
+        });
+
+    /// <summary>
+    /// The thrower's own copy: active, owned by the thrower's peer
+    /// (<see cref="FireGrenade.OwnerPeer"/>). Its console builds nothing for an
+    /// object it owns (0x5bba44 only clears the changed flags), and its local
+    /// projectile picks it up by pool and index (0x5b0084). It goes when
+    /// <see cref="WriteGone"/> comes, which destroys that local projectile
+    /// (0x4730b0) and frees the pool for the next throw.
+    /// </summary>
+    public static void WriteOwned(FieldWriter fields, int count, ushort owner) =>
+        Write(fields, count, new()
+        {
+            [Active] = f => f.Bool(true),
+            [Owner] = f => f.U16(owner),
         });
 
     /// <summary>Where it is now.</summary>

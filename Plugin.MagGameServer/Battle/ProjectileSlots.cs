@@ -13,24 +13,24 @@ public readonly record struct ProjectileSlot(int Pool, int Index)
 }
 
 /// <summary>
-/// Which projectile slots a game's server-shown grenades and rockets hold.
-/// A console keeps one projectile per character per pool: each of
-/// NetObjectProjectile0–3 has 256 slots, one per character [data], and a
-/// console about to throw or fire checks that its pool's slot at its own
-/// index is free and silently refuses the throw if not (2.12 0x642dac →
-/// 0x63e150, from the item's ammo pool bits and a virtual on the item) [C].
-/// That index is the thrower's character index [guess: the virtual isn't
-/// read; 256 slots for 256 characters]. Until 2026-12-01 the server put every
-/// projectile in the lowest free slot of pool 0, so with bots throwing a
-/// person's own slot (character 1 on the test server) was often taken and
-/// their grenades and rockets "didn't come back" though the count showed.
-/// So a projectile goes at its thrower's own index, in the first pool free
-/// there, as the thrower's console would put it.
+/// Which projectile slots a game's grenades, rockets and mines hold.
+/// Each of NetObjectProjectile0–3 has 256 slots, one per character [data].
+/// A console about to throw or fire takes the first pool free for its own
+/// character (2.12 0x51c710): free means no local projectile of its own in
+/// that pool (entity GOProjectileLocal, type 0x18 + pool, one slot each:
+/// registry 0x5670c) and nothing in that pool's net slot at its character
+/// index (0x63e150) [C]. If no pool is free, it silently refuses. Until
+/// 2026-12-01 the server put every projectile in the lowest free slot of
+/// pool 0, so with bots throwing a person's own slot (character 1 on the test
+/// server) was often taken. So a projectile goes at its thrower's own index:
+/// a person's in the pool their console took (<see cref="FireGrenade.Pool"/>),
+/// a bot's in the first pool free there.
 /// </summary>
 public sealed class ProjectileSlots(int pools, int slots = 256)
 {
     private readonly MagReservation?[,] _throwers = new MagReservation?[pools, slots];
     private readonly bool[,] _used = new bool[pools, slots];
+    private readonly bool[,] _consoleOwned = new bool[pools, slots];
 
     /// <summary>A slot at <paramref name="index"/> (the thrower's character index) in the first pool free there; null when all are taken.</summary>
     public ProjectileSlot? Take(int index, MagReservation? thrower)
@@ -49,6 +49,33 @@ public sealed class ProjectileSlots(int pools, int slots = 256)
             }
         }
         return null;
+    }
+
+    /// <summary>
+    /// The slot a person's console took for its own projectile: <paramref name="pool"/>
+    /// at <paramref name="index"/>; null when it is out of range or already held.
+    /// The thrower's console is sent its own copy (<see cref="ConsoleOwned"/>).
+    /// </summary>
+    public ProjectileSlot? TakeConsoles(int index, int pool, MagReservation thrower)
+    {
+        if (index < 0 || index >= slots || pool < 0 || pool >= pools)
+            return null;
+        lock (_used)
+        {
+            if (_used[pool, index])
+                return null;
+            _used[pool, index] = true;
+            _throwers[pool, index] = thrower;
+            _consoleOwned[pool, index] = true;
+            return new ProjectileSlot(pool, index);
+        }
+    }
+
+    /// <summary>Whether the thrower's console has its own projectile in <paramref name="slot"/>, and so its own copy of the net object.</summary>
+    public bool ConsoleOwned(ProjectileSlot slot)
+    {
+        lock (_used)
+            return _consoleOwned[slot.Pool, slot.Index];
     }
 
     /// <summary>Who threw what is in <paramref name="slot"/>: their own console drew it already.</summary>
@@ -70,6 +97,7 @@ public sealed class ProjectileSlots(int pools, int slots = 256)
         {
             _used[slot.Pool, slot.Index] = false;
             _throwers[slot.Pool, slot.Index] = null;
+            _consoleOwned[slot.Pool, slot.Index] = false;
         }
     }
 }

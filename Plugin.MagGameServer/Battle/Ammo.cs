@@ -87,6 +87,15 @@ public sealed class ProjectileAmmo
     [JsonPropertyName("half_damage_radius")]
     public float HalfDamageRadius { get; init; }
 
+    [JsonPropertyName("m_fTriggerRadius")]
+    public float? TriggerRadius { get; init; }
+
+    [JsonPropertyName("m_fTriggerHeight")]
+    public float? TriggerHeight { get; init; }
+
+    [JsonPropertyName("m_eTriggerType")]
+    public string? TriggerType { get; init; }
+
     [JsonPropertyName("damage")]
     public AmmoDamage? Damage { get; init; }
 }

@@ -365,12 +365,97 @@ public sealed class BotLeaderTests
         // Each command ability carries its 2.12 MagAbilityType; squad leaders' and platoon leaders' are told apart by rank.
         Assert.Equal([(1, false), (5, false), (3, true), (7, true)],
             MagGameComponent.AbilitiesFor(MagGameTypes.Acquisition, 0).Where(a => a.Type > 0).Select(a => (a.Type, a.Platoon)));
-        // One id per kind on both sides, clear of the seat command, every one in the manifest's ability range.
+        // One id per kind on both sides, in the manifest's ability range (CommandKind separates abilities from items and seats).
         List<MagGameComponent.LeaderAbility> both = [.. MagGameComponent.AbilitiesFor(MagGameTypes.Acquisition, 0), .. MagGameComponent.AbilitiesFor(MagGameTypes.Acquisition, 1)];
-        Assert.All(both, a => Assert.InRange(a.Id, MagGameComponent.AbilityBase, SeatCommand.Id - 1));
+        Assert.All(both, a => Assert.InRange(a.Id, MagGameComponent.AbilityBase, ushort.MaxValue));
         Assert.All(both.GroupBy(a => a.Id), g => Assert.Single(g.Select(a => a.Label).Distinct()));
         AbilitySpec spec = MagGameComponent.AbilitiesFor(MagGameTypes.Acquisition, 0).First(a => a.Label == "precision strike").Spec(0);
         Assert.Equal((Ranks.PlatoonLeader, 300f, 9.2f), (spec.Rank, spec.CooldownS, spec.DelayS));
         Assert.Equal([0], spec.Teams!);
+    }
+
+    [Fact]
+    public void Domination_structures_have_wide_enough_reach_for_bots_to_plant()
+    {
+        foreach (string subType in new[] { "Fortification", "Gate", "Bridge", "AntiAircraft", "SensorNetwork", "Mortar", "MotorPool", "DefensiveEmplacement" })
+            Assert.True(BotObjectives.StructureReach(subType) >= 6f, $"{subType} reach was {BotObjectives.StructureReach(subType)}");
+    }
+
+    [Fact]
+    public void Domination_three_platoons_appoints_an_oic_below_commander_points()
+    {
+        MagGameComponent.GameLeaders leaders = new();
+        List<MagReservation> seats = [];
+        for (int squad = 0; squad < 12; squad++)
+            for (int i = 0; i < 4; i++)
+                seats.Add(Seat(seats.Count, 0, squad, level: 35)); // at standing 0.5: 120 pts (>= 100 PL, < 350 OIC)
+        foreach (MagReservation s in seats)
+            leaders.Standing[s] = 0.5f;
+
+        MagGameComponent.Appoint(leaders, seats, 2, PlatoonOf);
+
+        Assert.Single(seats, s => s.Team == 0 && leaders.Rank.GetValueOrDefault(s) == Ranks.Commander);
+        Assert.Equal(3, seats.Count(s => s.Team == 0 && leaders.Rank.GetValueOrDefault(s) >= Ranks.PlatoonLeader));
+        foreach (IGrouping<ushort, MagReservation> squad in seats.GroupBy(s => s.SquadIndex))
+            Assert.Single(squad, s => leaders.Rank.GetValueOrDefault(s) == Ranks.SquadLeader);
+    }
+
+    [Fact]
+    public void Domination_oic_strategic_assets_jam_refresh_and_modify_spawn_waves()
+    {
+        List<MagGameComponent.LeaderAbility> a0 = MagGameComponent.AbilitiesFor(MagGameTypes.Domination, 0);
+        List<MagGameComponent.LeaderAbility> a1 = MagGameComponent.AbilitiesFor(MagGameTypes.Domination, 1);
+
+        Assert.Contains(a0, a => a is { Label: "signals jamming", Rank: Ranks.Commander, Strategic: true, Effect: "jam" });
+        Assert.Contains(a0, a => a is { Label: "satellite sweep", Rank: Ranks.Commander, Strategic: true, Effect: "reveal", Target: "point" });
+        Assert.Contains(a0, a => a is { Label: "tactical strike", Rank: Ranks.Commander, Strategic: true, Effect: "refresh" });
+        Assert.Contains(a0, a => a is { Label: "blockade", Rank: Ranks.Commander, Strategic: true, Effect: "respawn_slow" });
+        Assert.DoesNotContain(a0, a => a.Label == "rapid redeploy");
+        Assert.Contains(a1, a => a is { Label: "rapid redeploy", Rank: Ranks.Commander, Strategic: true, Effect: "respawn_fast" });
+        Assert.DoesNotContain(a1, a => a.Label == "blockade");
+
+        MagGameComponent.GameLeaders leaders = new();
+        MagReservation oic0 = Seat(0, 0, 0), sl0 = Seat(1, 0, 1), sl1 = Seat(2, 1, 16), oic1 = Seat(3, 1, 17);
+        leaders.Rank[oic0] = Ranks.Commander;
+        leaders.Rank[sl0] = Ranks.SquadLeader;
+        leaders.Rank[sl1] = Ranks.SquadLeader;
+        leaders.Rank[oic1] = Ranks.Commander;
+
+        MagGameComponent.LeaderAbility jam0 = a0.First(a => a.Effect == "jam");
+        MagGameComponent.LeaderAbility cluster = a0.First(a => a.Label == "cluster bombs");
+        MagGameComponent.LeaderAbility mortar1 = a1.First(a => a.Label == "mortar barrage");
+        Assert.True(MagGameComponent.ApplyStrategic(leaders, null, oic0, jam0, 1000));
+        Assert.False(MagGameComponent.TryStrike(leaders, sl1, mortar1, default, 10_000)); // enemy jammed
+        Assert.True(MagGameComponent.TryStrike(leaders, sl0, cluster, default, 10_000));   // own team unaffected
+        Assert.True(MagGameComponent.TryStrike(leaders, sl1, mortar1, default, 1000 + (uint)(jam0.DurationS * 1000)));
+
+        // Tactical Strike clears friendly tactical cooldowns + team shared cooldown while keeping strategic cooldowns intact.
+        MagGameComponent.LeaderAbility refresh0 = a0.First(a => a.Effect == "refresh");
+        Assert.False(MagGameComponent.TryStrike(leaders, sl0, cluster, default, 20_000)); // still on 300 s cooldown
+        Assert.True(MagGameComponent.ApplyStrategic(leaders, null, oic0, refresh0, 20_000));
+        Assert.True(MagGameComponent.TryStrike(leaders, sl0, cluster, default, 21_000));  // refreshed
+        Assert.False(MagGameComponent.ApplyStrategic(leaders, null, oic0, refresh0, 25_000)); // strategic itself stays on cooldown
+
+        // Blockade (+10 s to team 1) and Rapid Redeploy (-10 s to team 1) stack/cancel cleanly and expire.
+        GameTypeRules dom = GameData.For(MagClientVersion.Patch212).GameTypes.Find(MagGameTypes.Domination)!;
+        GameLevelData canal = dom.Levels.First(l => l.Level == "mag_canal_final");
+        MagGame game = new(1, dom, canal, GameLevels.Valor, GameLevels.Sver, startTime: 1000);
+        uint baseInterval = canal.SpawnInterval(1);
+        uint firstDue = game.NextWave(1);
+        MagGameComponent.LeaderAbility blockade = a0.First(a => a.Effect == "respawn_slow");
+        MagGameComponent.LeaderAbility rapid = a1.First(a => a.Effect == "respawn_fast");
+
+        Assert.True(MagGameComponent.ApplyStrategic(leaders, game, oic0, blockade, firstDue));
+        Assert.Contains(1, game.AdvanceWaves(firstDue));
+        Assert.Equal(firstDue + baseInterval + (uint)MagGameComponent.StrategicWaveDeltaMs, game.NextWave(1));
+
+        uint secondDue = game.NextWave(1);
+        Assert.True(MagGameComponent.ApplyStrategic(leaders, game, oic1, rapid, secondDue));
+        Assert.Contains(1, game.AdvanceWaves(secondDue));
+        Assert.Equal(secondDue + baseInterval, game.NextWave(1));
+
+        uint afterExpiry = secondDue + (uint)(MathF.Max(blockade.DurationS, rapid.DurationS) * 1000f) + 1000u;
+        MagGameComponent.SyncSpawnWaveDeltas(leaders, game, afterExpiry);
+        Assert.Equal(0, leaders.WaveDelta[1]);
     }
 }

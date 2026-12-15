@@ -379,31 +379,55 @@ public sealed partial class MagGameComponent
     /// for the rest of the match. The wiki has weapons destroy a bunker's
     /// turret, never the bunker (Bunker (Structure)).
     /// </summary>
-    private void HurtVehicle(MagGame game, VehicleRun vehicle, MagReservation attacker, float damage, string what)
+    private void HurtVehicle(MagGame game, VehicleRun vehicle, MagReservation attacker, float damage, string what, bool fromObjective = false)
     {
         VehicleFields layout = data.NetFields.Vehicle(vehicle.NetClass)!;
         float through = (data.Vehicles.ArmorOf(vehicle.Model.Data)?.Reduce(damage) ?? damage) * (attacker.Team == vehicle.Team ? game.LevelData.FriendlyFireDamageMultiplier : 1);
+        if (through <= 0)
+        {
+            Log.Debug("{Tag}: {What} from {Attacker} on {Type} #{Vehicle}: 0 of {Base:0.#} damage", Tag, what, attacker.AccountName,
+                vehicle.Model.TypeName, vehicle.Index, damage);
+            return;
+        }
+        bool turretOnly = vehicle.Model.Data.IsStationary && !fromObjective;
         bool destroyed;
         float health;
         IReadOnlyList<ushort> aboard;
         lock (vehicle)
         {
-            if (vehicle.Destroyed)
+            if (vehicle.Destroyed || (turretOnly && vehicle.TurretDestroyed))
                 return;
-            destroyed = vehicle.Hurt(through);
-            health = vehicle.Health;
-            aboard = vehicle.Occupants;
-            if (destroyed)
-                vehicle.RespawnAt = game.NextWave(vehicle.Team);
+            if (turretOnly)
+            {
+                destroyed = vehicle.HurtTurret(through);
+                health = vehicle.Health;
+                aboard = vehicle.GunnerOccupants;
+            }
+            else
+            {
+                destroyed = vehicle.Hurt(through);
+                health = vehicle.Health;
+                aboard = vehicle.Occupants;
+                if (destroyed)
+                    vehicle.RespawnAt = game.NextWave(vehicle.Team);
+            }
         }
         Log.Information("{Tag}: {What} from {Attacker} on {Type} #{Vehicle}: {Damage:0.#} of {Base:0.#} damage; {Health:0.#} left", Tag, what, attacker.AccountName,
             vehicle.Model.TypeName, vehicle.Index, through, damage, health);
-        if (through <= 0)
-            return;
         BotsOf(game)?.OnVehicleHurt(vehicle, attacker, through); // a bot gunner weighs getting off (BotBrain World.Guns.cs)
-        ToEveryoneVehicle(game, vehicle, fields => VehicleObject.WriteDamage(fields, layout, health, destroyed ? VehicleObject.Dead : null), "damaged");
+        ToEveryoneVehicle(game, vehicle, fields => VehicleObject.WriteDamage(fields, layout, health, destroyed && !turretOnly ? VehicleObject.Dead : null), "damaged");
         if (!destroyed)
             return;
+        if (turretOnly)
+        {
+            Log.Information("{Tag}: {Type} #{Vehicle} turret destroyed by {Attacker}, with {Count} on the gun", Tag, vehicle.Model.TypeName, vehicle.Index, attacker.AccountName, aboard.Count);
+            foreach (MagReservation occupant in game.Seats.Where(s => aboard.Contains(s.CharacterIndex) && s.Alive))
+            {
+                Credit(occupant, attacker);
+                Die(occupant, attacker, $"died on {vehicle.Model.TypeName} #{vehicle.Index}'s turret");
+            }
+            return;
+        }
         Log.Information("{Tag}: {Type} #{Vehicle} destroyed by {Attacker}, with {Count} aboard", Tag, vehicle.Model.TypeName, vehicle.Index, attacker.AccountName, aboard.Count);
         if (SpawnsInto(game.Level, vehicle))
             game.SetSpawnPointActive(vehicle.SpawnPoint, false);
@@ -555,7 +579,7 @@ public sealed partial class MagGameComponent
     /// by the vehicle going up [guess]; their own position is stale anyway.
     /// </summary>
     private void Blast(MagGame game, Vector3 at, Func<float, float> toCharacter, Func<float, float> toVehicle, string what, MagReservation by,
-        KillCause? cause = null)
+        KillCause? cause = null, bool fromObjective = false)
     {
         foreach (MagReservation seat in game.Seats)
         {
@@ -564,10 +588,12 @@ public sealed partial class MagGameComponent
             ScertConnection? connection = seat.Connection;
             float distance = Vector3.Distance(position, at);
             float damage = toCharacter(distance) * (1 + seat.Modifier("kCharModExplosiveDamageTaken")) * FriendlyFire(by, seat);
-            Log.Information("{Tag}: {What} from {Thrower} exploded at {At}, {Distance:0.0} m from {Account}: {Damage:0.#} damage",
-                Tag, what, by.AccountName, at, distance, seat.AccountName, damage);
             if (damage > 0)
+            {
+                Log.Information("{Tag}: {What} from {Thrower} exploded at {At}, {Distance:0.0} m from {Account}: {Damage:0.#} damage",
+                    Tag, what, by.AccountName, at, distance, seat.AccountName, damage);
                 Hurt(connection, seat, damage, by, cause);
+            }
         }
         foreach (VehicleRun vehicle in VehiclesOf(game))
         {
@@ -580,7 +606,7 @@ public sealed partial class MagGameComponent
             }
             float damage = toVehicle(distance);
             if (damage > 0)
-                HurtVehicle(game, vehicle, by, damage, what);
+                HurtVehicle(game, vehicle, by, damage, what, fromObjective);
         }
     }
 

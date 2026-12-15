@@ -181,4 +181,26 @@ public sealed class BotModesTests
         Assert.Empty(BotObjectives.Lanes("mag_raven_sup_final", 2, types));
         Assert.All(new BotObjectives(MagGameTypes.Domination, runs, states, Canal).Message().Objectives, o => Assert.Null(o.Squads));
     }
+
+    [Fact]
+    public void Large_structures_expose_outer_interact_reach_for_bunkers_and_sensors()
+    {
+        Assert.Equal(9f, BotObjectives.StructureReach("DefensiveEmplacement"));
+        Assert.Equal(6f, BotObjectives.StructureReach("SensorNetwork"));
+        const string Baku = "mag_baku_final";
+        ObjectiveStates states = Data212.ObjectiveStates;
+        IReadOnlyList<ObjectiveRun> runs = [.. ObjectiveTable.For(Baku).Select(o => new ObjectiveRun(o, states.IdOf(o.InitialState ?? "Deactivated")))];
+        BotObjectives objectives = new(MagGameTypes.Domination, runs, states, Baku);
+        ObjectivesMessage message = objectives.Message();
+
+        Plugin.MagGameServer.Battle.ObjectiveInfo bunker = ObjectiveTable.For(Baku).First(o => o.SubType == "DefensiveEmplacement" && o.CanRepair == true);
+        BotBrain.Protocol.ObjectiveInfo wireBunker = message.Objectives.Single(o => o.Id == bunker.Index);
+        Assert.Equal(9f, wireBunker.Radius);
+
+        System.Numerics.Vector3 at = new(bunker.Position![0], bunker.Position[1], bunker.Position[2]);
+        BotObjectives.Entry? hit = objectives.Near(at + new System.Numerics.Vector3(6.5f, 0, 0), repairs: true);
+        Assert.NotNull(hit);
+        Assert.Equal(bunker.Index, hit!.Index);
+        Assert.Null(objectives.Near(at + new System.Numerics.Vector3(10f, 0, 0), repairs: true));
+    }
 }

@@ -32,7 +32,42 @@ public sealed class BotGearTests
         Assert.Equal(9f, frag.BlastM);
         Assert.Equal(30f, items.Single(i => i.Id == BotGear.Smoke).EffectS); // the cloud's m_fDuration
         // No item's name or MAG id reaches the brain: only small manifest ids.
-        Assert.All(items, i => Assert.InRange(i.Id, 1, 20));
+        Assert.All(items, i => Assert.InRange(i.Id, 1, 63));
+        // Passive gear and the resupply point (2026-12-10), with passive_items.lua's numbers.
+        ItemSpec tracker = items.Single(i => i.Id == BotGear.MotionTracker);
+        Assert.Equal("passive", tracker.Use);
+        Assert.Equal(["reveal"], tracker.Effects!);
+        Assert.Equal(20f, tracker.ReachM);
+        Assert.Empty(items.Single(i => i.Id == BotGear.ExplosiveDetector).Targets!); // mines only, not people
+        Assert.Equal(["jam"], items.Single(i => i.Id == BotGear.SatelliteJammer).Effects!);
+        ItemSpec supply = items.Single(i => i.Id == BotGear.SupplyPoint);
+        Assert.Null(supply.Use);
+        Assert.Equal(["resupply"], supply.Effects!);
+        Assert.True(supply.AreaM > 0);
+    }
+
+    [Fact]
+    public void The_heavy_kit_takes_passive_gear_by_armory_level_and_supply_points_load_per_level()
+    {
+        ushort[] heavy = Data.CharacterClasses.Find(0, Data.CharacterClasses.Mag)!.DefaultLoadouts[2];
+        Assert.Equal(MagLoadout.Empty, heavy[5]);
+        Assert.Equal(MagLoadout.Empty, BotGear.HeavyWithSensor(heavy, Data.Items, 1).Items[5]);
+        Assert.Equal("acoustic_locator", Data.Items.Find(BotGear.HeavyWithSensor(heavy, Data.Items, 6).Items[5])!.Name);
+        Assert.Equal("explosive_detector", Data.Items.Find(BotGear.HeavyWithSensor(heavy, Data.Items, 30).Items[5])!.Name);
+        Assert.Equal("satellite_jammer", Data.Items.Find(BotGear.HeavyWithSensor(heavy, Data.Items, 40).Items[5])!.Name);
+        Assert.Contains(BotGear.SatelliteJammer, BotGear.Option(BotGear.HeavyWithSensor(heavy, Data.Items, 40), Data.Items, "heavy", canRevive: true).Items);
+
+        IReadOnlyList<BotGame.SupplyPoint> sver = BotGame.SupplyPointsOf("mag_sver_sup_final");
+        Assert.Equal(3, sver.Count);
+        BotGame.SupplyPoint s = sver[0];
+        Assert.Equal(10f, s.Percent);
+        Assert.True(BotGame.InsideSupply(s, s.MagAt));
+        Assert.False(BotGame.InsideSupply(s, s.MagAt + new System.Numerics.Vector3(s.Scale.X, 0, 0)));
+        // A ring of crates: any side within the radius, not the box's corner.
+        float r = MathF.Min(s.Scale.X, s.Scale.Z) / 2;
+        Assert.True(BotGame.InsideSupply(s, s.MagAt + new System.Numerics.Vector3(0, 0, -0.95f * r)));
+        Assert.False(BotGame.InsideSupply(s, s.MagAt + new System.Numerics.Vector3(0.8f * r, 0, 0.8f * r)));
+        Assert.Empty(BotGame.SupplyPointsOf("no_such_level"));
     }
 
     [Fact]

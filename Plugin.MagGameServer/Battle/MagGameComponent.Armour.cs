@@ -54,8 +54,7 @@ public sealed partial class MagGameComponent
                 Log.Debug("{Tag} {Connection}: {Account} can't repair {Type} #{Vehicle}: {Reason}", Tag, connection, seat.AccountName, vehicle.Model.TypeName, vehicle.Index, refusal);
                 return;
             }
-            restored = MathF.Min(VehicleRepairPerUse(max, kitEvery, seat.Modifier("kCharModRepairAmount")), max - vehicle.Health);
-            vehicle.Health += restored;
+            restored = vehicle.Repair(VehicleRepairPerUse(max, kitEvery, seat.Modifier("kCharModRepairAmount")), max);
             health = vehicle.Health;
         }
         seat.RepairUnits += restored * 100f / max;

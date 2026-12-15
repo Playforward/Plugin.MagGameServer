@@ -150,6 +150,9 @@ public sealed record MagReservation(string AccessKey, int AccountId, string Acco
     /// <summary>The last NetInventoryItem values the player's client sent for its character (fields 11 and 12), to log their changes.</summary>
     public (NetInventoryItem? A, NetInventoryItem? B) HeldItems { get; set; }
 
+    /// <summary>Server clock (ms) of the last observed human shot (from NetHit or ammo decrement).</summary>
+    public uint? LastFiredAt { get; set; }
+
     /// <summary>The inventory's id, bumped at every respawn and sent as the inventory handle's first byte (1..<see cref="InventoryHandle.IdCycle"/>).</summary>
     public byte InventoryRevision { get; set; }
 

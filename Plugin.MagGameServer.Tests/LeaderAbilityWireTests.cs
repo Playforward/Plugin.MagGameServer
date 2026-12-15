@@ -148,6 +148,34 @@ public sealed class LeaderAbilityWireTests
         Assert.False(MagGameComponent.SquadCalloutReady(leaders, early, squadKey, null, 21));  // a build without platoons
     }
 
+    /// <summary>
+    /// ClientSwitches.AllSquadsAtClaim: a claiming client is sent every squad
+    /// of the game, its own first, each once, so no squad is first created
+    /// there later (during its loading, when a squad misses its platoon's
+    /// LevelLoaded and an announcement for it crashes the client, 0x45750).
+    /// </summary>
+    [Fact]
+    public void A_claim_creates_every_squad_of_the_game_own_first()
+    {
+        List<ushort> two = [.. MagGameComponent.ClaimSquads(2, 16, 20)];
+        Assert.Equal(20, two[0]);
+        Assert.Equal(32, two.Count);
+        Assert.Equal(Enumerable.Range(0, 32).Select(i => (ushort)i), two.Order());
+
+        List<ushort> three = [.. MagGameComponent.ClaimSquads(3, 16, 0)];  // Escalation: 48, the client's MagGameSquad pool
+        Assert.Equal(48, three.Count);
+        Assert.Equal(48, three.Distinct().Count());
+    }
+
+    /// <summary>And every platoon and company, the empty ones too: 4 squads to a platoon, 16 to a company.</summary>
+    [Fact]
+    public void A_claim_creates_every_platoon_and_company()
+    {
+        Assert.Equal(Enumerable.Range(0, 8).Select(i => (ushort)i), MagGameComponent.UnitIndexes(2, 16, 4));
+        Assert.Equal(Enumerable.Range(0, 12).Select(i => (ushort)i), MagGameComponent.UnitIndexes(3, 16, 4));  // the client's 12 MagClientPlatoon slots
+        Assert.Equal([(ushort)0, (ushort)1], MagGameComponent.UnitIndexes(2, 16, 16));
+    }
+
     private static MagReservation Viewer(int n) =>
         new($"p-{n}", n + 1, $"P{n}", 1, 0, DateTime.MaxValue, 0) { Game = null!, Team = 0, SquadIndex = 0, CharacterCreated = true, ClientIndex = (ushort)n };
 

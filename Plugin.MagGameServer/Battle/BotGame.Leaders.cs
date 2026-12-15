@@ -24,8 +24,6 @@ internal sealed partial class BotGame
         return all;
     }
 
-    private static bool IsAbility(byte id) => id is >= MagGameComponent.AbilityBase and < SeatCommand.Id;
-
     /// <summary>A seat the brain took: its leadership standing goes to the game's appointments.</summary>
     private void NoteStanding(MagReservation seat, SeatTake take)
     {
@@ -97,8 +95,16 @@ internal sealed partial class BotGame
                     LogVehicleMark(bot, c.TargetEntity, "mark");
                     break;
                 case "reveal" when float.IsFinite(c.X) && float.IsFinite(c.Y):
-                    // The sensor or recon UAV over a point: the clients are shown it as a person's would be (MagGameComponent.Announce).
+                    // The sensor, recon UAV, or OIC satellite sweep over a point.
                     _host.UseAbility(_game, bot.Seat, ability, BotMath.ToMag(new Vector2(c.X, c.Y), float.IsFinite(c.Z) ? c.Z : bot.Height));
+                    break;
+                case "jam":
+                case "refresh":
+                case "respawn_slow":
+                case "respawn_fast":
+                    _host.UseAbility(_game, bot.Seat, ability, float.IsFinite(c.X) && float.IsFinite(c.Y)
+                        ? BotMath.ToMag(new Vector2(c.X, c.Y), float.IsFinite(c.Z) ? c.Z : bot.Height)
+                        : default);
                     break;
                 case "strike" when float.IsFinite(c.X) && float.IsFinite(c.Y):
                 {

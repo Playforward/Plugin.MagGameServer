@@ -1,0 +1,2282 @@
+{
+ "source": "mag-level-objects.json supplyPoints (position = TranslateX/Y/Z in MAG's frame, scale = the refill box's size [guess: box edges], percent refilled every tick_s seconds [data]). The level data names no owner, so the body lets anyone use them [guess]; nearest_spawn_m is for reference. Written 2026-12-10 for the bot body's resupply.",
+ "levels": {
+  "mag_3f_sabotage_sver_final": [
+   {
+    "position": [
+     207.845,
+     28.551,
+     314.821
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 105.5
+   },
+   {
+    "position": [
+     319.422,
+     28.914,
+     239.287
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 146.1
+   },
+   {
+    "position": [
+     234.201,
+     30.913,
+     180.497
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 104.4
+   }
+  ],
+  "mag_3fsabotage_raven_final": [
+   {
+    "position": [
+     609.351,
+     63.301,
+     507.118
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 95.6
+   },
+   {
+    "position": [
+     530.828,
+     62.805,
+     428.685
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 141.9
+   },
+   {
+    "position": [
+     427.735,
+     62.481,
+     484.669
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 116.9
+   }
+  ],
+  "mag_3fsabotage_valor_final": [
+   {
+    "position": [
+     254.472,
+     54.405,
+     166.153
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 153.3
+   },
+   {
+    "position": [
+     317.614,
+     57.953,
+     295.798
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 133.0
+   },
+   {
+    "position": [
+     171.164,
+     56.834,
+     318.062
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 142.5
+   }
+  ],
+  "mag_alaska_subpen_final": [
+   {
+    "position": [
+     814.305,
+     46.706,
+     400.582
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 61.4
+   },
+   {
+    "position": [
+     697.991,
+     43.378,
+     375.436
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 47.1
+   },
+   {
+    "position": [
+     627.749,
+     36.791,
+     584.145
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 43.6
+   },
+   {
+    "position": [
+     700.53,
+     40.982,
+     500.051
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 59.7
+   },
+   {
+    "position": [
+     853.794,
+     46.68,
+     482.853
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 54.1
+   },
+   {
+    "position": [
+     329.727,
+     46.196,
+     374.16
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 25.9
+   },
+   {
+    "position": [
+     287.702,
+     55.23,
+     305.744
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 41.5
+   },
+   {
+    "position": [
+     469.473,
+     39.364,
+     451.659
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 45.1
+   },
+   {
+    "position": [
+     482.978,
+     41.727,
+     345.506
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 55.3
+   },
+   {
+    "position": [
+     385.088,
+     39.247,
+     526.718
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 32.6
+   }
+  ],
+  "mag_baku_final": [
+   {
+    "position": [
+     464.377,
+     34.029,
+     278.037
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 33.2
+   },
+   {
+    "position": [
+     375.333,
+     31.654,
+     257.217
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 45.5
+   },
+   {
+    "position": [
+     444.245,
+     28.597,
+     358.369
+    ],
+    "scale": [
+     15.999,
+     8.0,
+     15.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 51.1
+   },
+   {
+    "position": [
+     399.224,
+     28.071,
+     357.05
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 58.1
+   },
+   {
+    "position": [
+     711.359,
+     28.503,
+     573.29
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 51.8
+   },
+   {
+    "position": [
+     682.099,
+     29.704,
+     453.305
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 18.8
+   },
+   {
+    "position": [
+     563.884,
+     30.507,
+     472.438
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 75.1
+   },
+   {
+    "position": [
+     595.932,
+     34.757,
+     620.761
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 73.0
+   },
+   {
+    "position": [
+     611.494,
+     23.395,
+     522.487
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 57.2
+   },
+   {
+    "position": [
+     517.51,
+     33.254,
+     513.338
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 57.9
+   },
+   {
+    "position": [
+     373.843,
+     24.509,
+     767.333
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 67.0
+   },
+   {
+    "position": [
+     516.166,
+     25.835,
+     751.26
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 51.5
+   },
+   {
+    "position": [
+     442.748,
+     28.116,
+     581.095
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 45.4
+   },
+   {
+    "position": [
+     441.24,
+     27.6,
+     438.466
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 53.1
+   },
+   {
+    "position": [
+     168.985,
+     30.867,
+     473.782
+    ],
+    "scale": [
+     35.999,
+     12.0,
+     35.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 28.3
+   },
+   {
+    "position": [
+     164.965,
+     30.553,
+     569.372
+    ],
+    "scale": [
+     35.998,
+     11.999,
+     35.998
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 28.9
+   },
+   {
+    "position": [
+     301.88,
+     35.202,
+     438.568
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 69.7
+   },
+   {
+    "position": [
+     327.591,
+     35.221,
+     576.063
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 59.4
+   },
+   {
+    "position": [
+     373.62,
+     39.221,
+     511.248
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 51.8
+   },
+   {
+    "position": [
+     221.942,
+     34.943,
+     524.551
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 26.3
+   }
+  ],
+  "mag_canal_final": [
+   {
+    "position": [
+     520.689,
+     121.156,
+     726.681
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 29.3
+   },
+   {
+    "position": [
+     624.075,
+     117.682,
+     787.129
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 57.2
+   },
+   {
+    "position": [
+     591.091,
+     114.357,
+     350.526
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 27.5
+   },
+   {
+    "position": [
+     269.874,
+     106.725,
+     409.486
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 36.5
+   },
+   {
+    "position": [
+     523.338,
+     107.379,
+     435.683
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 52.7
+   },
+   {
+    "position": [
+     263.78,
+     106.699,
+     616.042
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 33.7
+   },
+   {
+    "position": [
+     510.693,
+     107.344,
+     589.613
+    ],
+    "scale": [
+     15.999,
+     8.708,
+     15.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 51.0
+   },
+   {
+    "position": [
+     715.643,
+     124.0,
+     583.371
+    ],
+    "scale": [
+     15.999,
+     15.999,
+     15.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 23.0
+   },
+   {
+    "position": [
+     788.336,
+     124.248,
+     623.63
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 52.4
+   },
+   {
+    "position": [
+     755.891,
+     124.04,
+     417.199
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 19.8
+   },
+   {
+    "position": [
+     421.21,
+     109.41,
+     806.043
+    ],
+    "scale": [
+     20.915,
+     9.147,
+     21.19
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 68.2
+   },
+   {
+    "position": [
+     490.273,
+     112.556,
+     318.421
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 32.5
+   },
+   {
+    "position": [
+     259.484,
+     112.085,
+     508.482
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 65.3
+   },
+   {
+    "position": [
+     460.15,
+     115.284,
+     612.137
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 19.1
+   },
+   {
+    "position": [
+     417.615,
+     112.043,
+     386.53
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 62.4
+   },
+   {
+    "position": [
+     556.034,
+     110.024,
+     651.267
+    ],
+    "scale": [
+     35.999,
+     12.0,
+     35.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 65.1
+   },
+   {
+    "position": [
+     798.146,
+     125.602,
+     397.602
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 54.9
+   },
+   {
+    "position": [
+     670.224,
+     124.266,
+     572.863
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 34.6
+   },
+   {
+    "position": [
+     739.752,
+     133.324,
+     510.255
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 49.8
+   },
+   {
+    "position": [
+     622.395,
+     115.313,
+     404.787
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 41.4
+   }
+  ],
+  "mag_cosmodrome_final": [
+   {
+    "position": [
+     233.134,
+     120.247,
+     356.694
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 112.7
+   },
+   {
+    "position": [
+     254.262,
+     113.715,
+     271.868
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 83.7
+   },
+   {
+    "position": [
+     263.763,
+     120.215,
+     132.71
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 125.2
+   },
+   {
+    "position": [
+     334.736,
+     113.63,
+     276.058
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 84.3
+   },
+   {
+    "position": [
+     200.807,
+     120.215,
+     125.77
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 131.0
+   }
+  ],
+  "mag_interdiction_raven_final": [
+   {
+    "position": [
+     74.866,
+     27.624,
+     243.067
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 130.5
+   },
+   {
+    "position": [
+     357.456,
+     27.661,
+     297.701
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 158.9
+   },
+   {
+    "position": [
+     206.097,
+     23.392,
+     278.306
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 239.8
+   },
+   {
+    "position": [
+     387.335,
+     29.4,
+     162.78
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 243.6
+   },
+   {
+    "position": [
+     61.449,
+     26.071,
+     331.161
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 211.5
+   }
+  ],
+  "mag_interdiction_sver_final": [
+   {
+    "position": [
+     141.804,
+     37.408,
+     122.472
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 238.2
+   },
+   {
+    "position": [
+     371.028,
+     37.356,
+     403.047
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 216.5
+   },
+   {
+    "position": [
+     258.734,
+     34.441,
+     278.668
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     24.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 176.1
+   },
+   {
+    "position": [
+     266.41,
+     42.864,
+     250.742
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 186.1
+   },
+   {
+    "position": [
+     184.342,
+     39.088,
+     209.615
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 208.4
+   },
+   {
+    "position": [
+     303.843,
+     34.443,
+     214.242
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 134.0
+   },
+   {
+    "position": [
+     343.372,
+     32.421,
+     327.142
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 211.5
+   },
+   {
+    "position": [
+     189.76,
+     39.089,
+     322.451
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 101.7
+   }
+  ],
+  "mag_interdiction_valor_final": [
+   {
+    "position": [
+     111.715,
+     49.501,
+     329.355
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 194.3
+   },
+   {
+    "position": [
+     403.564,
+     43.768,
+     85.551
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 190.7
+   },
+   {
+    "position": [
+     104.276,
+     57.742,
+     104.047
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 379.7
+   },
+   {
+    "position": [
+     81.475,
+     59.757,
+     250.8
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 270.6
+   },
+   {
+    "position": [
+     344.688,
+     44.186,
+     36.219
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 257.5
+   },
+   {
+    "position": [
+     257.296,
+     42.649,
+     242.021
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 191.2
+   },
+   {
+    "position": [
+     316.043,
+     29.016,
+     322.748
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 128.0
+   },
+   {
+    "position": [
+     141.287,
+     63.27,
+     43.974
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 384.3
+   },
+   {
+    "position": [
+     52.186,
+     63.473,
+     146.641
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 370.3
+   }
+  ],
+  "mag_kennicott_final": [
+   {
+    "position": [
+     223.665,
+     60.752,
+     143.912
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 116.3
+   },
+   {
+    "position": [
+     341.956,
+     64.119,
+     247.665
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 108.7
+   },
+   {
+    "position": [
+     202.824,
+     66.155,
+     242.671
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 49.6
+   },
+   {
+    "position": [
+     224.411,
+     62.656,
+     353.152
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 107.3
+   }
+  ],
+  "mag_panama_military_base_final": [
+   {
+    "position": [
+     620.475,
+     83.092,
+     623.629
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 52.8
+   },
+   {
+    "position": [
+     443.921,
+     73.679,
+     668.299
+    ],
+    "scale": [
+     36.0,
+     24.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 19.9
+   },
+   {
+    "position": [
+     538.825,
+     74.443,
+     657.508
+    ],
+    "scale": [
+     36.0,
+     24.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 85.4
+   },
+   {
+    "position": [
+     511.668,
+     76.919,
+     677.314
+    ],
+    "scale": [
+     36.0,
+     24.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 64.7
+   },
+   {
+    "position": [
+     632.377,
+     88.538,
+     361.781
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 19.4
+   },
+   {
+    "position": [
+     671.124,
+     85.011,
+     470.198
+    ],
+    "scale": [
+     16.0,
+     16.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 39.5
+   },
+   {
+    "position": [
+     714.047,
+     91.234,
+     441.887
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 88.1
+   },
+   {
+    "position": [
+     803.665,
+     93.081,
+     371.248
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 14.8
+   },
+   {
+    "position": [
+     762.101,
+     91.101,
+     310.127
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 74.3
+   }
+  ],
+  "mag_raven_sup_final": [
+   {
+    "position": [
+     259.102,
+     155.296,
+     235.617
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 116.2
+   },
+   {
+    "position": [
+     256.552,
+     158.892,
+     321.008
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 52.7
+   },
+   {
+    "position": [
+     257.988,
+     158.964,
+     160.874
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 77.5
+   }
+  ],
+  "mag_remote_comms_final": [
+   {
+    "position": [
+     174.599,
+     35.112,
+     227.93
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 123.7
+   },
+   {
+    "position": [
+     318.078,
+     28.465,
+     393.556
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 142.6
+   },
+   {
+    "position": [
+     228.248,
+     34.588,
+     316.085
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 71.4
+   },
+   {
+    "position": [
+     269.13,
+     37.586,
+     263.866
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 137.2
+   },
+   {
+    "position": [
+     324.646,
+     48.56,
+     177.957
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 108.9
+   }
+  ],
+  "mag_sver_sup_final": [
+   {
+    "position": [
+     221.544,
+     119.545,
+     176.747
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 48.3
+   },
+   {
+    "position": [
+     220.472,
+     113.758,
+     258.93
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 129.6
+   },
+   {
+    "position": [
+     223.47,
+     121.063,
+     341.499
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 50.1
+   }
+  ],
+  "mag_training_raven_final": [
+   {
+    "position": [
+     281.021,
+     156.474,
+     195.094
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 14.8
+   }
+  ],
+  "mag_training_sver_final": [
+   {
+    "position": [
+     658.379,
+     34.567,
+     512.621
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 54.6
+   }
+  ],
+  "mag_training_valor_final": [
+   {
+    "position": [
+     829.566,
+     43.709,
+     483.625
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 84.2
+   }
+  ],
+  "mag_unalaska_final": [
+   {
+    "position": [
+     570.563,
+     31.011,
+     814.775
+    ],
+    "scale": [
+     15.999,
+     8.0,
+     15.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 52.9
+   },
+   {
+    "position": [
+     389.094,
+     33.838,
+     798.983
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 78.7
+   },
+   {
+    "position": [
+     429.379,
+     36.965,
+     686.121
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 55.4
+   },
+   {
+    "position": [
+     585.991,
+     37.256,
+     692.578
+    ],
+    "scale": [
+     15.999,
+     8.0,
+     15.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 53.2
+   },
+   {
+    "position": [
+     660.229,
+     36.941,
+     436.191
+    ],
+    "scale": [
+     15.999,
+     8.0,
+     15.999
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 68.5
+   },
+   {
+    "position": [
+     583.304,
+     41.531,
+     506.416
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 61.2
+   },
+   {
+    "position": [
+     656.261,
+     37.881,
+     593.472
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 80.8
+   },
+   {
+    "position": [
+     253.741,
+     34.793,
+     574.194
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 48.0
+   },
+   {
+    "position": [
+     381.726,
+     38.678,
+     403.241
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 58.0
+   },
+   {
+    "position": [
+     424.122,
+     43.937,
+     510.011
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 70.2
+   },
+   {
+    "position": [
+     383.255,
+     36.848,
+     569.498
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 40.4
+   },
+   {
+    "position": [
+     591.35,
+     40.031,
+     189.938
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 62.5
+   },
+   {
+    "position": [
+     368.927,
+     39.605,
+     183.845
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 91.2
+   },
+   {
+    "position": [
+     515.107,
+     43.79,
+     438.813
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 59.5
+   },
+   {
+    "position": [
+     282.049,
+     34.765,
+     459.802
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 27.2
+   },
+   {
+    "position": [
+     409.28,
+     36.908,
+     451.481
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 36.5
+   },
+   {
+    "position": [
+     512.602,
+     51.636,
+     587.242
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 61.2
+   },
+   {
+    "position": [
+     800.371,
+     44.273,
+     608.884
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 59.7
+   },
+   {
+    "position": [
+     796.414,
+     43.434,
+     406.66
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 75.0
+   },
+   {
+    "position": [
+     557.194,
+     39.635,
+     356.516
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 83.8
+   },
+   {
+    "position": [
+     458.068,
+     39.604,
+     347.615
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 92.6
+   }
+  ],
+  "mag_valour_sup_final": [
+   {
+    "position": [
+     252.526,
+     319.328,
+     185.891
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 56.6
+   },
+   {
+    "position": [
+     241.057,
+     320.495,
+     332.536
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 56.2
+   },
+   {
+    "position": [
+     188.669,
+     314.522,
+     251.866
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 110.7
+   },
+   {
+    "position": [
+     318.332,
+     312.996,
+     276.209
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 97.4
+   }
+  ],
+  "mag_voz_final": [
+   {
+    "position": [
+     342.266,
+     37.499,
+     624.664
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 54.6
+   },
+   {
+    "position": [
+     387.952,
+     35.505,
+     550.99
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 13.9
+   },
+   {
+    "position": [
+     581.779,
+     38.236,
+     574.296
+    ],
+    "scale": [
+     16.0,
+     8.0,
+     16.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 52.8
+   },
+   {
+    "position": [
+     315.712,
+     35.462,
+     543.426
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 43.1
+   },
+   {
+    "position": [
+     428.812,
+     35.447,
+     521.718
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 31.2
+   },
+   {
+    "position": [
+     350.364,
+     36.223,
+     446.831
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 50.0
+   },
+   {
+    "position": [
+     580.751,
+     31.462,
+     443.241
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 68.0
+   },
+   {
+    "position": [
+     686.154,
+     30.615,
+     450.222
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 75.6
+   },
+   {
+    "position": [
+     699.39,
+     36.767,
+     568.904
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 43.9
+   },
+   {
+    "position": [
+     592.042,
+     35.778,
+     623.394
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 79.4
+   },
+   {
+    "position": [
+     707.654,
+     35.863,
+     642.551
+    ],
+    "scale": [
+     36.0,
+     12.0,
+     36.0
+    ],
+    "percent": 10.0,
+    "tick_s": 1.0,
+    "nearest_spawn_m": 63.5
+   }
+  ]
+ }
+}

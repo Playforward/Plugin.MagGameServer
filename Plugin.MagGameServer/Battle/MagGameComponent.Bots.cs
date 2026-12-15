@@ -1,8 +1,10 @@
 using System.Net;
+using BotBrain.BodyKit;
 using BotBrain.Core;
 using BotBrain.Maps;
 using Plugin.MagGameServer.Protocol;
 using Plugin.Medius.Extensions.Mag;
+using Plugin.Medius.Transport;
 
 namespace Plugin.MagGameServer.Battle;
 
@@ -22,6 +24,7 @@ public sealed partial class MagGameComponent
     /// <summary>Map packages loaded, by folder and level. Concurrent: the in-process brain looks here from its own thread (<see cref="LoadedMaps"/>).</summary>
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, GridMap?> _botMaps = new();
     private BrainServer? _brain;
+    private string? _brainRosterPath;
     private readonly BrainOptions _brainOptions = new() { Seed = (ulong)Environment.TickCount64 };
     private int _brainPort;
     private uint _botsRetryAt;
@@ -31,6 +34,8 @@ public sealed partial class MagGameComponent
     internal int BotStateBasic => data.PlayerStates.Basic;
     internal int BotStateSprint => data.PlayerStates.IdOf("Sprint");
     internal int BotStateParachuting => data.PlayerStates.IdOf("Parachuting");
+    internal int BotStateJumpfall => data.PlayerStates.IdOf("Jumpfall");
+    internal int BotStateProne => data.PlayerStates.IdOf("Prone");
     internal bool BotShowWeapons => settings.Bots.ShowWeapons;
 
     /// <summary>The game's objectives as the brain is to see them (<see cref="BotObjectives"/>).</summary>
@@ -139,16 +144,11 @@ public sealed partial class MagGameComponent
         GridMap? map = null;
         try
         {
-            string? file = Directory.Exists(folder)
-                ? Directory.GetFiles(folder, level + "-*.bbmap").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault()
-                : null;
-            if (file is null)
+            map = MapPackageResolver.LoadFromDirectory(folder, level + "-*.bbmap");
+            if (map is null)
                 Log.Warning("{Tag}: no map package for {Level} in {Folder}; games on it get no bots", Tag, level, folder);
             else
-            {
-                map = GridMap.Deserialize(File.ReadAllBytes(file));
-                Log.Information("{Tag}: map package {File} loaded for {Level}: {Width} x {Height} cells", Tag, Path.GetFileName(file), level, map.Width, map.Height);
-            }
+                Log.Information("{Tag}: map package loaded for {Level}: {Width} x {Height} cells", Tag, level, map.Width, map.Height);
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException)
         {
@@ -165,8 +165,24 @@ public sealed partial class MagGameComponent
             return (bots.BrainHost, bots.BrainPort);
         // Read again for every match, so a changed setting applies to the next one.
         _brainOptions.RecordDirectory = string.IsNullOrWhiteSpace(bots.RecordDirectory) ? null : Path.GetFullPath(bots.RecordDirectory);
+        string? rosterPath = string.IsNullOrWhiteSpace(bots.RosterPath) ? null : Path.GetFullPath(bots.RosterPath);
+        _brainOptions.RosterPath = rosterPath;
+        if (_brain is not null && !string.Equals(rosterPath, _brainRosterPath, StringComparison.Ordinal))
+        {
+            _brain.Dispose();
+            _brain = null;
+        }
         if (_brain is null)
         {
+            _brainRosterPath = rosterPath;
+            // BotBrain's live inspector (off unless a port is set): watch games with bots as they are played.
+            _brainOptions.InspectPort = bots.InspectPort > 0 ? bots.InspectPort : null;
+            _brainOptions.InspectAddress = bots.InspectAddress switch
+            {
+                null or "" => IPAddress.Loopback,
+                "any" or "*" => IPAddress.Any,
+                string text => IPAddress.TryParse(text, out IPAddress? parsed) ? parsed : IPAddress.Loopback,
+            };
             _brain = new BrainServer(new LoadedMaps(this), _brainOptions);
             _brain.Log += line => Log.Information("{Tag}: brain: {Line}", Tag, line);
             _brain.WorldClosed += world => Log.Information("{Tag}: brain: {Report}", Tag, world.Stats.Report(world.AgentCount, BotGame.TickHz));
@@ -211,13 +227,22 @@ public sealed partial class MagGameComponent
     }
 
     /// <summary>
-    /// The party roster of one of the in-process brain's worlds: slot →
-    /// party id (−1 solo) and slot → lone wolf, as seated
-    /// (<see cref="BotBrain.Core.BrainServer.PartiesFor"/>, over no wire).
-    /// Null when the brain is elsewhere (an external BrainHost) or the world
-    /// is not this process's: the body keeps today's behaviour.
+    /// The party id of one seated bot slot as reported over the wire (<c>SeatTake.PartyId</c>),
+    /// or null when solo / not seated.
     /// </summary>
-    internal BotBrain.Core.WorldParties? BotParties(int worldId) => _brain?.PartiesFor(worldId);
+    internal int? BotPartyOf(MagGame game, int slot)
+    {
+        lock (_botGames)
+            return _botGames.TryGetValue(game.Id, out BotGame? body) ? body.PartyOf(slot) : null;
+    }
+
+    internal IReadOnlyList<BotReservationParty> BotPartiesOf(MagGame game)
+    {
+        lock (_botGames)
+            return _botGames.TryGetValue(game.Id, out BotGame? body) ? body.PartiesSnapshot() : [];
+    }
+
+    internal readonly record struct BotReservationParty(int Slot, int PartyId, MagReservation Seat);
 
     /// <summary>The seat a brain slot was taken under (a bot's seat), for tests and tools; null when the slot is not seated here.</summary>
     internal MagReservation? BotSeat(MagGame game, int slot)
@@ -272,40 +297,26 @@ public sealed partial class MagGameComponent
     }
 
     /// <summary>
-    /// Seats a bot: a soldier of the team's PMC with the class's default
-    /// kits, in the first squad of its company with room, its character
-    /// created (shown to the others by <see cref="ShowBot"/>). The
-    /// <paramref name="accountId"/> the brain took the seat under carries the
-    /// persona seed (<see cref="BotIds"/>): <see cref="Persona.Generate"/> is
-    /// deterministic from the seed, and the in-process brain links the same
-    /// compiled BotBrain.Core, so the persona rebuilt here is the very one
-    /// that drives the bot. The soldier's kit, level and skills are the game's
-    /// translation of that persona (<see cref="BotPersona"/>); an id that does
-    /// not parse (not a bot, or a future format) seats the bare soldier this
-    /// used to: kit 0, level 1, no skills.
+    /// Seats a bot: its own soldier of the team's PMC (<see cref="BotSoldier"/>:
+    /// the one this server saved after its last match, or a new one), in the
+    /// first squad of its company with room, its character created (shown to
+    /// the others by <see cref="ShowBot"/>). The <paramref name="accountId"/>
+    /// the brain took the seat under names the soldier in the store; a new
+    /// soldier's level is the game's reading of the seat's wire hints
+    /// (<see cref="BotPersona"/>). What it buys and how it builds its five
+    /// loadouts is then the brain's to say (<see cref="BotLoadoutState"/>,
+    /// <see cref="ApplyBotLoadoutUpdate"/>) under MAG's rules.
     /// </summary>
-    internal MagReservation SeatBot(MagGame game, int team, string name, int number, string accountId)
+    internal IBotPersonaSource PersonaSource => WireBotPersonaSource.Instance;
+
+    internal MagReservation SeatBot(MagGame game, int team, string name, int number, string accountId, BotBrain.Protocol.SeatTake? seatTake = null)
     {
         MagSkillTable table = MagSkillTable.Embedded(version);
-        Persona? persona = BotPersona.Of(accountId);
-        MagCharacter soldier = new() { Name = name, Faction = (sbyte)game.FactionOf(team), Id = 100000 + (uint)number };
-        if (persona is { } known)
-        {
-            soldier.Level = (byte)BotPersona.LevelOf(known, table.MaxLevel);
-            (soldier.Skills, soldier.SkillPoints) = BotPersona.BuySkills(known, soldier.Level, soldier.Faction, table);
-            // The specialty the client shows (NetDataMagInfo, the scoreboard's icon) follows the skills, as the lobby works it out for people.
-            soldier.SkillSpecialty = table.SkillSpecialty(id => id < MagCharacter.SkillCount && soldier.HasSkill(id));
-            // Kits follow the persona's style: the brain already fights at
-            // style-shaped ranges (phase 1b), and the gun's real spread and
-            // refire are looked up from what is carried at the first shot
-            // (<see cref="BotGun"/>), so the index is all this needs to set.
-            soldier.LastUsedLoadout = (byte)BotPersona.KitOf(known);
-        }
-        // Gear (BotBrain WO-v2-equipment): loadouts 3 and 4 are a medic's and
-        // an engineer's (BotGear.FieldSupport); the brain picks among all five
-        // at every spawn, and the body offers only those the level allows.
-        if (DefaultKits(soldier.Faction) is { Count: > 0 } kits)
-            (soldier.Loadouts[3], soldier.Loadouts[4]) = BotGear.FieldSupport(kits, data.Items, soldier.Level);
+        int faction = game.FactionOf(team);
+        // The bot's own soldier, kept by this server like a person's (BotCharacterStore, Rule 10): saved
+        // from its last match, or a new one whose starting level the seat's skill hints (BotPersona).
+        BotProfile? profile = PersonaSource.BuildProfile(accountId, (sbyte)faction, table, seatTake);
+        MagCharacter soldier = BotSoldier(accountId, name, faction, profile, game.GameType).Character;
         MagReservation seat = new(accountId, -(1000 + number), name, game.Id, 0, DateTime.MaxValue, 0)
         {
             Game = game,
@@ -342,6 +353,12 @@ public sealed partial class MagGameComponent
     /// <summary>Takes a bot out of its game: its seat, and its character on everyone's client, as when a player leaves.</summary>
     internal void RemoveBot(MagReservation bot)
     {
+        // A bot leaving mid-game keeps what it earned, as a person leaving does (Disconnected).
+        AwardExperience(bot);
+        RecordStats(bot);
+        LeaveVehicle(bot);
+        foreach (PendingMine mine in bot.Game.RemoveMinesOf(bot))
+            HideProjectile(bot.Game, mine.Replica);
         bot.Game.Unseat(bot);
         if (!bot.CharacterCreated)
             return;
@@ -420,7 +437,7 @@ public sealed partial class MagGameComponent
             float pitch = degrees * MathF.PI / 180f;
             System.Numerics.Vector3 forward = new(dir.X * MathF.Cos(pitch), MathF.Sin(pitch), dir.Y * MathF.Cos(pitch));
             System.Numerics.Quaternion turn = RotationTo(System.Numerics.Vector3.UnitZ, forward);
-            FireGrenade thrown = new(hand, turn, default, itemSlot, 1f, 0xffffffff, owner, 0, 0);
+            FireGrenade thrown = new(hand, turn, default, itemSlot, 1f, 0xffffffff, owner, FieldUpdateHeader.ServerPeer, 0);
             System.Numerics.Vector3 lands = Grenades.Detonation(thrown, ammo, seat.Position?.Y ?? hand.Y - 1.5f);
             float error = MathF.Abs(new System.Numerics.Vector2(lands.X - hand.X, lands.Z - hand.Z).Length() - want);
             if (error < bestError - 0.05f)
@@ -441,7 +458,7 @@ public sealed partial class MagGameComponent
         if (dir.LengthSquared() < 1e-6f)
             return;
         uint owner = ((uint)types.Character << 24) | NetHit.HandleFlag | seat.CharacterIndex;
-        Throw(null, seat, new FireGrenade(hand, RotationTo(System.Numerics.Vector3.UnitZ, System.Numerics.Vector3.Normalize(dir)), default, itemSlot, 1f, 0xffffffff, owner, 0, 0));
+        Throw(null, seat, new FireGrenade(hand, RotationTo(System.Numerics.Vector3.UnitZ, System.Numerics.Vector3.Normalize(dir)), default, itemSlot, 1f, 0xffffffff, owner, FieldUpdateHeader.ServerPeer, 0));
     }
 
     /// <summary>The rotation that turns <paramref name="from"/> onto <paramref name="to"/> (both unit length).</summary>
@@ -477,10 +494,89 @@ public sealed partial class MagGameComponent
 
     internal GameData Data => data;
 
-    internal WeaponSpread BotGun(MagReservation bot)
+    internal WeaponSpread BotGun(MagReservation bot, int itemSlot = 0)
     {
-        int item = bot.Carried is { Items.Length: > 0 } carried ? carried.Items[0] : -1;
+        int item = bot.Carried is { } carried && (uint)itemSlot < (uint)carried.Items.Length ? carried.Items[itemSlot] : -1;
         return WeaponSpreadTable.For(settings.Version).Find(data.Items.Find(item)?.Name) ?? WeaponSpread.Rifle;
+    }
+
+    /// <summary>Places a Claymore or AT Mine for <paramref name="seat"/> at <paramref name="magAt"/>, sharing the server path with human placements.</summary>
+    internal PendingMine? BotPlaceMine(MagReservation seat, byte itemSlot, System.Numerics.Vector3 magAt, float brainYawRad, int maxPlaced)
+    {
+        if (!seat.Alive || seat.Incapacitated || seat.Carried is not { } carried || itemSlot >= carried.Items.Length)
+            return null;
+        int rawId = carried.Items[itemSlot];
+        if (data.Items.Find(rawId)?.Details?.Ammo is not { } ammoId || data.Ammo.FindProjectile(ammoId) is not { DetonatesOnTrigger: true } ammo)
+            return null;
+        int manifestId = BotGear.ManifestId(data.Items.Find(rawId), data.Items) ?? 0;
+        float magYaw = MathF.PI / 2f - brainYawRad;
+        System.Numerics.Quaternion orientation = System.Numerics.Quaternion.CreateFromYawPitchRoll(magYaw, 0, 0);
+        return PlaceMine(null, seat, magAt, orientation, ammo, manifestId, maxPlaced);
+    }
+
+    private PendingMine PlaceMine(ScertConnection? connection, MagReservation seat, System.Numerics.Vector3 position, System.Numerics.Quaternion orientation,
+        ProjectileAmmo ammo, int itemId, int maxPlaced, FireGrenade? thrown = null)
+    {
+        PendingMine mine = seat.Game.PlaceMine(position, orientation, ammo, seat, server.Now, itemId, maxPlaced, out PendingMine? evicted);
+        if (evicted is not null)
+            HideProjectile(seat.Game, evicted.Replica);
+        mine.Replica = ShowProjectile(seat.Game, ammo.Id, position, orientation, seat, thrown);
+        Log.Information("{Tag} {Connection}: {Account} placed {Ammo} at {At} (max {Max})",
+            Tag, connection, seat.AccountName, ammo.Id, position, maxPlaced);
+        return mine;
+    }
+
+    /// <summary>Checks armed mines/claymores against enemy vehicles and on-foot characters and detonates triggered ones.</summary>
+    internal void RunMines(MagGame game)
+    {
+        uint now = server.Now;
+        foreach (PendingMine mine in game.Mines)
+        {
+            if (unchecked((int)(now - mine.ArmedAt)) < 0)
+                continue;
+            bool vehicleOnly = string.Equals(mine.Ammo.TriggerType, "kWepTriggerTypeVehicle", StringComparison.Ordinal);
+            bool triggered = false;
+            if (vehicleOnly)
+            {
+                float radius = mine.Ammo.TriggerRadius is > 0 and var r ? r : 3f;
+                foreach (VehicleRun vehicle in VehiclesOf(game))
+                {
+                    bool hit;
+                    lock (vehicle)
+                    {
+                        if (vehicle.Destroyed || vehicle.Team == mine.Owner.Team)
+                            continue;
+                        float d = System.Numerics.Vector3.Distance(vehicle.Position.ToVector(), mine.Position);
+                        hit = d <= radius + vehicle.HitRadius * 0.5f;
+                    }
+                    if (hit)
+                    {
+                        triggered = true;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                float radius = mine.Ammo.TriggerRadius is > 0 and var r ? r : 6f;
+                float height = mine.Ammo.TriggerHeight is > 0 and var h ? h : 2f;
+                foreach (MagReservation seat in game.Seats)
+                {
+                    if (!seat.Alive || seat.Incapacitated || seat.Team == mine.Owner.Team || seat.Position is not { } pos || VehicleOf(seat) is not null)
+                        continue;
+                    float dx = pos.X - mine.Position.X, dz = pos.Z - mine.Position.Z;
+                    if (dx * dx + dz * dz <= radius * radius && MathF.Abs(pos.Y - mine.Position.Y) <= height)
+                    {
+                        triggered = true;
+                        break;
+                    }
+                }
+            }
+            if (!triggered || !game.RemoveMine(mine))
+                continue;
+            EndProjectile(game, mine.Replica, mine.Position);
+            Explode(game, mine.Position, mine.Ammo, mine.Owner);
+        }
     }
 
     /// <summary>A bot's bullet hit: the gun in its hands, or the turret weapon it fires (<paramref name="turretItem"/>, as <see cref="GunnerItem"/> for a person).</summary>

@@ -81,6 +81,32 @@ public sealed class GameScoreTests
     }
 
     [Fact]
+    public void Ending_early_takes_the_trailing_teams_last_points_and_ends_the_game_as_running_out_does()
+    {
+        GameScore score = new([1200, 1000], majorVictoryPercent: 50, endGameDelay: 2000);
+        score.Change(0, -300, ScoreChangeReasons.TimedBleed);       // 900 / 1000
+        Assert.Equal((0, 900), score.Trailing);
+        (int team, int points) = score.Trailing;
+        Assert.Equal(new PointsChange(0, 0, ScoreChangeReasons.TimedBleed), score.Change(team, -points, ScoreChangeReasons.TimedBleed));
+        Assert.True(score.Advance(5000));
+        Assert.Equal(new GameEnd(1, true, 5000, 7000), score.End);
+        Assert.Equal(GameStateObject.PhaseEndOfGameCountdown, score.Phase);
+        Assert.True(score.Advance(7000));
+        Assert.Equal(GameStateObject.PhasePostGame, score.Phase);
+    }
+
+    [Fact]
+    public void Ending_early_counts_from_the_first_person_in_not_from_bots()
+    {
+        MagReservation Seat(bool bot, uint? entered) => new("k", 1, "a", 1, 0, DateTime.MaxValue, 0) { Game = null!, IsBot = bot, EnteredAt = entered };
+        Assert.False(EarlyEnd.Due([Seat(true, 0)], 60, 100_000));                       // a bot in for 100 s
+        Assert.False(EarlyEnd.Due([Seat(false, null)], 60, 100_000));                   // a person still loading
+        Assert.False(EarlyEnd.Due([Seat(false, 50_000)], 60, 109_999));
+        Assert.True(EarlyEnd.Due([Seat(false, 50_000), Seat(false, null)], 60, 110_000));
+        Assert.True(EarlyEnd.Due([Seat(false, uint.MaxValue - 1000)], 60, 59_000));     // across the clock's wrap
+    }
+
+    [Fact]
     public void Score_change_is_the_team_in_the_builds_team_bits_the_total_and_the_reason()
     {
         MagMessageIds ids212 = MagClientVersion.Patch212.Messages, ids100 = MagClientVersion.Retail.Messages;

@@ -62,7 +62,8 @@ public sealed partial class MagGameComponent
             return;
         Blast(game, new System.Numerics.Vector3(at[0], at[1], at[2]),
             distance => Grenades.Falloff(blast.FullRadius, blast.HalfRadius, distance) * blast.Damage,
-            distance => Grenades.Falloff(blast.FullRadius, blast.HalfRadius, distance) * blast.Damage, run.Info.ToString() ?? "objective", by);
+            distance => Grenades.Falloff(blast.FullRadius, blast.HalfRadius, distance) * blast.Damage, run.Info.ToString() ?? "objective", by,
+            fromObjective: true);
     }
 
     /// <summary>A repaired objective brings back what stood on its spawn point, as a repaired bunker.</summary>
@@ -126,6 +127,25 @@ public sealed partial class MagGameComponent
         ChangePoints(game, owner, points, ScoreChangeReasons.PrimaryObjective);
     }
 
+    /// <summary>
+    /// The test knob <see cref="Plugin.Medius.Extensions.Mag.MagMatchmakingSettings.EndGameAfterSeconds"/>:
+    /// once the first person has been in the game that long, the team with
+    /// the fewest points loses the rest (one NetMessageScoreChange, reason
+    /// TimedBleed), and <see cref="AdvanceGame"/> ends the game as it ends any
+    /// other, so the clients see the score change, the end-of-game countdown
+    /// and the post game a real match end sends.
+    /// </summary>
+    private void EndEarlyIfDue(MagGame game, uint now)
+    {
+        if (settings.Matchmaking.EndGameAfterSeconds is var seconds and > 0 && game.Score.End is null
+            && EarlyEnd.Due(game.Seats, seconds, now) && game.Score.Trailing is var (team, points) && points > 0)
+        {
+            Log.Information("{Tag}: game {Game} on {Level}: ending it early (EndGameAfterSeconds {Seconds}): team {Team} loses its last {Points} points",
+                Tag, game.Id, game.Level, seconds, team, points);
+            ChangePoints(game, team, -points, ScoreChangeReasons.TimedBleed);
+        }
+    }
+
     /// <summary>Moves a team's points and tells everyone (NetMessageScoreChange); a team running out ends the game.</summary>
     private void ChangePoints(MagGame game, int team, int delta, byte reason)
     {
@@ -184,8 +204,12 @@ public sealed partial class MagGameComponent
                 Tag, game.Id, game.Level, score.Phase, end.Winner, end.MajorVictory ? "major victory" : "minor victory", string.Join("/", score.Points));
         SendGameStateToAll(game);
         if (score.Phase == GameStateObject.PhaseEndOfGameCountdown)
+        {
+            if (score.End is { } ended)
+                BotsOf(game)?.OnGameEnd(ended.Winner, game.TeamCount);
             foreach (MagReservation seat in game.Seats)
                 SendEndOfGame(seat);
+        }
         else if (score.Phase == GameStateObject.PhasePostGame)
         {
             // the bonuses are the contracts held when the game ended, before this win moves them
@@ -567,6 +591,7 @@ public sealed partial class MagGameComponent
                 ScriptingFor(game).RunDue(now);
                 foreach (PointsChange change in game.Score.RunBleed(now))
                     TellScore(game, change);
+                EndEarlyIfDue(game, now);
                 AdvanceGame(game);
             }
         }

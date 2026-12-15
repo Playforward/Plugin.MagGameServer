@@ -213,14 +213,11 @@ public sealed class BotTests(GameServerFixture fixture)
             // (PartyStartChance 0.18, an opener needs a joiner among the
             // team's next seats), and two teams of three make it about two
             // runs in three over the test's two cases.
-            int? worldId = fixture.Component!.BotWorldId(match);
-            Assert.NotNull(worldId);
-            Assert.Null(fixture.Component.BotParties(999_999));    // a world this brain never opened
-            BotBrain.Core.WorldParties parties = fixture.Component.BotParties(worldId.Value)
-                ?? throw new InvalidOperationException("the in-process brain has no party roster for the world it opened");
-            foreach (var party in parties.PartyOf.Where(kv => kv.Value >= 0).GroupBy(kv => kv.Value))
+            // Parties (BotBrain phase 4a): carried over the wire on SeatTake.PartyId.
+            IReadOnlyList<MagGameComponent.BotReservationParty> parties = fixture.Component!.BotPartiesOf(match);
+            foreach (var party in parties.GroupBy(p => p.PartyId))
             {
-                List<MagReservation> members = [.. party.Select(kv => fixture.Component.BotSeat(match, kv.Key)).OfType<MagReservation>()];
+                List<MagReservation> members = [.. party.Select(p => p.Seat)];
                 if (members.Count < 2)
                     continue;
                 HashSet<int> teams = [.. members.Select(m => m.Team)];
@@ -270,30 +267,21 @@ public sealed class BotTests(GameServerFixture fixture)
             Assert.All(seated, b => Assert.InRange(b.Position!.Value.Y, 122.5f, 124.5f));
             Assert.True(moved.IsSubsetOf(botCharacters), "an update moved a character that is not a bot");
 
-            // Kit, level and skills follow the persona the brain built for the
-            // slot, which the seat's account id carries (the persona seed):
-            // overwatch carries a marksman's primary, anchor a machine-gun,
-            // the rest a rifle. The lobby's level spread is asserted over
-            // Persona.Generate seeds in BotPersonaTests — five clock-seeded
-            // bots are too few to bet a spread bound on — so here only the
-            // range.
-            // Since WO-v2-equipment the brain picks the kit at every spawn
-            // (the loadout CHOICE, weighted by style: GearTests in the brain):
-            // a bot carries the kit it picked, or before the brain's answer
-            // arrives the kit its style gives (BotPersona.KitOf).
+            // Since the custom-loadouts work order (2026-12-11) a bot's five loadouts are its own soldier's,
+            // built by the brain and kept only when MAG's judge accepts them (MagLoadoutValidator); the brain
+            // picks one at every spawn. A bot carries one of its own legal loadouts, with a gun.
             Items items = GameData.For(fixture.Settings!.Version).Items;
             int maxLevel = MagSkillTable.Embedded(fixture.Settings!.Version).MaxLevel;
+            MagLoadoutValidator judge = new(GameData.For(fixture.Settings.Version), MagSkillTable.Embedded(fixture.Settings.Version));
+            // Each bot's soldier was told to the brain and its answer applied (the face it picked marks it).
+            await Until(() => seated.All(b => fixture.Component!.BotCharacters.Find(b.AccessKey, b.Character!.Faction, fixture.Settings.Version.Protocol)?.ProfilePicked == true) ? fixture : null,
+                "every bot's loadout answer applied");
             foreach (MagReservation bot in seated)
             {
-                Persona persona = BotPersona.Of(bot.AccessKey)!;
-                Assert.Contains(items.CategoryOf(bot.Carried!.Items[0]), new[] { "SniperRifle", "MachineGun", "AssaultRifle" });
-                if (bot.SelectedLoadout is null)
-                    Assert.Equal(persona.Style switch
-                    {
-                        "overwatch" => "SniperRifle",
-                        "anchor" => "MachineGun",
-                        _ => "AssaultRifle",
-                    }, items.CategoryOf(bot.Carried!.Items[0]));
+                Assert.Contains(items.CategoryOf(bot.Carried!.Items[0]), new[] { "SniperRifle", "MachineGun", "AssaultRifle", "SubMachineGun", "Shotgun" });
+                IReadOnlyList<ushort[]> kits = GameData.For(fixture.Settings.Version).CharacterClasses.Find(bot.Character.Faction, GameData.For(fixture.Settings.Version).CharacterClasses.Mag)!.DefaultLoadouts;
+                foreach (MagLoadout own in bot.Character.Loadouts)
+                    Assert.Empty(judge.Validate(own, bot.Character, kits));
                 Assert.InRange(bot.Character!.Level, 1, maxLevel);
             }
 
@@ -407,6 +395,92 @@ public sealed class BotTests(GameServerFixture fixture)
         // (World.Parties.DrawParty; readers take the last block per slot).
         Assert.InRange(blocks[1], 6, 9);
         Assert.True(blocks[3] > 300, $"only {blocks[3]} frames recorded");
+    }
+
+    [Fact]
+    public async Task Bots_play_as_the_soldiers_this_server_saved_for_them()
+    {
+        string maps = Directory.CreateTempSubdirectory("mag-bot-roster-maps").FullName;
+        string dbDir = Directory.CreateTempSubdirectory("mag-bot-roster-db").FullName;
+        string dbPath = Path.Combine(dbDir, "roster.db");
+        new DirectoryMapStore(maps).Save(FlatMap());
+
+        // The roster (the brain's) only names the regulars; their soldiers are the game server's, saved
+        // from earlier matches (Rule 10): level 20 with what they bought, in whichever PMC they are seated.
+        MagSkillTable table = MagSkillTable.Embedded(fixture.Settings!.Version);
+        MagRules rules = new(fixture.Settings, table);
+        HashSet<string> regulars = new(StringComparer.Ordinal);
+        using (RosterStore store = new(dbPath, poolSize: 32, seed: 2010))
+            foreach (RosterEntry p in store.AllPersonas())
+            {
+                regulars.Add(p.AccountId);
+                for (int faction = 0; faction < 3; faction++)
+                    fixture.Component!.BotCharacters.GetOrCreate(p.AccountId, faction, fixture.Settings.Version.Protocol, () =>
+                    {
+                        MagCharacter soldier = new() { Name = p.Name, Faction = (sbyte)faction };
+                        soldier.GrantStartingSkills(rules);
+                        soldier.RaiseToLevel(20, rules);
+                        soldier.CareerStats["GameType64"] = new Dictionary<string, long> { ["EnemiesKilled"] = 400 };
+                        return new BotCharacterRecord { Character = soldier, ProfilePicked = true, Matches = 7 };
+                    }, out _);
+            }
+
+        MagBotSettings bots = fixture.Settings!.Bots;
+        bots.MapDirectory = maps;
+        bots.RecordDirectory = "";
+        bots.RosterPath = dbPath;
+        bots.FillPerTeam = 3;
+        bots.Enabled = true;
+        try
+        {
+            await using MediusTestClient lobby = new(113);
+            await LoginAsync(lobby, fixture.MapsPort, "MagRosterFriend", 99UL);
+            SendPlugin(lobby, w =>
+            {
+                w.WriteU16(Ids.JoinGameRequest);
+                new MapsEnvelope { TransId = 19 }.Write(w);
+                new MagJoinGameRequest(1, MagClientVersion.Retail.GameTypes.IdOf(MagGameTypes.Suppression)!.Value, 0, 0, 0).Write(w);
+            });
+            ZipperBitReader join = await ExpectPluginAsync(lobby, Ids.JoinGameResponse);
+            MapsEnvelope.Read(join);
+            Assert.Equal(0, join.ReadU8());
+            uint gameId = join.ReadU32();
+            join.ReadU16(); join.ReadU16(); ReadFixed(join, 16); join.ReadU16(); join.ReadU32();
+            string accessKey = ReadFixed(join, 17);
+
+            await using MediusTestClient game = new(113);
+            await game.ConnectAsync(fixture.MagGamePort);
+            await game.HandshakeAsync(LobbyFlowFixture.MagAppId, accessToken: accessKey, worldId: gameId);
+            await ExpectPluginAsync(game, Ids.PluginId);
+            await ExpectPluginAsync(game, Ids.ProtocolInfo);
+            SendPlugin(game, w => { w.WriteU16(Ids.ClientClaimReservation); for (int i = 0; i < 48; i++) w.WriteU8(0); });
+            ClientGameInfo.Read(await ExpectPluginAsync(game, Ids.ClientGameInfo));
+            SendPlugin(game, w => { w.WriteU16(Ids.ClientReady); w.WriteBool(true); });
+            SendPlugin(game, w => { w.WriteU16(Ids.ClientEnterGame); });
+            SendPlugin(game, w => { w.WriteU16(Ids.ConfirmRespawn); });
+
+            MagGame match = await Until(() => fixture.Server!.Games.FirstOrDefault(g => g.Id == gameId), "the roster game");
+            List<MagReservation> seated = await Until(() => match.Seats.Where(s => s.IsBot).ToList() is { Count: 5 } five ? five : null, "five bots seated from roster");
+
+            foreach (MagReservation bot in seated)
+            {
+                Assert.Contains(bot.AccessKey, regulars);
+                BotCharacterRecord? saved = fixture.Component!.BotCharacters.Find(bot.AccessKey, bot.Character!.Faction, fixture.Settings.Version.Protocol);
+                Assert.NotNull(saved);
+                Assert.Same(saved!.Character, bot.Character);  // the very soldier the server keeps, not a copy
+                Assert.True(bot.Character.Level >= 20, $"a saved level-20 soldier came back at {bot.Character.Level}");
+                Assert.Equal(400, bot.Character.CareerStats["GameType64"]["EnemiesKilled"]);
+                Assert.True(bot.Character.Skills.Any(word => word != 0), "the saved soldier keeps its skills");
+            }
+        }
+        finally
+        {
+            bots.Enabled = false;
+            bots.RosterPath = "";
+            await Until(() => fixture.Server!.Games.All(g => !g.Seats.Any(s => s.IsBot)) ? fixture : null, "roster test bots to leave");
+            try { Directory.Delete(maps, recursive: true); } catch { }
+            try { Directory.Delete(dbDir, recursive: true); } catch { }
+        }
     }
 
     /// <summary>The one recording in a folder, unpacked, once the brain has finished writing it.</summary>
@@ -557,12 +631,16 @@ public sealed class BotPersonaTests
             if (!kits.TryAdd(persona.Style, kit))
                 Assert.Equal(kits[persona.Style], kit); // the same style always carries the same kit
         }
-        Assert.Equal(1, kits["overwatch"]);  // the marksman's kit
-        Assert.Equal(2, kits["anchor"]);     // the machine-gunner's
-        Assert.Equal(0, kits["all-rounder"]);
-        Assert.Equal(0, kits["slayer"]);
-        Assert.Equal(0, kits["objective"]);
-        Assert.Equal(0, kits["wanderer"]);
+        Assert.Equal(1, kits["camper"]);     // the marksman's kit
+        Assert.Equal(2, kits["menace"]);     // the machine-gunner's
+        Assert.Equal(2, kits["gearhead"]);   // the machine-gunner's
+        Assert.Equal(0, kits["rusher"]);
+        Assert.Equal(0, kits["duelist"]);
+        Assert.Equal(0, kits["flanker"]);
+        Assert.Equal(0, kits["medic"]);
+        Assert.Equal(0, kits["breacher"]);
+        Assert.Equal(0, kits["casual"]);
+        Assert.Equal(0, kits["wildcard"]);
     }
 
     [Fact]

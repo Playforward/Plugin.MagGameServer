@@ -379,6 +379,8 @@ public sealed partial class MagGameComponent : MediusComponent
         Reply(connection, squadUpdate);
         Reply(connection, characterUpdate);
         Reply(connection, ownerUpdate);
+        if (ClientSwitches.AllSquadsAtClaim)
+            SendAllSquadsAtClaim(connection, seat); // the others too, before any platoon (MagGameComponent.Leaders.cs)
         AcceptSpawnPoint(connection, seat);   // the preview starts on the squad's point, not point 0
         ShowEachOther(seat);
         SendUnits(seat.Game, seat);           // who leads each platoon and the company (MagGameComponent.Leaders.cs)
@@ -546,6 +548,11 @@ public sealed partial class MagGameComponent : MediusComponent
             }
             if ((o.Item11 is not null || o.Item12 is not null) && (o.Item11 ?? seat.HeldItems.A, o.Item12 ?? seat.HeldItems.B) is var held && held != seat.HeldItems)
             {
+                // Detect human fire when primary/held NetInventoryItem ammo count drops without reloading.
+                if (o.Item11 is { } cur11 && seat.HeldItems.A is { } prev11
+                    && cur11.Unknown0 == prev11.Unknown0 && cur11.Unknown1 == prev11.Unknown1
+                    && !cur11.Unknown4 && cur11.Unknown3 < prev11.Unknown3)
+                    seat.LastFiredAt = server.Now;
                 // What the client says it holds: the fields that, relayed, crashed the other client (see Relay).
                 Log.Information("{Tag} {Connection}: {Account}'s held items: {A} / {B} (carried {Carried})",
                     Tag, connection, seat.AccountName, held.Item1, held.Item2,
@@ -631,6 +638,7 @@ public sealed partial class MagGameComponent : MediusComponent
         if (victim is not { Alive: true } || (victim.Connection is null && !victim.IsBot))
             return;
         ScertConnection? victimConnection = victim.Connection;
+        shooter.LastFiredAt = server.Now;
         BotsOf(shooter.Game)?.OnHumanShot(shooter);
         int item = GunnerItem(shooter, hit.Unknown14)
             ?? (shooter.Carried is { } carried && hit.Unknown14 < carried.Items.Length ? carried.Items[hit.Unknown14] : -1);
@@ -670,20 +678,24 @@ public sealed partial class MagGameComponent : MediusComponent
         string? ammoId = data.Items.Find(item)?.Details?.Ammo;
         if (ammoId is null || data.Ammo.FindProjectile(ammoId) is not { } ammo)
         {
+            // Its console's own projectile (if it made one) keeps pool thrown.Pool until the match ends: nothing here knows when to remove it.
             Log.Warning("{Tag} {Connection}: {Account} threw from slot {Slot} (item {Item}), which has no projectile ammo; ignored: {Throw}",
                 Tag, connection, seat.AccountName, thrown.Slot, item, thrown);
             return;
         }
+        // A person's console made its own projectile in the pool it names; it gets its own copy (MagGameComponent.Projectiles.cs).
+        FireGrenade? own = connection is null ? null : thrown;
         if (ammo.DetonatesOnTrigger)
         {
-            // A charge or mine waits for its owner; flown as a grenade with no fuse it went off in their hand.
-            Log.Information("{Tag} {Connection}: {Account} placed {Ammo}; triggered explosives aren't simulated yet", Tag, connection, seat.AccountName, ammo.Id);
+            int itemId = BotGear.ManifestId(data.Items.Find(item), data.Items) ?? 0;
+            int maxPlaced = itemId == BotGear.Claymore ? 2 : itemId == BotGear.AntiTankMine ? 3 : 2; // [guess] matches BotGear.Manifest
+            PlaceMine(connection, seat, thrown.Position, thrown.Orientation, ammo, itemId, maxPlaced, own);
             return;
         }
         if (ammo.DetonatesOnImpact)
         {
             PendingRocket rocket = Grenades.Launch(thrown, ammo, seat, server.Now, RocketFloor(seat.Game, seat));
-            rocket.Replica = ShowProjectile(seat.Game, ammo.Id, thrown.Position, thrown.Orientation, seat);
+            rocket.Replica = ShowProjectile(seat.Game, ammo.Id, thrown.Position, thrown.Orientation, seat, own);
             seat.Game.Fire(rocket);
             Log.Information("{Tag} {Connection}: {Account} fired {Ammo} from {From} along {Aim} (range {Range:0} m)",
                 Tag, connection, seat.AccountName, ammo.Id, thrown.Position, Grenades.AimOf(thrown), rocket.Range);
@@ -695,7 +707,7 @@ public sealed partial class MagGameComponent : MediusComponent
         seat.Game.Throw(new PendingGrenade(explodesAt, at, ammo, seat)
         {
             Thrown = thrown, Ground = ground, ThrownAt = server.Now,
-            Replica = ShowProjectile(seat.Game, ammo.Id, thrown.Position, thrown.Orientation, seat),
+            Replica = ShowProjectile(seat.Game, ammo.Id, thrown.Position, thrown.Orientation, seat, own),
         });
         Log.Information("{Tag} {Connection}: {Account} threw {Ammo} from {From} (strength {Strength:0.00}); it explodes at {At} in {Fuse} s",
             Tag, connection, seat.AccountName, ammo.Id, thrown.Position, thrown.Strength, at, ammo.DetonationTimer);
@@ -715,6 +727,7 @@ public sealed partial class MagGameComponent : MediusComponent
                 }
                 MoveProjectiles(game);
                 RunRockets(game);
+                RunMines(game);
                 RunVehicleRespawns(game);
             }
             _later.RunDue(server.Now);
@@ -811,6 +824,7 @@ public sealed partial class MagGameComponent : MediusComponent
             if (seat.Connection is { } connection && seat.CharacterCreated)
                 Reply(connection, message);
         ChargeDeath(victim);
+        BotsOf(victim.Game)?.OnDeath(victim, killer);
     }
 
     /// <summary>
@@ -1263,6 +1277,8 @@ public sealed partial class MagGameComponent : MediusComponent
         seat.Position = position.ToVector();
         seat.Pitch = spawn.Pitch;
         seat.Yaw = spawn.Yaw;
+        seat.LastState = null;
+        seat.LastFiredAt = null;
         seat.SpawnCount++;
         Log.Information("{Tag} {Connection}: respawning {Account} (character {Character}) at spawn point {Point} of {Level}, {Position}, health {Health}{Drop}",
             Tag, connection, seat.AccountName, seat.CharacterIndex, seat.SpawnPoint, seat.Level, position, health, spawnPoint.IsParachuteDrop ? ", parachuting (drop zone)" : "");
@@ -1356,6 +1372,8 @@ public sealed partial class MagGameComponent : MediusComponent
             AwardExperience(reservation);
             RecordStats(reservation);
             LeaveVehicle(reservation);
+            foreach (PendingMine mine in reservation.Game.RemoveMinesOf(reservation))
+                HideProjectile(reservation.Game, mine.Replica);
             reservation.Game.Unseat(reservation);
             reservation.Connection = null;
             if (reservation.CharacterCreated)
@@ -1384,7 +1402,10 @@ public sealed partial class MagGameComponent : MediusComponent
         uint award = earned - seat.ExperienceAwarded;
         seat.ExperienceAwarded = earned;
         Log.Information("{Tag}: {Account} gets {Experience} battle experience", Tag, seat.AccountName, award);
-        awardExperience?.Invoke(seat.AccountId, award, seat.Lobby);
+        if (seat.IsBot)
+            AwardBotExperience(seat, award); // a bot's soldier is this server's to keep (MagGameComponent.BotSoldiers.cs)
+        else
+            awardExperience?.Invoke(seat.AccountId, award, seat.Lobby);
     }
 
     /// <summary>
@@ -1419,8 +1440,12 @@ public sealed partial class MagGameComponent : MediusComponent
         if (seat.StatsRecorded || !seat.CharacterCreated)
             return;
         seat.StatsRecorded = true;
-        recordGame?.Invoke(new MagGameRecord(seat.AccountId, seat.Game.GameType, seat.Result?.ToString(), MatchStats(seat),
-            seat.Ribbons, data.Awards.CashFor(seat.Ribbons ?? [])));
+        MagGameRecord record = new(seat.AccountId, seat.Game.GameType, seat.Result?.ToString(), MatchStats(seat),
+            seat.Ribbons, data.Awards.CashFor(seat.Ribbons ?? []));
+        if (seat.IsBot)
+            RecordBotGame(seat, record);
+        else
+            recordGame?.Invoke(record);
     }
 
     private void Reply(ScertConnection connection, byte[] stream) =>

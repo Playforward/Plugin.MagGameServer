@@ -745,4 +745,31 @@ public sealed class VehicleTests
         Assert.Equal(12, bunker.SeatOf(1));
         Assert.True(bunker.Leave(1));
     }
+
+    [Fact]
+    public void Shooting_a_bunker_knocks_out_its_turret_without_killing_passengers_or_closing_spawn()
+    {
+        VehicleRun bunker = Armed("DefensiveEmplacement");
+        float max = bunker.Model.Data.MaxHitpoints!.Value;
+        Assert.Null(bunker.Mount(1, 0, 0));   // gunner
+        Assert.Null(bunker.Mount(2, 0, 12));  // passenger spawning inside
+
+        Assert.True(bunker.HurtTurret(max + 10));
+        Assert.True(bunker.TurretDestroyed);
+        Assert.False(bunker.Destroyed);
+        Assert.Equal(0, bunker.Health);
+        Assert.Equal([1], bunker.GunnerOccupants);
+
+        // Passenger spawning still works while the roof turret cannot be manned until repaired.
+        Assert.True(bunker.Leave(1));
+        Assert.Equal(11, bunker.LastFreeSeat());
+        Assert.Equal("the turret is destroyed", bunker.Mount(3, 0, 0));
+
+        float partial = bunker.Repair(50, max);
+        Assert.Equal(50, partial);
+        Assert.True(bunker.TurretDestroyed);
+        bunker.Repair(max, max);
+        Assert.False(bunker.TurretDestroyed);
+        Assert.Null(bunker.Mount(3, 0, 0));
+    }
 }

@@ -244,7 +244,10 @@ public sealed class CombatTests
         Assert.Equal(4, thrown.Slot);
         Assert.Equal(1f, thrown.Strength, 0.001f);
         Assert.Equal(0x03800000u, thrown.Owner);
-        Assert.Equal(0, thrown.Sequence);
+        Assert.Equal(0, thrown.CharacterIndex);
+        Assert.Equal(0, thrown.OwnerPeer);                              // the console was client 0 and made its own grenade
+        Assert.True(thrown.ConsoleOwned);
+        Assert.Equal(0, thrown.Pool);                                    // the first pool free at character 0
     }
 
     /// <summary>The client's own character update: position only (live, seqno 752).</summary>

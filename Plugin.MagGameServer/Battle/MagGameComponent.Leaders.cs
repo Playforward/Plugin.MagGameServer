@@ -65,11 +65,15 @@ public sealed partial class MagGameComponent
         /// <summary>Per viewer: the squad, platoon and company objects created on its client (type &lt;&lt; 16 | index).</summary>
         public readonly ConditionalWeakTable<MagReservation, HashSet<int>> Created = new();
         /// <summary>
-        /// Per viewer: squads created on its client after their platoon was. The
-        /// client gives a squad's strike callout its platoon only when the
-        /// platoon's entity is created (0x762c8 → 0x7582c → 0x79854), so these
-        /// have none, and announcing their abilities to that client crashes it
-        /// (0x45610) [C]. See <see cref="ClientSwitches.SquadsCreatedOnce"/>.
+        /// Per viewer: squads created on its client after their platoon object
+        /// was. The client gives a squad's strike callout its platoon only in
+        /// MagClientPlatoon::LevelLoaded (0x762c8 → 0x7582c → 0x79854), for the
+        /// squads that exist then; the platoon entity is a level object, and
+        /// when that runs relative to the platoon object is not settled, so
+        /// these are not announced to (0x45610 would crash) [C: the path].
+        /// With <see cref="ClientSwitches.AllSquadsAtClaim"/> every squad goes
+        /// before every platoon, so none is late. See
+        /// <see cref="ClientSwitches.SquadsCreatedOnce"/>.
         /// </summary>
         public readonly ConditionalWeakTable<MagReservation, HashSet<ushort>> LateSquads = new();
         /// <summary>Each squad's and platoon's activeTypesMask as last sent (bit type − 1), and the abilities running, to clear when over.</summary>
@@ -77,6 +81,11 @@ public sealed partial class MagGameComponent
         public readonly List<(uint EndsAt, bool Platoon, ushort Unit, int Type)> Running = [];
         /// <summary>The inherited leadership level last sent per seat (character field 20).</summary>
         public readonly Dictionary<MagReservation, byte> Aura = new(ReferenceEqualityComparer.Instance);
+        /// <summary>OIC strategic effects per team (server ms): active expiry for enemy jamming, defender blockade (+10 s wave) and rapid redeploy (-10 s wave), plus last applied wave delta.</summary>
+        public readonly uint[] JammedUntil = new uint[MagGame.MaxTeams];
+        public readonly uint[] BlockadeUntil = new uint[MagGame.MaxTeams];
+        public readonly uint[] RapidRedeployUntil = new uint[MagGame.MaxTeams];
+        public readonly int[] WaveDelta = new int[MagGame.MaxTeams];
     }
 
     private sealed class SeatAbilityComparer : IEqualityComparer<(MagReservation, int)>
@@ -178,6 +187,10 @@ public sealed partial class MagGameComponent
                     if (newcomer is not null || changedSince)
                         units.Add((type, index, leader));
                 }
+                if (newcomer is not null && ClientSwitches.AllSquadsAtClaim) // the units nobody is in yet, so none is created later
+                    foreach (ushort index in UnitIndexes(game.TeamCount, types.SquadsPerCompany, type == platoonType ? types.SquadsPerPlatoon : types.SquadsPerCompany))
+                        if (!now.ContainsKey(index))
+                            units.Add((type, index, sent.GetValueOrDefault(index, UnitObject.NoLeader)));
             }
             if (newcomer is not null && !ClientSwitches.SquadsCreatedOnce)
                 leaders.Created.AddOrUpdate(newcomer, []); // with the switch, ForgetCreated did this before the newcomer's squads went
@@ -227,6 +240,21 @@ public sealed partial class MagGameComponent
                 {
                     List<MagReservation> candidates = [.. mine.Where(s => leaders.Rank.GetValueOrDefault(s) == Ranks.PlatoonLeader
                         && LeadershipPointsOf(leaders, s) >= CommanderPoints)];
+                    if (candidates.Count == 0)
+                    {
+                        MagReservation? best = mine
+                            .Where(s => leaders.Rank.GetValueOrDefault(s) == Ranks.PlatoonLeader)
+                            .OrderByDescending(s => LeadershipPointsOf(leaders, s))
+                            .ThenByDescending(s => leaders.Standing.GetValueOrDefault(s, 0.4f))
+                            .FirstOrDefault()
+                            ?? mine
+                            .Where(s => leaders.Rank.GetValueOrDefault(s) == Ranks.SquadLeader && LevelOf(s) >= LeaderLevel)
+                            .OrderByDescending(s => LeadershipPointsOf(leaders, s))
+                            .ThenByDescending(s => leaders.Standing.GetValueOrDefault(s, 0.4f))
+                            .FirstOrDefault();
+                        if (best is not null)
+                            candidates = [best];
+                    }
                     if (candidates.Count > 0)
                         leaders.Rank[Pick(leaders, candidates)] = Ranks.Commander;
                 }
@@ -339,6 +367,39 @@ public sealed partial class MagGameComponent
         squad.Create = !ClientSwitches.SquadsCreatedOnce || NoteSquadCreated(viewer, squad.Index);
         return BuildUpdate(viewer, new FieldUpdateBuilder(types).Object(types.Squad, squad.Index, squad.Write));
     }
+
+    /// <summary>
+    /// With <see cref="ClientSwitches.AllSquadsAtClaim"/>: creates every squad
+    /// of the game other than the player's own (sent just before) on the
+    /// claiming client, each in an update of its own, before
+    /// <see cref="SendUnits"/> creates the platoons.
+    /// </summary>
+    private void SendAllSquadsAtClaim(ScertConnection connection, MagReservation seat)
+    {
+        int created = 0;
+        foreach (ushort squad in ClaimSquads(seat.Game.TeamCount, types.SquadsPerCompany, seat.SquadIndex).Skip(1))
+        {
+            SquadObject squadObject = SquadOf(seat.Game, squad);
+            byte[] update = SquadUpdateFor(seat, squadObject);
+            if (squadObject.Create)
+                created++;
+            Reply(connection, update);
+        }
+        Log.Information("{Tag} {Connection}: created {Count} other squads on {Account}'s client at its claim", Tag, connection, created, seat.AccountName);
+    }
+
+    /// <summary>Every squad index of a game with <paramref name="teams"/> sides, <paramref name="own"/> first (<see cref="ClientSwitches.AllSquadsAtClaim"/>).</summary>
+    internal static IEnumerable<ushort> ClaimSquads(int teams, int squadsPerCompany, ushort own)
+    {
+        yield return own;
+        for (int squad = 0; squad < teams * squadsPerCompany; squad++)
+            if (squad != own)
+                yield return (ushort)squad;
+    }
+
+    /// <summary>Every platoon (or company) index of a game with <paramref name="teams"/> sides, <paramref name="squadsPerUnit"/> squads to a unit.</summary>
+    internal static IEnumerable<ushort> UnitIndexes(int teams, int squadsPerCompany, int squadsPerUnit) =>
+        Enumerable.Range(0, teams * squadsPerCompany / Math.Max(1, squadsPerUnit)).Select(i => (ushort)i);
 
     private int SquadKey(ushort squad) => types.Squad << 16 | squad;
 
@@ -456,6 +517,7 @@ public sealed partial class MagGameComponent
                 return true;
             leaders.Tag[issuer.SquadIndex] = handle;
         }
+        Log.Information("{Tag} game {Game}: {Leader} tagged squad {Squad} -> {Handle:X8}", Tag, game.Id, issuer.AccountName, issuer.SquadIndex, handle);
         SendSquadToAll(game, issuer.SquadIndex);
         BotsOf(game)?.OnSquadOrder(issuer, issuer.SquadIndex, handle);
         return true;
@@ -474,6 +536,7 @@ public sealed partial class MagGameComponent
                 return true;
             leaders.Frago[squad] = handle;
         }
+        Log.Information("{Tag} game {Game}: PL {Leader} FRAGO squad {Squad} -> {Handle:X8}", Tag, game.Id, issuer.AccountName, squad, handle);
         SendSquadToAll(game, squad);
         BotsOf(game)?.OnSquadOrder(issuer, squad, handle);
         return true;
@@ -488,7 +551,7 @@ public sealed partial class MagGameComponent
     /// squad's or platoon's ability data (type − 1).
     /// </summary>
     internal sealed record LeaderAbility(int Id, string Effect, string Target, int Rank, float CooldownS, float DelayS, float DurationS,
-        float RadiusM, float Damage, string Label, int Type = 0)
+        float RadiusM, float Damage, string Label, int Type = 0, bool Strategic = false)
     {
         public AbilitySpec Spec(int team) => new()
         {
@@ -570,7 +633,35 @@ public sealed partial class MagGameComponent
             foreach (JsonElement action in side.GetProperty(listName).EnumerateArray())
                 if (Command(root, action.GetInt32(), rank) is { } a && list.All(x => x.Id != a.Id))
                     list.Add(a);
+        if (side.TryGetProperty("strategic", out JsonElement strategic))
+            foreach (JsonElement action in strategic.EnumerateArray())
+                if (StrategicCommand(root, action.GetInt32()) is { } a && list.All(x => x.Id != a.Id))
+                    list.Add(a);
         return list;
+    }
+
+    /// <summary>An OIC strategic asset from 2.12's strategic tables (Ids AbilityBase + 20 + kStrategicType*).</summary>
+    private static LeaderAbility? StrategicCommand(JsonElement root, int strategicType)
+    {
+        JsonElement tables = root.GetProperty("tables");
+        float Ms(string table, string field, float fallback) =>
+            tables.TryGetProperty(table, out JsonElement t) && t.TryGetProperty(field, out JsonElement v) && v.ValueKind == JsonValueKind.Number
+                ? v.GetSingle() / 1000f : fallback;
+        int id = AbilityBase + 20 + strategicType;
+        return strategicType switch
+        {
+            1 => new(id, "reveal", "point", Ranks.Commander, Ms("StrategicSensorSweepPropsTable", "CoolDown_ms", 600f), 0f,
+                Ms("StrategicSensorSweepPropsTable", "Duration_ms", 120f), 120f, 0f, "satellite sweep", Strategic: true),
+            3 => new(id, "respawn_slow", "none", Ranks.Commander, Ms("StrategicBlockadePropsTable", "CoolDown_ms", 600f), 0f,
+                Ms("StrategicBlockadePropsTable", "Duration_ms", 120f), 0f, 0f, "blockade", Strategic: true),
+            6 => new(id, "jam", "none", Ranks.Commander, Ms("StrategicSignalsJammingPropsTable", "CoolDown_ms", 600f), 0f,
+                Ms("StrategicSignalsJammingPropsTable", "Duration_ms", 120f), 0f, 0f, "signals jamming", Strategic: true),
+            7 => new(id, "respawn_fast", "none", Ranks.Commander, Ms("StrategicRapidRedeployPropsTable", "CoolDown_ms", 600f), 0f,
+                Ms("StrategicRapidRedeployPropsTable", "Duration_ms", 120f), 0f, 0f, "rapid redeploy", Strategic: true),
+            8 => new(id, "refresh", "none", Ranks.Commander, Ms("StrategicTacticalStrikePropsTable", "CoolDown_ms", 600f), 0f,
+                Ms("StrategicTacticalStrikePropsTable", "Duration_ms", 20f), 0f, 0f, "tactical strike", Strategic: true),
+            _ => null,
+        };
     }
 
     /// <summary>A command ability's numbers by 2.12 MagAbilityType [data where the tables have them].</summary>
@@ -641,6 +732,8 @@ public sealed partial class MagGameComponent
     /// </summary>
     internal bool UseAbility(MagGame game, MagReservation caller, LeaderAbility ability, Vector3 at)
     {
+        if (ability.Strategic)
+            return UseStrategicAbility(game, caller, ability, at);
         if (ability.Type == 0 || RankOf(game, caller) < ability.Rank)
             return false;
         if (ability.Effect == "strike" && StrikesOff(game, caller.Team))
@@ -657,9 +750,82 @@ public sealed partial class MagGameComponent
         return true;
     }
 
-    /// <summary>The cooldown rule (the caller holds the lock): the ability's own per leader, and the team's shared one after any command ability. A strike is queued to land.</summary>
+    internal const int StrategicWaveDeltaMs = 10_000;
+
+    /// <summary>Executes an OIC strategic asset (Signals Jamming, Satellite Sweep, Tactical Strike refresh, Blockade, Rapid Redeploy).</summary>
+    internal bool UseStrategicAbility(MagGame game, MagReservation caller, LeaderAbility ability, Vector3 at)
+    {
+        if (!ability.Strategic || RankOf(game, caller) < ability.Rank)
+            return false;
+        GameLeaders leaders = LeadersOf(game);
+        uint now = server.Now;
+        lock (leaders)
+            if (!ApplyStrategic(leaders, game, caller, ability, now))
+                return false;
+        Log.Information("{Tag} game {Game}: OIC {Caller} activated strategic asset {Ability} at {At}", Tag, game.Id, caller.AccountName, ability.Label, at);
+        return true;
+    }
+
+    /// <summary>Applies an OIC strategic asset's cooldown and effect under <paramref name="leaders"/>' lock.</summary>
+    internal static bool ApplyStrategic(GameLeaders leaders, MagGame? game, MagReservation caller, LeaderAbility ability, uint now)
+    {
+        if (!ability.Strategic || (uint)caller.Team >= MagGame.MaxTeams)
+            return false;
+        if (leaders.ReadyAt.TryGetValue((caller, ability.Id), out uint ready) && unchecked((int)(now - ready)) < 0)
+            return false;
+        leaders.ReadyAt[(caller, ability.Id)] = now + (uint)(ability.CooldownS * 1000);
+        uint durationMs = (uint)Math.Max(1000f, ability.DurationS * 1000f);
+        switch (ability.Effect)
+        {
+            case "jam":
+                for (int t = 0; t < MagGame.MaxTeams; t++)
+                    if (t != caller.Team)
+                        leaders.JammedUntil[t] = now + durationMs;
+                break;
+            case "refresh":
+                foreach ((MagReservation, int) key in leaders.ReadyAt.Keys.Where(k => k.Item1.Team == caller.Team && k.Item2 < AbilityBase + 20).ToList())
+                    leaders.ReadyAt.Remove(key);
+                leaders.TeamStrikeAt.Remove(caller.Team);
+                break;
+            case "respawn_slow":
+                for (int t = 0; t < MagGame.MaxTeams; t++)
+                    if (t != caller.Team)
+                        leaders.BlockadeUntil[t] = now + durationMs;
+                SyncSpawnWaveDeltas(leaders, game, now);
+                break;
+            case "respawn_fast":
+                leaders.RapidRedeployUntil[caller.Team] = now + durationMs;
+                SyncSpawnWaveDeltas(leaders, game, now);
+                break;
+            case "reveal":
+                break;
+            default:
+                return false;
+        }
+        return true;
+    }
+
+    internal static void SyncSpawnWaveDeltas(GameLeaders leaders, MagGame? game, uint now)
+    {
+        int teams = game?.TeamCount ?? MagGame.MaxTeams;
+        for (int t = 0; t < teams && t < MagGame.MaxTeams; t++)
+        {
+            int delta = (leaders.BlockadeUntil[t] != 0 && unchecked((int)(now - leaders.BlockadeUntil[t])) < 0 ? StrategicWaveDeltaMs : 0)
+                + (leaders.RapidRedeployUntil[t] != 0 && unchecked((int)(now - leaders.RapidRedeployUntil[t])) < 0 ? -StrategicWaveDeltaMs : 0);
+            if (leaders.WaveDelta[t] != delta)
+            {
+                leaders.WaveDelta[t] = delta;
+                game?.SetSpawnWaveDeltaMs(t, delta);
+            }
+        }
+    }
+
+    /// <summary>The cooldown rule (the caller holds the lock): blocked while enemy Signals Jamming is active, then per-leader and team cooldowns.</summary>
     internal static bool TryStrike(GameLeaders leaders, MagReservation caller, LeaderAbility ability, Vector3 at, uint now)
     {
+        if (!ability.Strategic && (uint)caller.Team < MagGame.MaxTeams
+            && leaders.JammedUntil[caller.Team] != 0 && unchecked((int)(now - leaders.JammedUntil[caller.Team])) < 0)
+            return false;
         if (leaders.ReadyAt.TryGetValue((caller, ability.Id), out uint ready) && unchecked((int)(now - ready)) < 0)
             return false;
         if (leaders.TeamStrikeAt.TryGetValue(caller.Team, out uint team) && unchecked((int)(now - team)) < 0)
@@ -745,6 +911,7 @@ public sealed partial class MagGameComponent
                 active[r.Unit] = mask;
                 ended.Add((r.Platoon, r.Unit, mask));
             }
+            SyncSpawnWaveDeltas(leaders, game, now);
         }
         foreach ((bool platoon, ushort unit, ushort mask) in ended)
             SendAbility(game, platoon, unit, new Dictionary<int, AbilityData>(), mask);

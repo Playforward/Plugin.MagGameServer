@@ -174,15 +174,35 @@ public sealed class ConnectionSequenceTests(GameServerFixture fixture)
 
         // Then handed to the player's client.
         ZipperBitReader owner = await ExpectPluginAsync(game, MagIds.Retail.FieldUpdate);
-        Assert.Equal(4u, FieldUpdateHeader.Read(owner, RetailTypes).Sequence);
+        Assert.Equal(characterHeader.Sequence + 1, FieldUpdateHeader.Read(owner, RetailTypes).Sequence);
         Assert.True(owner.ReadBool());
         Assert.Equal(0, owner.ReadU16());
         Assert.False(owner.ReadBool());                         // active unchanged
         Assert.True(owner.ReadBool()); Assert.Equal(0, owner.ReadU16());   // owner: client 0
 
+        // Then every other squad of the game, each created once (ClientSwitches.AllSquadsAtClaim), before any platoon.
+        HashSet<ushort> squads = [squadIndex];
+        uint sequence = 5;
+        ZipperBitReader preview;
+        while (true)
+        {
+            ZipperBitReader next = await ExpectPluginAsync(game, MagIds.Retail.FieldUpdate);
+            FieldUpdateHeader nextHeader = FieldUpdateHeader.Read(next, RetailTypes);
+            Assert.Equal(sequence++, nextHeader.Sequence);
+            if (nextHeader.TypeMask != 1u << RetailTypes.Squad)
+            {
+                preview = next;
+                break;
+            }
+            Assert.True(next.ReadBool());
+            Assert.True(squads.Add(next.ReadU16()));            // each squad once
+            Assert.True(next.ReadBool()); Assert.True(next.ReadBool());     // active: created
+        }
+        Assert.True(squads.Count > 1);
+        Assert.Equal(0, squads.Count % RetailTypes.SquadsPerCompany);    // whole companies: every squad of every team
+        Assert.Equal(Enumerable.Range(0, squads.Count).Select(i => (ushort)i), squads.Order());
+
         // And told which spawn point the deploy screen previews: field 14, the squad's point.
-        ZipperBitReader preview = await ExpectPluginAsync(game, MagIds.Retail.FieldUpdate);
-        Assert.Equal(5u, FieldUpdateHeader.Read(preview, RetailTypes).Sequence);
         Assert.True(preview.ReadBool());
         Assert.Equal(0, preview.ReadU16());
         for (int field = 0; field < 14; field++)
@@ -193,7 +213,7 @@ public sealed class ConnectionSequenceTests(GameServerFixture fixture)
         // Each client update is answered with the state again, without re-activating it.
         SendPlugin(game, w => { w.WriteU16(MagIds.Retail.FieldUpdate); new FieldUpdateHeader(1, 0, 0, 0, 1000).Write(w, RetailTypes); });
         ZipperBitReader again = await ExpectPluginAsync(game, MagIds.Retail.FieldUpdate);
-        Assert.Equal(6u, FieldUpdateHeader.Read(again, RetailTypes).Sequence);
+        Assert.Equal(sequence, FieldUpdateHeader.Read(again, RetailTypes).Sequence);
         Assert.True(again.ReadBool());
         Assert.Equal(GameStateObject.Index, again.ReadU16());
         Assert.False(again.ReadBool());                         // active unchanged

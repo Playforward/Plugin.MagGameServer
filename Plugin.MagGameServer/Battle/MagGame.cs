@@ -30,11 +30,14 @@ public sealed class MagGame
     public int TeamCount => Rules.NumFactions;
 
     private readonly uint[] _nextWave;
+    private readonly int[] _waveDeltaMs = new int[MaxTeams];
     private readonly int[] _factions;
     private readonly List<MagReservation> _seats = [];
     private readonly List<MagReservation> _held = [];
     private readonly List<PendingGrenade> _grenades = [];
     private readonly List<PendingRocket> _rockets = [];
+    private readonly List<PendingMine> _mines = [];
+    private uint _nextMineId = 0x70000000u;
 
     /// <param name="id">The game's id, which the lobby gives the client as its game and world.</param>
     /// <param name="rules">The game type's entry in the game creation table.</param>
@@ -300,10 +303,68 @@ public sealed class MagGame
         }
     }
 
+    /// <summary>Arming delay for placed Claymores and AT mines, ms [guess].</summary>
+    public const uint MineArmDelayMs = 2000;
+
+    /// <summary>Active placed mines and claymores in the match.</summary>
+    public IReadOnlyList<PendingMine> Mines
+    {
+        get
+        {
+            lock (_mines)
+                return [.. _mines];
+        }
+    }
+
+    /// <summary>Places a mine for <paramref name="owner"/>, evicting the oldest of the same item if <paramref name="maxPlaced"/> is reached.</summary>
+    public PendingMine PlaceMine(System.Numerics.Vector3 position, System.Numerics.Quaternion orientation, ProjectileAmmo ammo, MagReservation owner, uint now, int itemId, int maxPlaced, out PendingMine? evicted)
+    {
+        PendingMine mine = new(Interlocked.Increment(ref _nextMineId), position, orientation, ammo, owner, now, now + MineArmDelayMs, itemId);
+        evicted = null;
+        lock (_mines)
+        {
+            if (maxPlaced > 0)
+            {
+                List<PendingMine> owned = _mines.Where(m => ReferenceEquals(m.Owner, owner) && m.ItemId == itemId).ToList();
+                if (owned.Count >= maxPlaced)
+                {
+                    evicted = owned[0];
+                    _mines.Remove(evicted);
+                }
+            }
+            _mines.Add(mine);
+        }
+        return mine;
+    }
+
+    public bool RemoveMine(PendingMine mine)
+    {
+        lock (_mines)
+            return _mines.Remove(mine);
+    }
+
+    public IReadOnlyList<PendingMine> RemoveMinesOf(MagReservation owner)
+    {
+        lock (_mines)
+        {
+            List<PendingMine> removed = _mines.Where(m => ReferenceEquals(m.Owner, owner)).ToList();
+            if (removed.Count > 0)
+                _mines.RemoveAll(m => ReferenceEquals(m.Owner, owner));
+            return removed;
+        }
+    }
+
     /// <summary>
     /// Moves every team whose wave time has passed on to its next wave and
     /// returns those teams; their waiting players spawn now.
     /// </summary>
+    public void SetSpawnWaveDeltaMs(int team, int deltaMs)
+    {
+        lock (_nextWave)
+            if ((uint)team < (uint)_waveDeltaMs.Length)
+                _waveDeltaMs[team] = deltaMs;
+    }
+
     public IReadOnlyList<int> AdvanceWaves(uint now)
     {
         List<int> due = [];
@@ -313,7 +374,8 @@ public sealed class MagGame
             {
                 if (unchecked((int)(now - _nextWave[team])) < 0)
                     continue;
-                _nextWave[team] = now + LevelData.SpawnInterval(team);
+                uint interval = (uint)Math.Max(5000L, (long)LevelData.SpawnInterval(team) + _waveDeltaMs[team]);
+                _nextWave[team] = now + interval;
                 due.Add(team);
             }
         }

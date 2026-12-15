@@ -52,6 +52,27 @@ internal static class ClientSwitches
     /// </summary>
     public static bool SquadsCreatedOnce = true;
 
+    /// <summary>
+    /// At a client's claim (its first ClientReady, still on the joining
+    /// screen) every squad of the game is created there, then every platoon
+    /// and company, instead of each one when it first gets a player. Zipper's
+    /// server creates all squads at once ("SimSquad::CreateSquads(): creating
+    /// squads for team %d / platoon %d", 1.00 strings), so a retail client has
+    /// them all from its first replication. The client's platoons are level
+    /// objects (PlatoonProperties: "Check the level's Magellan properties for a
+    /// faulty or duplicate ID"), and MagClientPlatoon::LevelLoaded (2.12
+    /// 0x762c8, vtable slot 4, its only caller) is the only code that gives a
+    /// squad's strike callout its platoon, for the squad entities that exist
+    /// at that moment (0x7582c → 0x79854 → SetOwner 0x45318) [C]. Squad 20 was
+    /// first sent while the owner's client was loading (2026-12-11 23:07:45,
+    /// between ClientReady 0680 at 37.6 and ClientEnterGame at 55.7), had no
+    /// platoon, and crashed it when its ability was announced (0x45750) [C:
+    /// the crash; guess: that a squad first created during GameState_Loading
+    /// misses its platoon's LevelLoaded]. With every unit created at the
+    /// claim, nothing is created later, during loading or after.
+    /// </summary>
+    public static bool AllSquadsAtClaim = true;
+
     /// <summary>NetDataMagInfo (level, specialty, head, voice, badge) and the skills with the character's create.</summary>
     public static bool SoldierInfo = true;
 

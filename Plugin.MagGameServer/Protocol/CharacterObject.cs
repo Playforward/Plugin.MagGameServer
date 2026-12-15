@@ -446,9 +446,15 @@ public readonly record struct DamageModel(float Health, byte Unknown0D = 0, byte
 /// then +2, +3, +4 [C]. SetCharacterState (0x7c8260) takes them in that
 /// order; Zipper's spawn sets (1, 0, 0, 0), which leaves +0 = 0, +1 = 1.
 /// </summary>
-/// <param name="Life">+0, 2 bits.</param>
+/// <param name="Posture">
+/// +0, 2 bits: the character's posture, 0 standing, 1 crouched, 2 prone
+/// [log: every state change people's consoles sent 2026-12-08..10. It goes
+/// 0 → 1 on a crouch with the state staying Basic, is 2 whenever the state is
+/// Prone, and is kept through Sprint and Dying]. Was read as a "life" field.
+/// </param>
 /// <param name="State">+1, 6 bits.</param>
-public readonly record struct NetCharacterState(byte Life, byte State, byte Arg1, byte Arg2, byte Arg3)
+/// <param name="Arg1">+2. Kept from the last state that set it (people's Arg1 = 1, Arg2 = 13 outlives an objective's states), so it says nothing about the posture.</param>
+public readonly record struct NetCharacterState(byte Posture, byte State, byte Arg1, byte Arg2, byte Arg3)
 {
     /// <summary>A character waiting for its first spawn, as read from the client (all zero, 2026-10-26).</summary>
     public static NetCharacterState AwaitingSpawn => new(0, 0, 0, 0, 0);
@@ -459,7 +465,9 @@ public readonly record struct NetCharacterState(byte Life, byte State, byte Arg1
     /// character (SimCharacter::Respawn), Dying on a dead or downed one (the
     /// kill box, 0x7d965c).
     /// </summary>
-    public static NetCharacterState Of(int state) => new(0, (byte)state, 0, 0, 0);
+    public static NetCharacterState Of(int state, byte posture = 0) => new(posture, (byte)state, 0, 0, 0);
+
+    public const byte Standing = 0, Crouched = 1, Prone = 2;
 
     /// <summary>
     /// SetCharacterState(Mounted, type, index, seat), as the server's mount
@@ -479,7 +487,7 @@ public readonly record struct NetCharacterState(byte Life, byte State, byte Arg1
 
     public void Write(ZipperBitWriter writer)
     {
-        writer.WriteU8((byte)((Life & 3) << 6 | State & 0x3f));
+        writer.WriteU8((byte)((Posture & 3) << 6 | State & 0x3f));
         writer.WriteU8(Arg1);
         writer.WriteU8(Arg2);
         writer.WriteU8(Arg3);

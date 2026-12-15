@@ -114,6 +114,19 @@ public sealed class GameScore
     /// <summary>How the game ended, once it has.</summary>
     public GameEnd? End { get; private set; }
 
+    /// <summary>The team with the fewest points (the first of those tied) and its points.</summary>
+    public (int Team, int Points) Trailing
+    {
+        get
+        {
+            lock (_lock)
+            {
+                int fewest = _points.Min();
+                return (Array.IndexOf(_points, fewest), fewest);
+            }
+        }
+    }
+
     /// <summary>Moves a team's points by <paramref name="delta"/>; null when nothing changed (no points to add to, a zero change, or the game is over).</summary>
     public PointsChange? Change(int team, int delta, byte reason)
     {
@@ -221,4 +234,12 @@ public sealed class GameScore
             return false;
         }
     }
+}
+
+/// <summary>When <see cref="Plugin.Medius.Extensions.Mag.MagMatchmakingSettings.EndGameAfterSeconds"/> ends a game.</summary>
+internal static class EarlyEnd
+{
+    /// <summary>Whether a person (not a bot) entered the game at least <paramref name="seconds"/> before <paramref name="now"/> (server ms).</summary>
+    public static bool Due(IEnumerable<MagReservation> seats, uint seconds, uint now) =>
+        seats.Any(seat => !seat.IsBot && seat.EnteredAt is { } entered && unchecked((int)(now - entered)) >= (long)seconds * 1000);
 }

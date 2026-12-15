@@ -27,24 +27,18 @@ internal sealed partial class BotGame
     /// <summary>Vehicle places to send this replication, outside the lock.</summary>
     private readonly List<(VehicleRun Vehicle, SpawnPosition At, Quaternion Rotation, float Throttle)> _driven = [];
 
-    /// <summary>The kinematic vehicle a bot drives, from where the vehicle stands now (someone may have driven it since it was made).</summary>
+    /// <summary>The kinematic vehicle a bot drives, from where the vehicle stands in the tick snapshot.</summary>
     private GroundVehicle? TakeWheel(VehicleRun vehicle)
     {
         int kind = _guns.ClassOf(vehicle.Model);
-        if (kind < 0 || _guns.Vehicles[kind].Drive is not { } spec)
+        if (kind < 0 || _guns.Vehicles[kind].Drive is not { } spec || !_vehicleIndex.TryGetValue(vehicle, out int idx))
             return null;
-        SpawnPosition at;
-        Quaternion rotation;
-        lock (vehicle)
-        {
-            at = vehicle.Position;
-            rotation = vehicle.Rotation;
-        }
-        Vector3 p = BotMath.ToBrain(at.ToVector());
+        VehicleSnapshot snap = _vehicleSnapshots[idx];
+        Vector3 p = snap.BrainPosition;
         p.Z -= vehicle.Model.Data.PlacementYOffset ?? 0; // its floor
         if (_map.Nav is { } nav && nav.Snap(p, 3f, out Vector3 floor))
             p = floor;
-        return new GroundVehicle(BotDrive.HandlingOf(spec), p, BotTurret.BrainYaw(rotation));
+        return new GroundVehicle(BotDrive.HandlingOf(spec), p, snap.BrainYaw);
     }
 
     /// <summary>
@@ -57,28 +51,16 @@ internal sealed partial class BotGame
     {
         if (bot.Vehicle is not { } vehicle || bot.Motion is not { } motion)
             return;
-        IReadOnlyList<VehicleRun> all = _host.BotVehicles(_game);
-        Span<GroundVehicle.Hull> others = stackalloc GroundVehicle.Hull[all.Count];
+        Span<GroundVehicle.Hull> others = stackalloc GroundVehicle.Hull[_vehicleSnapshots.Count];
         int n = 0;
-        foreach (VehicleRun other in all)
+        foreach (VehicleSnapshot other in _vehicleSnapshots)
         {
-            if (other == vehicle)
+            if (other.Vehicle == vehicle || other.Destroyed || other.Returning)
                 continue;
-            SpawnPosition at;
-            Quaternion rotation;
-            lock (other)
-            {
-                if (other.Destroyed || other.Returning)
-                    continue;
-                at = other.Position;
-                rotation = other.Rotation;
-            }
-            Vector3 p = BotMath.ToBrain(at.ToVector());
-            int kind = _guns.ClassOf(other.Model);
-            DriveSpec? spec = kind >= 0 ? _guns.Vehicles[kind].Drive : null;
-            others[n++] = spec is not null
-                ? new GroundVehicle.Hull(new Vector2(p.X, p.Y), BotTurret.BrainYaw(rotation), spec.LengthM / 2, spec.WidthM / 2)
-                : new GroundVehicle.Hull(new Vector2(p.X, p.Y), BotTurret.BrainYaw(rotation), other.HitRadius, other.HitRadius);
+            Vector3 p = other.BrainPosition;
+            others[n++] = other.Drive is { } spec
+                ? new GroundVehicle.Hull(new Vector2(p.X, p.Y), other.BrainYaw, spec.LengthM / 2, spec.WidthM / 2)
+                : new GroundVehicle.Hull(new Vector2(p.X, p.Y), other.BrainYaw, other.HitRadius, other.HitRadius);
         }
         Vector3 before = motion.Position;
         motion.Step(_map, bot.MoveX, bot.MoveY, Dt, others[..n]);
@@ -96,7 +78,18 @@ internal sealed partial class BotGame
         float lift = (vehicle.Model.Data.PlacementYOffset ?? 0) + BotDrive.RideAboveOffset;
         float ground = float.IsNaN(motion.GroundZ) ? motion.Position.Z : motion.GroundZ;
         Vector3 magAt = BotMath.ToMag(new Vector2(motion.Position.X, motion.Position.Y), ground + lift);
-        _host.BotMoveVehicle(vehicle, new SpawnPosition(magAt.X, magAt.Y, magAt.Z), BotDrive.RotationOf(motion.Yaw, motion.Pitch, motion.Roll));
+        SpawnPosition magPos = new(magAt.X, magAt.Y, magAt.Z);
+        Quaternion rot = BotDrive.RotationOf(motion.Yaw, motion.Pitch, motion.Roll);
+        _vehicleMoves.Add((vehicle, magPos, rot));
+        if (_vehicleIndex.TryGetValue(vehicle, out int idx))
+        {
+            VehicleSnapshot snap = _vehicleSnapshots[idx];
+            snap.MagPosition = magPos;
+            snap.BrainPosition = BotMath.ToBrain(magAt);
+            snap.Rotation = rot;
+            snap.BrainYaw = BotTurret.BrainYaw(rot);
+            _vehicleSnapshots[idx] = snap;
+        }
         if (MathF.Abs(motion.Speed) > 0.3f)
             Strike(bot, vehicle, motion);
     }
@@ -158,15 +151,12 @@ internal sealed partial class BotGame
         {
             foreach (Bot bot in _bots)
             {
-                if (bot.Motion is not { } motion || bot.Vehicle is not { } vehicle || !bot.Seat.Alive)
+                if (bot.Motion is not { } motion || bot.Vehicle is not { } vehicle || !bot.Seat.Alive
+                    || !_vehicleIndex.TryGetValue(vehicle, out int idx))
                     continue;
-                SpawnPosition at;
-                Quaternion rotation;
-                lock (vehicle)
-                {
-                    at = vehicle.Position;
-                    rotation = vehicle.Rotation;
-                }
+                VehicleSnapshot snap = _vehicleSnapshots[idx];
+                SpawnPosition at = snap.MagPosition;
+                Quaternion rotation = snap.Rotation;
                 float throttle = Math.Clamp(motion.Pedal, -1f, 1f);
                 if (Vector3.DistanceSquared(at.ToVector(), bot.SentVehicleAt) < 0.0004f && Quaternion.Dot(rotation, bot.SentVehicleRotation) > 0.99999f
                     && MathF.Abs(throttle - bot.SentThrottle) < 0.01f)
@@ -193,8 +183,9 @@ internal sealed partial class BotGame
         if (_random.NextDouble() >= BotDrive.ForwardShare)
             return null;
         List<ushort> forward = [];
-        foreach (VehicleRun vehicle in _host.BotVehicles(_game))
+        foreach (VehicleSnapshot v in _vehicleSnapshots)
         {
+            VehicleRun vehicle = v.Vehicle;
             if (vehicle.Team != team || SpawnPoints.Info(_game.Level, vehicle.SpawnPoint) is not { TypeName: "SpawnPointAPC", Position: var home } info)
                 continue;
             // Only its own squad's APC: the APC's point is one of the squad's (2026-12-05).
@@ -202,14 +193,11 @@ internal sealed partial class BotGame
                 continue;
             if (_game.SpawnPointsActive.TryGetValue(vehicle.SpawnPoint, out bool active) ? !active : info.Active == false)
                 continue;
-            lock (vehicle)
-            {
-                if (vehicle.Destroyed || vehicle.Returning || vehicle.LastFreeSeat() is null)
-                    continue;
-                Vector3 now = BotMath.ToBrain(vehicle.Position.ToVector()), start = BotMath.ToBrain(home.ToVector());
-                if (Vector2.Distance(new Vector2(now.X, now.Y), new Vector2(start.X, start.Y)) > BotDrive.ForwardM)
-                    forward.Add(vehicle.SpawnPoint);
-            }
+            if (v.Destroyed || v.Returning || !v.HasFreeSeat)
+                continue;
+            Vector3 now = v.BrainPosition, start = BotMath.ToBrain(home.ToVector());
+            if (Vector2.Distance(new Vector2(now.X, now.Y), new Vector2(start.X, start.Y)) > BotDrive.ForwardM)
+                forward.Add(vehicle.SpawnPoint);
         }
         return forward.Count == 0 ? null : forward[_random.Next(forward.Count)];
     }
