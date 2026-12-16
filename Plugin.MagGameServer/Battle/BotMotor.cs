@@ -37,6 +37,8 @@ internal sealed partial class BotGame
         Look = Look,
         PitchMin = PitchDown,
         PitchMax = PitchUp,
+        ParachuteGlide = ParachuteGlide,
+        ParachuteDescent = ParachuteSpeed,
     });
 
     private static readonly IReadOnlySet<ushort> EmptyPoints = new HashSet<ushort>();
@@ -319,39 +321,13 @@ internal sealed partial class BotGame
     /// </summary>
     internal static void Descend(Bot bot, GridMap? map = null, Func<Vector2, bool>? blocked = null)
     {
-        Vector2 forward = new(MathF.Cos(bot.Yaw), MathF.Sin(bot.Yaw));
-        Vector2 right = new(forward.Y, -forward.X);
-        Vector2 stick = new(bot.MoveX, bot.MoveY);
-        float magnitude = MathF.Min(1f, stick.Length());
-        Vector2 wanted = magnitude >= 0.15f
-            ? (right * stick.X + forward * stick.Y) / stick.Length() * magnitude * ParachuteGlide
-            : forward * ParachuteGlide; // nobody hangs still under a chute: on toward where they look
-        bot.Velocity = Motor.StepVelocity(bot.Velocity, wanted, Dt);
-        Vector2 next = bot.Position + bot.Velocity * Dt;
-        if (map is not null && bot.Velocity.LengthSquared() > 1e-4f)
-        {
-            Vector3 from = new(bot.Position, bot.Height), to = new(next, bot.Height);
-            if (blocked?.Invoke(next) == true || !map.LandingUnder(to, out float land, out long polygon) || land > bot.Height - 0.5f
-                || (map.Mesh is not null && !map.LineOfSight(from, to)))
-            {
-                bot.Velocity = default; // into something: straight down from here
-                next = bot.Position;
-            }
-            else
-            {
-                bot.LandHeight = land;
-                bot.LandPolygon = polygon;
-            }
-        }
-        bot.Position = next;
-        bot.Height -= ParachuteSpeed * Dt;
-        if (bot.Height > bot.LandHeight)
+        // The body kit's canopy (WO 2026-12-16, BotBrain FootBodyMotor.StepParachute): the same glide as before, shared.
+        // Nobody hangs still under a chute: a centred stick glides on the way the bot looks.
+        if (!Motor.StepParachute(map, ref bot.Position, ref bot.Velocity, ref bot.Height, ref bot.LandHeight, ref bot.LandPolygon,
+                bot.MoveX, bot.MoveY, bot.Yaw, Dt, blocked, glideByDefault: true))
             return;
-        bot.Height = bot.LandHeight;
-        bot.Polygon = bot.LandPolygon;
+        bot.Polygon = bot.LandPolygon; // on its feet: a run, not the glide (StepParachute caps it)
         bot.FallSpeed = 0;
         bot.Parachuting = false;
-        if (bot.Velocity.Length() > RunSpeed)
-            bot.Velocity = Vector2.Normalize(bot.Velocity) * RunSpeed; // on its feet: a run, not the glide
     }
 }

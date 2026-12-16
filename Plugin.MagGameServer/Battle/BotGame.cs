@@ -317,7 +317,12 @@ internal sealed partial class BotGame : IDisposable
                 // Bits 6-11 are the extra verbs (BotStance.cs), in the order of its Bit constants.
                 Actions = ["fire", "sprint", "reload", "interact", "use_item", "give_up", "aim", "crouch", "prone", "jump", "melee", "swap_weapon"],
                 Look = Look,
-                Move = new MoveSpec { WalkMS = RunSpeed, SprintMS = SprintSpeed, CrouchMS = CrouchSpeed },
+                Move = new MoveSpec
+                {
+                    WalkMS = RunSpeed, SprintMS = SprintSpeed, CrouchMS = CrouchSpeed,
+                    // The canopy (agreed 2026-12-16): the brain picks a landing zone within this glide's reach.
+                    ParachuteGlideMS = ParachuteGlide, ParachuteDescentMS = ParachuteSpeed,
+                },
             },
         },
         Teams = new TeamsSpec { Ids = [.. Enumerable.Range(0, _game.TeamCount)], Hostile = [.. HostilePairs()], FriendlyFireShare = FriendlyFireShare() },

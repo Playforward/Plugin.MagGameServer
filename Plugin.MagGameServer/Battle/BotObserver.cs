@@ -45,6 +45,8 @@ internal sealed partial class BotGame
                 flags |= EntityFlags.Sprinting;
             if (st.State == states.Jumpfall || st.State == states.Parachuting)
                 flags |= EntityFlags.Airborne;
+            if (st.State == states.Parachuting)
+                flags |= EntityFlags.Parachuting; // under a canopy (agreed 2026-12-16): the brain steers to a landing zone
             if (st.State == states.DeployedWeapon || st.State == states.DeployedProne)
                 flags |= EntityFlags.Aiming;
         }
@@ -105,6 +107,8 @@ internal sealed partial class BotGame
                     flags |= EntityFlags.Sprinting;
                 if (bot.Parachuting || bot.FallSpeed > 0.1f || bot.FallSpeed < 0)
                     flags |= EntityFlags.Airborne;
+                if (bot.Parachuting)
+                    flags |= EntityFlags.Parachuting;
                 if (bot.Prone)
                     flags |= EntityFlags.Prone;
                 else if (bot.Crouched)
