@@ -125,6 +125,8 @@ internal sealed partial class BotGame
 
     // ---- spawn choice ----
 
+    internal ChoiceMessage? OfferSpawnsForTest(Bot bot) => OfferSpawns(bot);
+
     /// <summary>
     /// After a death: draws the next spawn as before (the offer's current),
     /// and offers it with the side's other open points nearest it.
@@ -139,16 +141,17 @@ internal sealed partial class BotGame
         if (SpawnPoints.Info(_game.Level, drawn) is not { } drawnInfo)
             return null;
         Vector3 from = drawnInfo.Position.ToVector();
-        List<(ushort Index, Vector3 At)> open = [(drawn, from)];
+        List<(ushort Index, SpawnPointInfo Info, Vector3 At)> open = [(drawn, drawnInfo, from)];
         foreach ((ushort index, SpawnPointInfo info) in SpawnPoints.All(_game.Level)
             .Where(p => p.Index != drawn && p.Info.Team == team && (active.TryGetValue(p.Index, out bool now) ? now : p.Info.Active != false) && !trapped.Contains(p.Index))
             .OrderBy(p => Vector3.DistanceSquared(p.Info.Position.ToVector(), from))
             .Take(SpawnOptionsMax - 1))
-            open.Add((index, info.Position.ToVector()));
+            open.Add((index, info, info.Position.ToVector()));
         if (open.Count < 2)
             return null;
         bot.OfferedSpawns = [.. open.Select(o => (int)o.Index)];
         bot.SpawnPick = -1;
+        float delayS = MathF.Max(0f, unchecked((int)(_game.NextWave(team) - _host.Now)) / 1000f);
         return new ChoiceMessage
         {
             Slot = bot.Slot,
@@ -157,9 +160,35 @@ internal sealed partial class BotGame
             Options = [.. open.Select(o =>
             {
                 Vector3 at = BotMath.ToBrain(o.At);
-                return new ChoiceOption { Position = [at.X, at.Y, at.Z], Label = $"spawn {o.Index}" };
+                string kind = SpawnKind(o.Index, o.Info);
+                bool contested = _game.Seats.Any(s => s.Alive && !s.Incapacitated && s.Team != team
+                    && s.Position is { } sp && Vector3.DistanceSquared(sp, o.At) < 35f * 35f); // [guess]
+                return new ChoiceOption
+                {
+                    Position = [at.X, at.Y, at.Z],
+                    X = at.X,
+                    Y = at.Y,
+                    Z = at.Z,
+                    Kind = kind,
+                    Contested = contested,
+                    DelayS = delayS,
+                    Label = $"spawn {o.Index}",
+                };
             })],
         };
+    }
+
+    private string SpawnKind(ushort index, SpawnPointInfo info)
+    {
+        if (info.Type == 5 || info.TypeName == "SpawnPointLALODropZone")
+            return "parachute";
+        if (info.Type is 3 or 4 or 9
+            || info.TypeName is "SpawnPointAPC" or "SpawnPointHelo" or "SpawnPointEscortVehicle"
+            || _vehicleSnapshots.Any(v => v.IsSpawningVehicle && !v.Destroyed && v.SpawnPoint == index))
+            return "vehicle";
+        if (info.Category == ForwardCategory)
+            return "forward";
+        return "base";
     }
 
     /// <summary>At the respawn: the brain's pick, if it answered and the point is still open to the side.</summary>

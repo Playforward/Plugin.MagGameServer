@@ -1,6 +1,4 @@
-using System.Net;
 using BotBrain.BodyKit;
-using BotBrain.Core;
 using BotBrain.Maps;
 using Plugin.MagGameServer.Protocol;
 using Plugin.Medius.Extensions.Mag;
@@ -21,13 +19,11 @@ public sealed partial class MagGameComponent
     private const int BotsPerUpdate = 16;
 
     private readonly Dictionary<uint, BotGame> _botGames = [];
-    /// <summary>Map packages loaded, by folder and level. Concurrent: the in-process brain looks here from its own thread (<see cref="LoadedMaps"/>).</summary>
+    /// <summary>Map packages loaded, by folder and level (the bodies' own: the brain loads its own copy).</summary>
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, GridMap?> _botMaps = new();
-    private BrainServer? _brain;
-    private string? _brainRosterPath;
-    private readonly BrainOptions _brainOptions = new() { Seed = (ulong)Environment.TickCount64 };
-    private int _brainPort;
     private uint _botsRetryAt;
+    /// <summary>Said once that bots are on but no brain is set (Rule 9: the people play on).</summary>
+    private bool _saidNoBrain;
 
     internal uint Now => server.Now;
     internal CharacterFields BotFieldLayout => fieldsLayout;
@@ -111,16 +107,25 @@ public sealed partial class MagGameComponent
                 }
                 if (!bots.Enabled || unchecked((int)(server.Now - _botsRetryAt)) < 0)
                     return;
+                // The brain is its own process (BotBrain.Host, 2026-12-15, Rule 9): none set, no bots, and the game goes on.
+                if (BrainAddress(bots) is not { } brain)
+                {
+                    if (!_saidNoBrain)
+                        Log.Warning("{Tag}: bots are on but no brain is set (Bots.BrainHost); games run without bots", Tag);
+                    _saidNoBrain = true;
+                    return;
+                }
+                _saidNoBrain = false;
                 foreach (MagGame game in games)
                 {
                     if (game.Ended || _botGames.ContainsKey(game.Id) || !game.Seats.Any(s => !s.IsBot && s.Connection is not null))
                         continue;
                     if (MapFor(game.Level, bots) is not { } map)
                         continue;
-                    (string host, int port) = BrainAddress(bots);
                     BotGame started = new(this, game, map);
                     int fill = bots.FillToTeamSize ? game.Rules.MaxPlayersPerTeam : Math.Min(bots.FillPerTeam, game.Rules.MaxPlayersPerTeam);
-                    if (started.Start(host, port, fill, version))
+                    // The brain can restart under a running match: get the link back then.
+                    if (started.Start(brain.Host, brain.Port, fill, version, reconnect: true))
                         _botGames[game.Id] = started;
                     else
                         _botsRetryAt = server.Now + 5000;
@@ -158,55 +163,9 @@ public sealed partial class MagGameComponent
         return map;
     }
 
-    /// <summary>Where the brain is: the configured service, or one started in this process on first use.</summary>
-    private (string Host, int Port) BrainAddress(MagBotSettings bots)
-    {
-        if (!string.IsNullOrEmpty(bots.BrainHost))
-            return (bots.BrainHost, bots.BrainPort);
-        // Read again for every match, so a changed setting applies to the next one.
-        _brainOptions.RecordDirectory = string.IsNullOrWhiteSpace(bots.RecordDirectory) ? null : Path.GetFullPath(bots.RecordDirectory);
-        string? rosterPath = string.IsNullOrWhiteSpace(bots.RosterPath) ? null : Path.GetFullPath(bots.RosterPath);
-        _brainOptions.RosterPath = rosterPath;
-        if (_brain is not null && !string.Equals(rosterPath, _brainRosterPath, StringComparison.Ordinal))
-        {
-            _brain.Dispose();
-            _brain = null;
-        }
-        if (_brain is null)
-        {
-            _brainRosterPath = rosterPath;
-            // BotBrain's live inspector (off unless a port is set): watch games with bots as they are played.
-            _brainOptions.InspectPort = bots.InspectPort > 0 ? bots.InspectPort : null;
-            _brainOptions.InspectAddress = bots.InspectAddress switch
-            {
-                null or "" => IPAddress.Loopback,
-                "any" or "*" => IPAddress.Any,
-                string text => IPAddress.TryParse(text, out IPAddress? parsed) ? parsed : IPAddress.Loopback,
-            };
-            _brain = new BrainServer(new LoadedMaps(this), _brainOptions);
-            _brain.Log += line => Log.Information("{Tag}: brain: {Line}", Tag, line);
-            _brain.WorldClosed += world => Log.Information("{Tag}: brain: {Report}", Tag, world.Stats.Report(world.AgentCount, BotGame.TickHz));
-            _brainPort = _brain.Start(IPAddress.Loopback, 0);
-            Log.Information("{Tag}: bot brain started in this process on 127.0.0.1:{Port}", Tag, _brainPort);
-        }
-        return ("127.0.0.1", _brainPort);
-    }
-
-    /// <summary>
-    /// The in-process brain's maps: the very packages the bodies loaded
-    /// (<see cref="MapFor"/>), so each is in memory once, else whatever is in
-    /// the map folder as it is set now (not as it was when the brain started).
-    /// </summary>
-    private sealed class LoadedMaps(MagGameComponent host) : IMapStore
-    {
-        public GridMap? Find(string id, string hash)
-        {
-            foreach (GridMap? map in host._botMaps.Values)
-                if (map is not null && map.Id == id && map.Hash() == hash)
-                    return map;
-            return new DirectoryMapStore(Path.GetFullPath(host.settings.Bots.MapDirectory)).Find(id, hash);
-        }
-    }
+    /// <summary>Where the brain is: the configured BotBrain.Host, or null when none is set.</summary>
+    private static (string Host, int Port)? BrainAddress(MagBotSettings bots) =>
+        string.IsNullOrWhiteSpace(bots.BrainHost) ? null : (bots.BrainHost.Trim(), bots.BrainPort);
 
     private BotGame? BotsOf(MagGame game)
     {
@@ -215,10 +174,8 @@ public sealed partial class MagGameComponent
     }
 
     /// <summary>
-    /// The brain world serving a game's bots (the in-process brain numbers
-    /// its worlds), for tests and tools. Null before the bots start, or with
-    /// an external BrainHost — then there is no world of this process to
-    /// number.
+    /// The brain world serving a game's bots (from the brain's WELCOME), for
+    /// tests and tools. Null before the bots start.
     /// </summary>
     internal int? BotWorldId(MagGame game)
     {

@@ -323,9 +323,13 @@ public sealed class BotLoadoutTests
             Dictionary<string, long> stats = new() { ["EnemiesKilled"] = 9, ["Deaths"] = 6, ["Assists"] = 3, ["Resuscitations"] = 4, ["AmountHealedOther"] = 400, ["BattlesCompleted"] = 1, ["WinsAsAttacker"] = 1 };
             IReadOnlyList<int> ribbons = data.Awards.RibbonsWon(stats);
             soldiers.AwardExperience(soldier, record, xpPerMatch);
-            soldiers.RecordGame(soldier, record, new MagGameRecord(-1, "GameType64", "MajorVictory", stats, ribbons, data.Awards.CashFor(ribbons)));
+            soldiers.RecordGame(soldier, record, new MagGameRecord(-1, "GameType64", "MajorVictory", stats, ribbons, data.Awards.CashFor(ribbons)),
+                match < 3 ? "mag_baku_final" : "mag_sver_sup_final");
             store.Save();
         }
+        // The matches per level reach the brain (Rule 10: the game counts them, for map familiarity), and are saved.
+        Assert.Equal(new Dictionary<string, int> { ["mag_baku_final"] = 3, ["mag_sver_sup_final"] = 2 }, soldiers.State(soldier, record, 0).MapMatches);
+        Assert.Equal(3, new BotCharacterStore(path).GetOrCreate("bot-medic", faction, version.Protocol, () => throw new InvalidOperationException("not saved"), out _).MapMatches["mag_baku_final"]);
         Assert.True(soldier.Level >= 7, $"level {soldier.Level}");
         Assert.Equal(5, record.Matches);
         Assert.True(soldier.CareerStats["GameType64"]["EnemiesKilled"] >= 45);

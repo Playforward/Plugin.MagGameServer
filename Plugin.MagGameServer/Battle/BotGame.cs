@@ -27,6 +27,10 @@ internal sealed partial class BotGame : IDisposable
     internal const double ForwardShare = 0.85;
     public const int RefillDelayMs = 10_000;
     public const int RefillBatch = 4;
+    /// <summary>Tries to get a dropped link to an external brain back before the bots go out [guess: about half a minute].</summary>
+    public const int ReconnectTries = 6;
+    /// <summary>How long a seat offered again after a relink may go unanswered before its bot goes out, ms [guess].</summary>
+    public const int RelinkAnswerMs = 10_000;
 
     private readonly MagGameComponent _host;
     private readonly MagGame _game;
@@ -43,6 +47,8 @@ internal sealed partial class BotGame : IDisposable
     private readonly List<EventRecord> _events = [];
     private readonly Random _random = new();
     private BotObjectives? _objectives;
+    private BotBarriers? _barriers;
+    private bool _sentPostMatch;
     private readonly List<(Bot Bot, BotObjectives.Entry Entry, bool Start)> _work = [];
     private readonly List<(Bot Bot, CommandRecord Command)> _uses = [];
     private readonly List<ChoiceMessage> _choices = [];
@@ -72,6 +78,11 @@ internal sealed partial class BotGame : IDisposable
     private readonly List<PlayerInfo> _pendingPlayers = [];
     /// <summary>The brain's loadout answers (spec 5.4), applied on the tick thread.</summary>
     private readonly Queue<LoadoutUpdateMessage> _loadoutUpdates = new();
+    /// <summary>The brain's WELCOME after the link came back (external brain only), for the tick loop to act on.</summary>
+    private Welcome? _relink;
+    /// <summary>Slots offered again after a relink and not yet answered, and since when (host ms).</summary>
+    private readonly HashSet<int> _relinkWaiting = [];
+    private uint _relinkAt;
 
     public BotGame(MagGameComponent host, MagGame game, GridMap map)
     {
@@ -128,6 +139,26 @@ internal sealed partial class BotGame : IDisposable
         _spreads = WeaponSpreadTable.For(_data.Version);
         _guns = BotTurret.Catalog.For(_host.BotVehicles(_game), _spreads.Find, _data);
         _gearSpecs = BotGear.Manifest(_data, Magazine).ToDictionary(s => s.Id);
+        if (_objectives is not null)
+            _barriers = new BotBarriers(_objectives, _objectives.States);
+    }
+
+    internal void SetObjectivesForTest(BotObjectives objectives)
+    {
+        _objectives = objectives;
+        _barriers = new BotBarriers(objectives, objectives.States);
+    }
+
+    internal void PollBarriersAndPhaseForTest(AttachClient? attach = null)
+    {
+        AttachClient? target = attach ?? _attach;
+        if (_barriers?.PollChanges(_vehicleSnapshots) is { } barrierUpdate)
+            target?.SendNavBarriers(barrierUpdate);
+        if (_game.Ended && !_sentPostMatch)
+        {
+            _sentPostMatch = true;
+            target?.SendPhase(new PhaseMessage { Phase = "scoreboard" });
+        }
     }
 
     internal void EnqueueBrainLeaveForTest(int slot, string? reason = null)
@@ -136,12 +167,18 @@ internal sealed partial class BotGame : IDisposable
             _brainLeaves.Enqueue((slot, reason));
     }
 
-    public bool Start(string host, int port, int fillPerTeam, MagClientVersion version)
+    /// <param name="reconnect">
+    /// Get the link back when it drops (WO-2026-12-14 A.4). Only for a brain
+    /// in its own process (MagBotSettings.BrainHost set), which can restart
+    /// under a running match; the brain started in this process cannot.
+    /// </param>
+    public bool Start(string host, int port, int fillPerTeam, MagClientVersion version, bool reconnect = false)
     {
         _fillTo = fillPerTeam;
         _shortSince = new uint[_game.TeamCount];
         _data = GameData.For(version);
         _objectives = _host.BotObjectivesFor(_game);
+        _barriers = new BotBarriers(_objectives, _objectives.States);
         _trapped = TrappedPoints(_game.Level, _map, SpawnExits());
         _spreads = WeaponSpreadTable.For(version);
         _guns = BotTurret.Catalog.For(_host.BotVehicles(_game), _spreads.Find, _data);
@@ -153,7 +190,25 @@ internal sealed partial class BotGame : IDisposable
         attach.ChoiceReplied += OnChoiceReply;
         attach.ActReceived += OnActReceived;
         attach.LoadoutUpdateReceived += update => { lock (_gate) _loadoutUpdates.Enqueue(update); };
-        attach.Disconnected += _ => _stop = true;
+        if (reconnect)
+        {
+            // About half a minute of tries (0.5, 1, 2, 4, 8, 16 s), then the bots go out as before and a new start is tried every 5 s.
+            attach.Reconnect = new ReconnectPolicy { MaxAttempts = ReconnectTries };
+            attach.Reconnected += welcome => { lock (_gate) _relink = welcome; };
+            attach.ReconnectGaveUp += () =>
+            {
+                Log.Warning("[mag/bots] game {Game}: the brain did not come back; taking the bots out", _game.Id);
+                _stop = true;
+            };
+        }
+        attach.Disconnected += error =>
+        {
+            if (attach.Reconnect is null)
+                _stop = true;
+            else if (_disposed == 0)
+                Log.Warning("[mag/bots] game {Game}: the link to the brain went down ({Error}); its bots stand still while it comes back",
+                    _game.Id, error?.Message ?? "closed");
+        };
         _attach = attach;
 
         try
@@ -234,6 +289,19 @@ internal sealed partial class BotGame : IDisposable
         }
     }
 
+    /// <summary>What a teammate's hit does here (the level's FriendlyFireDamageMultiplier), for the brain's friendly-fire habits; null if the level does not say.</summary>
+    private float? FriendlyFireShare()
+    {
+        try
+        {
+            return _game.LevelData.FriendlyFireDamageMultiplier;
+        }
+        catch (KeyNotFoundException)
+        {
+            return null;
+        }
+    }
+
     internal Manifest Manifest(MagClientVersion version) => new()
     {
         Title = "mag",
@@ -252,7 +320,7 @@ internal sealed partial class BotGame : IDisposable
                 Move = new MoveSpec { WalkMS = RunSpeed, SprintMS = SprintSpeed, CrouchMS = CrouchSpeed },
             },
         },
-        Teams = new TeamsSpec { Ids = [.. Enumerable.Range(0, _game.TeamCount)], Hostile = [.. HostilePairs()] },
+        Teams = new TeamsSpec { Ids = [.. Enumerable.Range(0, _game.TeamCount)], Hostile = [.. HostilePairs()], FriendlyFireShare = FriendlyFireShare() },
         Items = [.. ManifestItems(), .. _guns.Items],
         Vehicles = _guns.Vehicles,
         Abilities = LeaderAbilities(),
@@ -260,6 +328,7 @@ internal sealed partial class BotGame : IDisposable
         Objectives = _objectives?.Any == true ? ["interact", "carry", "score_race"] : ["score_race"],
         Capabilities = ["brain_seat_leave", "staggered_joins"],
         Map = new MapRef { Id = _map.Id, Hash = _map.Hash() },
+        Barriers = _barriers?.BuildManifestBarriers(),
         // Custom loadouts, the Supply Depot and skills (BotLoadoutCatalog): the bots build their own kits.
         LoadoutRules = _host.BotLoadoutRules(_game),
     };
@@ -404,12 +473,40 @@ internal sealed partial class BotGame : IDisposable
         List<(Bot Bot, BotObjectives.Entry? Working)> leaving = [];
         List<(Bot Bot, string? Reason, BotObjectives.Entry? Working)> brainLeft = [];
         List<SeatInfo> asking = [];
+        List<Bot> kept = [];
         lock (_gate)
         {
             while (_taken.TryDequeue(out SeatTake? take))
             {
-                if (_asked.Remove(take.Slot, out int team))
-                    arrived.Add(AddBot(take, team));
+                if (!_asked.Remove(take.Slot, out int team))
+                    continue;
+                _relinkWaiting.Remove(take.Slot);
+                if (_bySlot.TryGetValue(take.Slot, out Bot? already))
+                {
+                    // Offered again after a relink: the same person stays as they are; someone else takes the seat over.
+                    if (string.Equals(already.Seat.AccessKey, take.AccountId, StringComparison.Ordinal))
+                    {
+                        if (take.PartyId is { } party && party >= 0)
+                            _partyOf[take.Slot] = party;
+                        else
+                            _partyOf.Remove(take.Slot);
+                        kept.Add(already);
+                        continue;
+                    }
+                    brainLeft.Add((already, "the brain came back as someone else", Release(already)));
+                }
+                arrived.Add(AddBot(take, team));
+            }
+            // A seat offered after the relink that the brain never answered: that bot has nobody driving it.
+            if (_relinkWaiting.Count > 0 && unchecked((int)(now - _relinkAt)) >= RelinkAnswerMs)
+            {
+                foreach (int slot in _relinkWaiting)
+                {
+                    _asked.Remove(slot);
+                    if (_bySlot.TryGetValue(slot, out Bot? orphan))
+                        brainLeft.Add((orphan, "no seat after the brain came back", Release(orphan)));
+                }
+                _relinkWaiting.Clear();
             }
             if (arrived.Count > 0)
             {
@@ -505,8 +602,85 @@ internal sealed partial class BotGame : IDisposable
             _attach?.SendChoice(offer);
             Log.Information("[mag/bots] game {Game}: {Name} joined team {Team}", _game.Id, bot.Seat.AccountName, bot.Seat.Team);
         }
+        foreach (Bot bot in kept)
+        {
+            // The new brain world knows nothing of this soldier yet: tell it, and offer the next spawn's choice.
+            if (_attach is { } link && _host.BotLoadoutState(bot.Seat, bot.Slot) is { } state)
+                link.SendLoadoutState(state);
+            ChoiceMessage offer;
+            lock (_gate)
+                offer = Offer(bot);
+            _attach?.SendChoice(offer);
+        }
+        if (kept.Count > 0)
+            Log.Information("[mag/bots] game {Game}: {Count} bots kept their seats in the brain's new world", _game.Id, kept.Count);
         if (asking.Count > 0)
             _attach?.SendSeats(new SeatsMessage { Slots = asking });
+    }
+
+    /// <summary>Takes a bot out of the books (under <see cref="_gate"/>); the caller takes it out of the game. Returns what it was working on.</summary>
+    private BotObjectives.Entry? Release(Bot gone)
+    {
+        _bots.Remove(gone);
+        _bySlot.Remove(gone.Slot);
+        _bySeat.Remove(gone.Seat);
+        _partyOf.Remove(gone.Slot);
+        BotObjectives.Entry? working = gone.Working;
+        gone.Working = null;
+        gone.Vehicle = null;
+        gone.VehicleSeat = -1;
+        gone.Motion = null;
+        return working;
+    }
+
+    /// <summary>
+    /// The link came back (<see cref="AttachClient.Reconnected"/>): the brain
+    /// has a new world with nobody in it. Tell it the game again (objectives,
+    /// the people, the phase) and offer every bot's seat once more, same slot
+    /// and team; <see cref="Rebalance"/> keeps a bot the brain gives back to
+    /// the same person and swaps the rest.
+    /// </summary>
+    private void Relink(Welcome welcome)
+    {
+        if (!welcome.MapLoaded)
+        {
+            Log.Warning("[mag/bots] game {Game}: the brain came back without the map package for {Level}; taking the bots out", _game.Id, _map.Id);
+            _stop = true;
+            return;
+        }
+        List<SeatInfo> wanted = [];
+        lock (_gate)
+        {
+            _worldId = welcome.WorldId;
+            _taken.Clear();
+            _brainLeaves.Clear();
+            _asked.Clear();
+            _humansSent.Clear(); // every person is told again
+            _relinkWaiting.Clear();
+            foreach (Bot bot in _bots)
+            {
+                _asked[bot.Slot] = bot.Seat.Team;
+                _relinkWaiting.Add(bot.Slot);
+                wanted.Add(new SeatInfo { Slot = bot.Slot, Team = bot.Seat.Team });
+            }
+            _relinkAt = _host.Now;
+        }
+        _attach?.SendObjectives(_objectives?.Any == true ? _objectives.Message() : new ObjectivesMessage());
+        if (_barriers?.PollChanges(_vehicleSnapshots, forceFull: true) is { } fullBarriers)
+            _attach?.SendNavBarriers(fullBarriers);
+        if (wanted.Count > 0)
+            _attach?.SendSeats(new SeatsMessage { Slots = wanted });
+        if (_game.Ended)
+        {
+            _sentPostMatch = true;
+            _attach?.SendPhase(new PhaseMessage { Phase = "scoreboard" });
+        }
+        else
+        {
+            _sentPostMatch = false;
+            _attach?.SendPhase(new PhaseMessage { Phase = "live" });
+        }
+        Log.Information("[mag/bots] game {Game}: the brain is back (world {World}); offered its {Count} bot seats again", _game.Id, _worldId, wanted.Count);
     }
 
     private void TickLoop()
@@ -529,7 +703,14 @@ internal sealed partial class BotGame : IDisposable
                 next = Math.Max(next + 1000 / TickHz, now - 100);
                 _tick++;
 
+                Welcome? relink;
+                lock (_gate)
+                    (relink, _relink) = (_relink, null);
+                if (relink is not null)
+                    Relink(relink);
+
                 SnapshotVehicles();
+                PollBarriersAndPhaseForTest();
                 bool pendingSeats;
                 lock (_gate)
                 {
@@ -537,7 +718,7 @@ internal sealed partial class BotGame : IDisposable
                     if (!_game.Ended)
                         Step();
                     Fill(observe, batch);
-                    pendingSeats = _taken.Count > 0 || _brainLeaves.Count > 0;
+                    pendingSeats = _taken.Count > 0 || _brainLeaves.Count > 0 || _relinkWaiting.Count > 0;
                 }
                 DoVehicleMoves();
                 DoShots();
@@ -701,7 +882,7 @@ internal sealed partial class BotGame : IDisposable
             Stance(bot, now); // BotStance.cs
             Turn(bot);
             if (bot.Parachuting)
-                Descend(bot);
+                Descend(bot, _map, at => OutOfBounds(bot.Seat.Team, at) || IntoVehicle(at));
             else
             {
                 Walk(bot);

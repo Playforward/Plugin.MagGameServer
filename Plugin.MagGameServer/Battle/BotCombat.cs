@@ -134,7 +134,9 @@ internal sealed partial class BotGame
         MagReservation? hit = null;
         foreach (MagReservation other in _game.Seats)
         {
-            if (ReferenceEquals(other, bot.Seat) || !other.Alive || !other.CharacterCreated || other.Team == bot.Seat.Team || other.Position is not { } position)
+            // Teammates too (2026-12-15): a bullet hits whoever is first in the line, and MAG's
+            // FriendlyFireDamageMultiplier (0.5 in every rule set) decides what a friend takes (BotShot).
+            if (ReferenceEquals(other, bot.Seat) || !other.Alive || !other.CharacterCreated || other.Position is not { } position)
                 continue;
             if (_riding.Contains(other.CharacterIndex))
                 continue;

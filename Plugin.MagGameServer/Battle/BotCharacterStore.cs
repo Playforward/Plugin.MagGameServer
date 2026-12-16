@@ -21,6 +21,8 @@ internal sealed class BotCharacterRecord
     /// <summary>Catalog ids and award ids new since the last loadout state (BotLoadoutCatalog ids, "medal:N", "ribbon:N", "level:N").</summary>
     public List<string> RecentUnlocks { get; set; } = [];
     public int Matches { get; set; }
+    /// <summary>Matches played on each level (2026-12-15), told to the brain for how well the bot knows the map (LOADOUT_STATE map_matches).</summary>
+    public Dictionary<string, int> MapMatches { get; set; } = [];
     public DateTime LastPlayed { get; set; }
 }
 

@@ -1,5 +1,6 @@
 using System.Numerics;
 using BotBrain.Core;
+using BotBrain.Protocol;
 using BotBrain.Maps;
 using Plugin.MagGameServer.Battle;
 using Plugin.MagGameServer.Protocol;
@@ -146,6 +147,68 @@ public sealed class BotTests(GameServerFixture fixture)
         Assert.True(bot.Height > 2.5f && bot.Position.X < 21f, $"it should be up on the deck, at {bot.Position} height {bot.Height:F1}");
     }
 
+    /// <summary>
+    /// Rule 9 (2026-12-15): the game server runs on its own. With bots on but no brain
+    /// set, a person joins, is placed and spawns, no bot ever sits, and nothing fails;
+    /// and the game server's assembly does not reference BotBrain.Core at all.
+    /// </summary>
+    [Fact]
+    public async Task A_person_plays_with_no_brain_and_no_bots()
+    {
+        Assert.DoesNotContain(typeof(MagGameComponent).Assembly.GetReferencedAssemblies(), a => a.Name == "BotBrain.Core");
+
+        string maps = Directory.CreateTempSubdirectory("mag-nobrain-maps").FullName;
+        new DirectoryMapStore(maps).Save(FlatMap());
+        MagBotSettings bots = fixture.Settings!.Bots;
+        string oldHost = bots.BrainHost;
+        bots.MapDirectory = maps;
+        bots.BrainHost = "";
+        bots.FillPerTeam = 3;
+        bots.Enabled = true;
+        try
+        {
+            await using MediusTestClient lobby = new(113);
+            await LoginAsync(lobby, fixture.MapsPort, "MagNoBrainFriend", 96UL);
+            SendPlugin(lobby, w =>
+            {
+                w.WriteU16(Ids.JoinGameRequest);
+                new MapsEnvelope { TransId = 29 }.Write(w);
+                new MagJoinGameRequest(1, MagClientVersion.Retail.GameTypes.IdOf(MagGameTypes.Suppression)!.Value, 0, 0, 0).Write(w);
+            });
+            ZipperBitReader join = await ExpectPluginAsync(lobby, Ids.JoinGameResponse);
+            MapsEnvelope.Read(join);
+            Assert.Equal(0, join.ReadU8());
+            uint gameId = join.ReadU32();
+            join.ReadU16(); join.ReadU16(); ReadFixed(join, 16); join.ReadU16(); join.ReadU32();
+            string accessKey = ReadFixed(join, 17);
+
+            await using MediusTestClient game = new(113);
+            await game.ConnectAsync(fixture.MagGamePort);
+            await game.HandshakeAsync(LobbyFlowFixture.MagAppId, accessToken: accessKey, worldId: gameId);
+            await ExpectPluginAsync(game, Ids.PluginId);
+            await ExpectPluginAsync(game, Ids.ProtocolInfo);
+            SendPlugin(game, w => { w.WriteU16(Ids.ClientClaimReservation); for (int i = 0; i < 48; i++) w.WriteU8(0); });
+            ClientGameInfo.Read(await ExpectPluginAsync(game, Ids.ClientGameInfo));
+            SendPlugin(game, w => { w.WriteU16(Ids.ClientReady); w.WriteBool(true); });
+            SendPlugin(game, w => w.WriteU16(Ids.ClientEnterGame));
+            SendPlugin(game, w => w.WriteU16(Ids.ConfirmRespawn));
+
+            MagGame match = await Until(() => fixture.Server!.Games.FirstOrDefault(g => g.Id == gameId), "the game");
+            MagReservation me = await Until(() => match.Seats.FirstOrDefault(s => !s.IsBot && s.Alive), "the person to spawn", seconds: 40);
+            await Task.Delay(3000, TestContext.Current.CancellationToken); // a few bot passes with no brain to ask
+            Assert.DoesNotContain(match.Seats, s => s.IsBot);
+            Assert.Null(fixture.Component!.BotWorldId(match));
+            Assert.True(me.Alive);
+            match.Release(me);
+        }
+        finally
+        {
+            bots.Enabled = false;
+            bots.BrainHost = oldHost;
+            try { Directory.Delete(maps, recursive: true); } catch { }
+        }
+    }
+
     /// <summary>On the grid, and on the same ground with a navigation mesh (M11 stage 3: the body walks bots on the mesh).</summary>
     [Theory]
     [InlineData(false)]
@@ -165,7 +228,7 @@ public sealed class BotTests(GameServerFixture fixture)
         MagBotSettings bots = fixture.Settings!.Bots;
         bots.MapDirectory = maps;
         string recordings = Directory.CreateTempSubdirectory("mag-bot-recordings").FullName;
-        bots.RecordDirectory = recordings;
+        using TestBrain brain = TestBrain.Attach(bots, maps, record: recordings); // the brain is its own process now (Rule 9)
         bots.FillPerTeam = 3;
         bots.Enabled = true;
         try
@@ -259,7 +322,7 @@ public sealed class BotTests(GameServerFixture fixture)
             await Until(() => seated.Count(b => b.Alive) == 5 ? seated : null, "every bot alive");
             // Every life starts with a 0.4-2.5 s beat of getting oriented (BotBrain cycle 04,
             // 2026-11-18), then 3 m takes under a second: 4 s leaves room for the longest beat.
-            await Task.Delay(4000);
+            await Task.Delay(4000, TestContext.Current.CancellationToken);
             Assert.All(seated, b => Assert.NotNull(b.Position));
             int walked = seated.Count(b => Vector3.Distance(b.Position!.Value, b.LastSpawn!.Value.Position.ToVector()) > 3f);
             Assert.True(walked >= 3, $"only {walked} of 5 bots moved more than 3 m from their spawn point: "
@@ -279,7 +342,7 @@ public sealed class BotTests(GameServerFixture fixture)
             foreach (MagReservation bot in seated)
             {
                 Assert.Contains(items.CategoryOf(bot.Carried!.Items[0]), new[] { "SniperRifle", "MachineGun", "AssaultRifle", "SubMachineGun", "Shotgun" });
-                IReadOnlyList<ushort[]> kits = GameData.For(fixture.Settings.Version).CharacterClasses.Find(bot.Character.Faction, GameData.For(fixture.Settings.Version).CharacterClasses.Mag)!.DefaultLoadouts;
+                IReadOnlyList<ushort[]> kits = GameData.For(fixture.Settings.Version).CharacterClasses.Find(bot.Character!.Faction, GameData.For(fixture.Settings.Version).CharacterClasses.Mag)!.DefaultLoadouts;
                 foreach (MagLoadout own in bot.Character.Loadouts)
                     Assert.Empty(judge.Validate(own, bot.Character, kits));
                 Assert.InRange(bot.Character!.Level, 1, maxLevel);
@@ -427,8 +490,7 @@ public sealed class BotTests(GameServerFixture fixture)
 
         MagBotSettings bots = fixture.Settings!.Bots;
         bots.MapDirectory = maps;
-        bots.RecordDirectory = "";
-        bots.RosterPath = dbPath;
+        TestBrain brain = TestBrain.Attach(bots, maps, roster: dbPath); // the brain is its own process now (Rule 9)
         bots.FillPerTeam = 3;
         bots.Enabled = true;
         try
@@ -476,8 +538,8 @@ public sealed class BotTests(GameServerFixture fixture)
         finally
         {
             bots.Enabled = false;
-            bots.RosterPath = "";
             await Until(() => fixture.Server!.Games.All(g => !g.Seats.Any(s => s.IsBot)) ? fixture : null, "roster test bots to leave");
+            brain.Dispose();
             try { Directory.Delete(maps, recursive: true); } catch { }
             try { Directory.Delete(dbDir, recursive: true); } catch { }
         }
@@ -562,30 +624,36 @@ public sealed class BotTests(GameServerFixture fixture)
 }
 
 /// <summary>
-/// The game's translation of a persona into a soldier (<c>BotPersona</c>):
-/// the level lobby's shape and the skill-buying rule, as pure unit tests over
-/// <see cref="Persona.Generate"/> seeds, so no fixture server is needed and
-/// no bound can flake on a real game's clock-seeded personas.
+/// The game's translation of a bot into a soldier (<see cref="WireBotPersonaSource"/>):
+/// the level lobby's shape, the skill-buying rule and the kit, from the seat's
+/// account id and the hints the brain sends on SEAT_TAKE. Pure unit tests, no
+/// fixture server. (2026-12-15: ported from the half of <c>BotPersona</c> that
+/// rebuilt the brain's persona from BotBrain.Core, now gone, Rule 9.)
 /// </summary>
 public sealed class BotPersonaTests
 {
     /// <summary>The table the fixture server plays with (1.00's, max level 60).</summary>
     private static readonly MagSkillTable Table = MagSkillTable.Embedded(MagClientVersion.Retail);
+    private static readonly WireBotPersonaSource Wire = WireBotPersonaSource.Instance;
+
+    private static BotProfile Profile(int i, SeatTake? hint = null, int? level = null, sbyte faction = 0) =>
+        Wire.BuildProfile($"bot-acct-{31000 + i}", faction, Table, hint, level)!.Value;
 
     [Fact]
     public void Levels_form_a_mixed_lobby()
     {
         const int n = 500;
-        int[] levels = [.. Enumerable.Range(0, n).Select(i => BotPersona.LevelOf(Persona.Generate((ulong)(31000 + i)), Table.MaxLevel))];
+        int[] levels = [.. Enumerable.Range(0, n).Select(i => Profile(i).Level)];
         Assert.All(levels, level => Assert.InRange(level, 1, Table.MaxLevel));
-        // The curve is a [guess]: mostly mid levels, a visible minority of
-        // rookies, a few veterans. Bounds are far inside what the curve draws
-        // (about 9% below 16 and 7% above 55 over 2000 seeds), so a persona
-        // re-roll does not flip them by chance.
+        // The curve is a [guess]: mostly mid levels, a visible minority of rookies, a few veterans.
         Assert.True(levels.Count(l => l < 16) >= n / 20, $"only {levels.Count(l => l < 16)} of {n} below level 16");
         Assert.True(levels.Count(l => l > 55) >= n / 100, $"only {levels.Count(l => l > 55)} of {n} above level 55");
         Assert.True(levels.Count(l => l is >= 16 and <= 55) > n / 2,
             $"only {levels.Count(l => l is >= 16 and <= 55)} of {n} in the middle of the lobby");
+        // The brain's skill hint moves the level: a -2 bot well below a +2 one.
+        double low = Enumerable.Range(0, 200).Average(i => Profile(i, new SeatTake { Skill = -2f }).Level);
+        double high = Enumerable.Range(0, 200).Average(i => Profile(i, new SeatTake { Skill = 2f }).Level);
+        Assert.True(high > low + 30, $"skill +2 averages level {high:F1}, skill -2 {low:F1}");
     }
 
     [Fact]
@@ -593,15 +661,12 @@ public sealed class BotPersonaTests
     {
         foreach (int i in Enumerable.Range(0, 200))
         {
-            Persona persona = Persona.Generate((ulong)(31000 + i));
-            sbyte faction = (sbyte)(i % 3);
-            int level = BotPersona.LevelOf(persona, Table.MaxLevel);
-            (uint[] bits, byte unspent) = BotPersona.BuySkills(persona, level, faction, Table);
+            BotProfile p = Profile(i, faction: (sbyte)(i % 3));
             int spent = Table.Skills
-                .Where(s => s.Id is >= 0 and < MagCharacter.SkillCount && (bits[s.Id >> 5] & (1u << (s.Id & 31))) != 0)
+                .Where(s => s.Id is >= 0 and < MagCharacter.SkillCount && (p.Skills[s.Id >> 5] & (1u << (s.Id & 31))) != 0)
                 .Sum(s => s.Cost);
-            Assert.True(spent <= BotPersona.PointsOf(level), $"{persona.Name}: spent {spent} of {BotPersona.PointsOf(level)} points");
-            Assert.Equal(BotPersona.PointsOf(level) - spent, unspent);
+            Assert.True(spent <= BotPersona.PointsOf(p.Level), $"bot {i}: spent {spent} of {BotPersona.PointsOf(p.Level)} points");
+            Assert.Equal(BotPersona.PointsOf(p.Level) - spent, p.UnspentSkillPoints);
         }
     }
 
@@ -612,10 +677,8 @@ public sealed class BotPersonaTests
         int low = 0, high = 0;
         foreach (int i in Enumerable.Range(0, n))
         {
-            Persona persona = Persona.Generate((ulong)(31000 + i));
-            sbyte faction = (sbyte)(i % 3);
-            low += Purchased(BotPersona.BuySkills(persona, 1, faction, Table).Skills);
-            high += Purchased(BotPersona.BuySkills(persona, Table.MaxLevel, faction, Table).Skills);
+            low += Purchased(Profile(i, level: 1, faction: (sbyte)(i % 3)).Skills);
+            high += Purchased(Profile(i, level: Table.MaxLevel, faction: (sbyte)(i % 3)).Skills);
         }
         Assert.True(high > low, $"a level-{Table.MaxLevel} bot bought {high / (float)n:F1} skills on average, a level-1 bot {low / (float)n:F1}");
     }
@@ -623,34 +686,22 @@ public sealed class BotPersonaTests
     [Fact]
     public void The_kit_follows_the_style()
     {
-        Dictionary<string, int> kits = [];
-        for (ulong seed = 0; seed < 2000; seed++)
-        {
-            Persona persona = Persona.Generate(seed);
-            int kit = BotPersona.KitOf(persona);
-            if (!kits.TryAdd(persona.Style, kit))
-                Assert.Equal(kits[persona.Style], kit); // the same style always carries the same kit
-        }
-        Assert.Equal(1, kits["camper"]);     // the marksman's kit
-        Assert.Equal(2, kits["menace"]);     // the machine-gunner's
-        Assert.Equal(2, kits["gearhead"]);   // the machine-gunner's
-        Assert.Equal(0, kits["rusher"]);
-        Assert.Equal(0, kits["duelist"]);
-        Assert.Equal(0, kits["flanker"]);
-        Assert.Equal(0, kits["medic"]);
-        Assert.Equal(0, kits["breacher"]);
-        Assert.Equal(0, kits["casual"]);
-        Assert.Equal(0, kits["wildcard"]);
+        int Kit(string archetype) => Profile(1, new SeatTake { Archetype = archetype }).Kit;
+        Assert.Equal(1, Kit("camper"));     // the marksman's kit
+        Assert.Equal(2, Kit("menace"));     // the machine-gunner's
+        Assert.Equal(2, Kit("gearhead"));   // the machine-gunner's
+        foreach (string style in new[] { "rusher", "duelist", "flanker", "medic", "breacher", "casual", "wildcard" })
+            Assert.Equal(0, Kit(style));
     }
 
     [Fact]
-    public void An_account_id_that_is_not_a_bots_rebuilds_nothing()
+    public void A_bot_is_the_same_soldier_every_time_and_a_blank_id_is_none()
     {
-        // The caller seats the bare soldier for these: kit 0, level 1, no skills.
-        Assert.Null(BotPersona.Of(null));
-        Assert.Null(BotPersona.Of("player-42"));
-        Assert.Null(BotPersona.Of("bot-1-2")); // an older body's seat id, bot-{game}-{slot}
-        Assert.Null(BotPersona.Of("bot-xyz"));
+        Assert.Null(Wire.BuildProfile(null, 0, Table));
+        Assert.Null(Wire.BuildProfile(" ", 0, Table));
+        BotProfile a = Profile(7), b = Profile(7);
+        Assert.Equal((a.Kit, a.Level, a.UnspentSkillPoints), (b.Kit, b.Level, b.UnspentSkillPoints));
+        Assert.Equal(a.Skills, b.Skills);
     }
 
     private static int Purchased(uint[] bits) => bits.Sum(word => System.Numerics.BitOperations.PopCount(word));

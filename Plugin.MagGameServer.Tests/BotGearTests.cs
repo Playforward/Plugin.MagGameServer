@@ -1,4 +1,3 @@
-using BotBrain.Core;
 using BotBrain.Protocol;
 using Plugin.MagGameServer.Battle;
 using Plugin.Medius.Extensions.Mag;
@@ -90,22 +89,17 @@ public sealed class BotGearTests
         }
     }
 
-    /// <summary>A medic at heart buys the Resuscitation skill before anything else, so its medkit can revive; others' skills are as before.</summary>
+    /// <summary>A medic at heart (the brain's affinity hint) buys the Resuscitation skill before anything else, so its medkit can revive.</summary>
     [Fact]
     public void A_medic_at_heart_buys_resuscitation_first()
     {
-        int medics = 0;
-        for (ulong seed = 0; seed < 400; seed++)
+        MagSkill first = Table.Skills.First(s => s.Factions.FirstOrDefault(f => f.Available)?.Modifiers.ContainsKey("kCharModResuscitatePercent") == true);
+        SeatTake medic = new() { Archetype = "medic", Affinities = new Dictionary<string, float> { ["medic"] = 0.9f } };
+        for (int i = 0; i < 60; i++)
         {
-            Persona persona = Persona.Generate(seed);
-            if (GearHabits.Of(persona).Medic < BotPersona.GearMinded)
-                continue;
-            medics++;
-            (uint[] bits, _) = BotPersona.BuySkills(persona, 1, 0, Table);
-            MagSkill first = Table.Skills.First(s => s.Factions.FirstOrDefault(f => f.Available)?.Modifiers.ContainsKey("kCharModResuscitatePercent") == true);
-            Assert.True((bits[first.Id >> 5] & (1u << (first.Id & 31))) != 0, $"{persona.Name} (medic {GearHabits.Of(persona).Medic:F2}) has no Resuscitation at level 1");
+            BotProfile p = WireBotPersonaSource.Instance.BuildProfile($"bot-medic-{i}", 0, Table, medic, levelOverride: 1)!.Value;
+            Assert.True((p.Skills[first.Id >> 5] & (1u << (first.Id & 31))) != 0, $"medic {i} has no Resuscitation at level 1");
         }
-        Assert.True(medics > 40, $"only {medics} of 400 personas are medics at heart");
     }
 
     /// <summary>E0b: a projectile's token is the client's string hash (crc32 of the lowercased name), checked on a vehicle type's known token.</summary>

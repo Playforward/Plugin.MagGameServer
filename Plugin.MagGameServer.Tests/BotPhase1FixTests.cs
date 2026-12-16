@@ -112,7 +112,7 @@ public sealed class BotPhase1FixTests(GameServerFixture fixture)
                 }
             }
             catch (Exception e) { controlError = e; }
-        });
+        }, TestContext.Current.CancellationToken);
 
         Task vehicleMutator = Task.Run(() =>
         {
@@ -140,7 +140,7 @@ public sealed class BotPhase1FixTests(GameServerFixture fixture)
                 }
             }
             catch (Exception e) { vehicleError = e; }
-        });
+        }, TestContext.Current.CancellationToken);
 
         ObserveFrame observe = new();
         EventBatch batch = new();

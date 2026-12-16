@@ -26,14 +26,16 @@
     <ProjectReference Include="../../Plugin.Medius/Plugin.Medius/Plugin.Medius.csproj" Private="false" />
   </ItemGroup>
 
-  <!-- BotBrain (a sibling folder): the bots' brain and the protocol the game
-       server speaks to it as their body (Battle/BotGame.cs). Its three
+  <!-- BotBrain (a sibling folder): the protocol the game server speaks to the
+       bots' brain as their body (Battle/BotGame.cs), the body kit, and the map
+       packages its bots walk on. Not BotBrain.Core: the brain is its own
+       process (BotBrain.Host, Bots.BrainHost), so the game server runs with
+       humans only when no brain is there (Rule 9, 2026-12-15). These three
        assemblies are deployed to ServerApp's Dependencies folder. -->
   <ItemGroup>
     <ProjectReference Include="../../BotBrain/BotBrain.Protocol/BotBrain.Protocol.csproj" />
     <ProjectReference Include="../../BotBrain/BotBrain.Maps/BotBrain.Maps.csproj" />
     <ProjectReference Include="../../BotBrain/BotBrain.BodyKit/BotBrain.BodyKit.csproj" />
-    <ProjectReference Include="../../BotBrain/BotBrain.Core/BotBrain.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

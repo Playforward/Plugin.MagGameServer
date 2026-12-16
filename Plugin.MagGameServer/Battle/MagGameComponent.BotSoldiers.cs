@@ -93,7 +93,7 @@ public sealed partial class MagGameComponent
         if (seat.Character is not { } soldier)
             return;
         BotCharacterRecord? record = RecordOf(seat);
-        BotSoldiers.RecordGame(soldier, record, game);
+        BotSoldiers.RecordGame(soldier, record, game, seat.Game?.Level);
         Log.Information("[mag/bots] {Name}'s {GameType} game ({Result}) added to its career{Ribbons}; {Medals} medals", soldier.Name, game.GameType,
             game.Result ?? "left early", game.Ribbons is { Count: > 0 } r ? $", ribbons {string.Join(",", r)}" : "", record?.Medals.Count ?? 0);
         BotCharacters.SaveSoon();

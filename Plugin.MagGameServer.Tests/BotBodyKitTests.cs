@@ -65,14 +65,14 @@ public sealed class BotBodyKitTests(GameServerFixture fixture)
                     frames.WriteJson(MessageType.SeatTake, new SeatTake { Slot = 1, Name = "StaggerTwo", AccountId = "bot-s2" });
                 }
             }
-        });
+        }, TestContext.Current.CancellationToken);
 
         using BotGame body = new(host, game, FlatMap(levelData.Level));
         try
         {
             // Start() returns true immediately without blocking on SeatTake.
             Assert.True(body.Start("127.0.0.1", port, fillPerTeam: 1, fixture.Settings!.Version));
-            await seatsRequested.Task.WaitAsync(TimeSpan.FromSeconds(3));
+            await seatsRequested.Task.WaitAsync(TimeSpan.FromSeconds(3), TestContext.Current.CancellationToken);
             Assert.Equal(0, body.Count);
             Assert.Equal(42, body.WorldId);
 
@@ -93,7 +93,102 @@ public sealed class BotBodyKitTests(GameServerFixture fixture)
             Volatile.Write(ref stop, true);
             allowFirstSeat.Set();
             body.Dispose();
-            await brainTask.WaitAsync(TimeSpan.FromSeconds(3));
+            await brainTask.WaitAsync(TimeSpan.FromSeconds(3), TestContext.Current.CancellationToken);
+        }
+    }
+
+    /// <summary>
+    /// WO-2026-12-14 A.4: attached to an external brain, a body whose brain
+    /// restarts mid-match gets the link back by itself, tells the new world
+    /// the game again and offers the same seats; a bot the new world gives
+    /// back to the same person keeps its soldier, the other is swapped.
+    /// </summary>
+    [Fact]
+    public async Task Mag_BotGame_gets_its_link_back_after_an_external_brain_restarts_mid_match()
+    {
+        CancellationToken ct = TestContext.Current.CancellationToken;
+        MagGameComponent host = fixture.Component!;
+        GameTypeRules rules = host.Data.GameTypes.Find(MagGameTypes.Suppression)!;
+        GameLevelData levelData = rules.Levels.First();
+        MagGame game = new((uint)Random.Shared.Next(10000, 999999), rules, levelData, GameLevels.Valor, GameLevels.Sver, host.Now);
+
+        using TcpListener listener = new(IPAddress.Loopback, 0);
+        listener.Start();
+        int port = ((IPEndPoint)listener.LocalEndpoint).Port;
+
+        ManualResetEventSlim dropFirst = new(false);
+        List<int> reofferedSlots = [];
+        List<MessageType> secondLink = [];
+        bool stop = false;
+        Task brainTask = Task.Run(() =>
+        {
+            // The first brain: seats two bots, then dies without a BYE.
+            using (TcpClient first = listener.AcceptTcpClient())
+            {
+                FrameStream frames = new(first.GetStream());
+                while (frames.Read(out MessageType type, out ReadOnlyMemory<byte> _))
+                {
+                    if (type == MessageType.Hello)
+                        frames.WriteJson(MessageType.Welcome, new Welcome { WorldId = 42, MapLoaded = true });
+                    else if (type == MessageType.Seats)
+                    {
+                        frames.WriteJson(MessageType.SeatTake, new SeatTake { Slot = 0, Name = "KeepMe", AccountId = "bot-keep" });
+                        frames.WriteJson(MessageType.SeatTake, new SeatTake { Slot = 1, Name = "SwapMe", AccountId = "bot-swap-a" });
+                        break;
+                    }
+                }
+                dropFirst.Wait(5000);
+                first.Client.Close(); // the brain process is gone
+            }
+            // The restarted brain on the same port: a new world, the same seats offered.
+            using TcpClient second = listener.AcceptTcpClient();
+            using FrameStream again = new(second.GetStream());
+            while (!Volatile.Read(ref stop) && again.Read(out MessageType type, out ReadOnlyMemory<byte> payload))
+            {
+                lock (secondLink)
+                    secondLink.Add(type);
+                if (type == MessageType.Bye)
+                    break;
+                if (type == MessageType.Hello)
+                    again.WriteJson(MessageType.Welcome, new Welcome { WorldId = 43, MapLoaded = true });
+                else if (type == MessageType.Seats)
+                {
+                    SeatsMessage seats = System.Text.Json.JsonSerializer.Deserialize<SeatsMessage>(payload.Span, BotBrain.Protocol.Json.Options)!;
+                    lock (secondLink)
+                        reofferedSlots.AddRange(seats.Slots.Select(x => x.Slot));
+                    again.WriteJson(MessageType.SeatTake, new SeatTake { Slot = 0, Name = "KeepMe", AccountId = "bot-keep" });
+                    again.WriteJson(MessageType.SeatTake, new SeatTake { Slot = 1, Name = "Swapped", AccountId = "bot-swap-b" });
+                }
+            }
+        }, ct);
+
+        using BotGame body = new(host, game, FlatMap(levelData.Level));
+        try
+        {
+            Assert.True(body.Start("127.0.0.1", port, fillPerTeam: 1, fixture.Settings!.Version, reconnect: true));
+            Assert.True(SpinWait.SpinUntil(() => body.Count == 2, TimeSpan.FromSeconds(5)), "the first brain's bots never sat");
+            MagReservation kept = Assert.Single(game.Seats, s => s.AccountName == "KeepMe");
+
+            dropFirst.Set();
+            Assert.True(SpinWait.SpinUntil(() => body.WorldId == 43, TimeSpan.FromSeconds(10)), "the link did not come back");
+            Assert.True(SpinWait.SpinUntil(() => game.Seats.Any(s => s.AccountName == "Swapped") && !game.Seats.Any(s => s.AccountName == "SwapMe"),
+                TimeSpan.FromSeconds(5)), "the seat given to someone else was not swapped");
+            Assert.True(body.Running);
+            Assert.Equal(2, body.Count);
+            Assert.Same(kept, Assert.Single(game.Seats, s => s.AccountName == "KeepMe")); // the same soldier, never taken out
+            lock (secondLink)
+            {
+                Assert.Equal([0, 1], reofferedSlots.Order());
+                Assert.Contains(MessageType.Objectives, secondLink);
+                Assert.Contains(MessageType.Phase, secondLink);
+            }
+        }
+        finally
+        {
+            Volatile.Write(ref stop, true);
+            dropFirst.Set();
+            body.Dispose();
+            await brainTask.WaitAsync(TimeSpan.FromSeconds(5), ct);
         }
     }
 

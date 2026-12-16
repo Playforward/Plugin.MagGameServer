@@ -140,6 +140,8 @@ internal sealed class BotSoldierRules(GameData data, MagSettings settings)
                 UnlockedAwards = awards.Count > 0 ? awards : null,
                 RecentUnlocks = record?.RecentUnlocks is { Count: > 0 } recent ? [.. recent] : null,
                 CareerSummary = career.Count > 0 ? career : null,
+                Challenges = BotChallenges.Of(data.Awards, career) is { Count: > 0 } challenges ? challenges : null, // BotChallenges.cs
+                MapMatches = record?.MapMatches is { Count: > 0 } maps ? new Dictionary<string, int>(maps) : null, // how well it knows each map
                 CurrentProfileSlots = record?.ProfilePicked == true
                     ? new Dictionary<string, List<string>> { [BotLoadoutCatalog.Head] = [$"head:{soldier.HeadId}"], [BotLoadoutCatalog.Voice] = [$"voice:{soldier.VoiceId}"] }
                     : null,
@@ -271,7 +273,7 @@ internal sealed class BotSoldierRules(GameData data, MagSettings settings)
     }
 
     /// <summary>A game to the career, as the lobby's RecordGame does for a person: stats, ribbons and their CP; then medals newly won.</summary>
-    public void RecordGame(MagCharacter soldier, BotCharacterRecord? record, MagGameRecord game)
+    public void RecordGame(MagCharacter soldier, BotCharacterRecord? record, MagGameRecord game, string? level = null)
     {
         lock (soldier)
         {
@@ -290,6 +292,8 @@ internal sealed class BotSoldierRules(GameData data, MagSettings settings)
                     record.RecentUnlocks.Add($"medal:{medal}");
                 }
             record.Matches++;
+            if (!string.IsNullOrEmpty(level))
+                record.MapMatches[level] = record.MapMatches.GetValueOrDefault(level) + 1;
             record.LastPlayed = DateTime.UtcNow;
         }
     }

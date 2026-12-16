@@ -78,7 +78,10 @@ public sealed class BotSpawnTests
         }
     }
 
-    /// <summary>Under the canopy a bot comes straight down, a few metres a second, and is on its feet at the floor.</summary>
+    /// <summary>
+    /// Under the canopy a bot comes down a few metres a second and flies on the way it faces, as the owner
+    /// did (live Baku 2026-12-15: 45-55 m forward from 80 m up), and is on its feet at the floor.
+    /// </summary>
     [Fact]
     public void A_bot_from_a_drop_zone_comes_down_by_parachute_and_lands()
     {
@@ -99,9 +102,44 @@ public sealed class BotSpawnTests
         Assert.False(bot.Parachuting);
         Assert.Equal(117, bot.Height);
         Assert.Equal(42, bot.Polygon);
-        Assert.Equal(new Vector2(10, 20), bot.Position);
         float seconds = ticks / (float)BotGame.TickHz;
         Assert.InRange(seconds, 43f / 8f, 43f / 3f); // 43 m at 3 to 8 m/s
+        // Yaw 0 and no stick: on along +x, most of the glide's speed over the whole way down.
+        Assert.InRange(bot.Position.X - 10, 0.75f * BotGame.ParachuteGlide * seconds, BotGame.ParachuteGlide * seconds);
+        Assert.InRange(bot.Position.Y, 19.9f, 20.1f);
+        Assert.True(bot.Velocity.Length() <= BotGame.RunSpeed + 0.01f, "lands at a run, not the glide");
+    }
+
+    /// <summary>
+    /// Over a map: bots dropped at one spot facing different ways, or steered by the stick, land far apart
+    /// on the floor under where they came down; one flying at a wall stops at it and comes down there.
+    /// </summary>
+    [Fact]
+    public void Parachutists_steer_and_spread_and_stop_at_walls()
+    {
+        TriangleMesh flat = new(
+            [new(-200, -200, 10), new(200, -200, 10), new(200, 200, 10), new(-200, 200, 10),
+             new(30, -50, 0), new(30, 50, 0), new(30, 50, 200), new(30, -50, 200)],
+            [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); // a floor at 10 m and a wall across x = 30
+        GridMap map = MeshMapBuilder.Build("chute", flat, [new MapSeed(new(0, 0, 10.5f), 0, 1)], new MeshMapOptions { CellSize = 2f }, out _);
+        Bot Drop(float yaw, float moveX = 0, float moveY = 0)
+        {
+            Bot b = new(new MagReservation("bot-chute", 1, "Chute", 1, 0, DateTime.MaxValue, 0) { Game = null! }, 0)
+            {
+                Position = new Vector2(0, 0), Height = 60, Yaw = yaw, MoveX = moveX, MoveY = moveY,
+                Parachuting = true, LandHeight = 10,
+            };
+            for (int t = 0; b.Parachuting && t < 60 * BotGame.TickHz; t++)
+                BotGame.Descend(b, map);
+            Assert.False(b.Parachuting);
+            Assert.InRange(b.Height, 9.5f, 10.5f);
+            return b;
+        }
+        Bot north = Drop(MathF.PI / 2), south = Drop(-MathF.PI / 2), right = Drop(MathF.PI / 2, moveX: 1f);
+        Assert.True(Vector2.Distance(north.Position, south.Position) > 80f, $"landed at {north.Position} and {south.Position}");
+        Assert.True(right.Position.X > 15f && right.Position.X < 30f, $"steered right (+x) and stopped at the wall: {right.Position}");
+        Bot atWall = Drop(0f);
+        Assert.InRange(atWall.Position.X, 20f, 30f); // flew at the wall, came down in front of it
     }
 
     /// <summary>
@@ -165,7 +203,7 @@ public sealed class BotSpawnTests
     /// Needs the built package (RE-Work/mag/v212/maps/v3, or MAG_BOT_MAPS).
     /// </summary>
     [Fact]
-    public void Spawn_points_with_no_way_off_are_found_on_the_map()
+    public async Task Spawn_points_with_no_way_off_are_found_on_the_map()
     {
         const string level = "mag_voz_final";
         string dir = Environment.GetEnvironmentVariable("MAG_BOT_MAPS")
@@ -174,7 +212,7 @@ public sealed class BotSpawnTests
         if (file is null)
             Assert.Skip($"no map package for {level} in {dir} (set MAG_BOT_MAPS)");
         GridMap map = GridMap.Deserialize(File.ReadAllBytes(file));
-        IReadOnlySet<ushort> trapped = BotGame.TrappedPoints(level, map).Result;
+        IReadOnlySet<ushort> trapped = await BotGame.TrappedPoints(level, map);
         Assert.Equal(new ushort[] { 32, 35, 39, 42 }, trapped.Order().ToArray());
     }
 
@@ -185,7 +223,7 @@ public sealed class BotSpawnTests
     /// trapped origin with an open exit is not trapped.
     /// </summary>
     [Fact]
-    public void A_bunker_spawn_is_judged_by_its_exit()
+    public async Task A_bunker_spawn_is_judged_by_its_exit()
     {
         const string level = "mag_voz_final";
         string dir = Environment.GetEnvironmentVariable("MAG_BOT_MAPS")
@@ -196,7 +234,7 @@ public sealed class BotSpawnTests
         GridMap map = GridMap.Deserialize(File.ReadAllBytes(file));
         // Point 32 stands on Voz's raised deck (no way off); its "exit" here is open ground by spawn point 0.
         Vector3 open = SpawnPoints.Info(level, 0)!.Position.ToVector();
-        IReadOnlySet<ushort> trapped = BotGame.TrappedPoints(level, map, new Dictionary<ushort, Vector3> { [32] = open }).Result;
+        IReadOnlySet<ushort> trapped = await BotGame.TrappedPoints(level, map, new Dictionary<ushort, Vector3> { [32] = open });
         Assert.DoesNotContain((ushort)32, trapped);
         Assert.Contains((ushort)35, trapped);
     }

@@ -17,6 +17,9 @@
     <ProjectReference Include="../Plugin.MagGameServer/Plugin.MagGameServer.csproj" />
     <!-- To build navigation meshes for the bot tests (M11). -->
     <ProjectReference Include="../../BotBrain/BotBrain.MapTool/BotBrain.MapTool.csproj" />
+    <!-- The brain the bot tests play against (TestBrain.cs), and the loadout planner and roster
+         some tests call: the game server itself no longer references it (Rule 9). -->
+    <ProjectReference Include="../../BotBrain/BotBrain.Core/BotBrain.Core.csproj" />
     <ProjectReference Include="../../Plugin.Medius/Plugin.Medius/Plugin.Medius.csproj" />
     <ProjectReference Include="../../Plugin.Medius/Plugin.Medius.Tests/Plugin.Medius.Tests.csproj" />
   </ItemGroup>

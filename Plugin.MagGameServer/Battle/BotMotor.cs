@@ -9,7 +9,12 @@ namespace Plugin.MagGameServer.Battle;
 internal sealed partial class BotGame
 {
     public const float RunSpeed = 4.5f, SprintSpeed = 6.0f, SideRunSpeed = 4.0f, SideSprintSpeed = 5.5f;
-    public const float ParachuteSpeed = 5.5f;
+    /// <summary>
+    /// Under a parachute (the owner's own drops, live Baku 2026-12-15, four from the drop zone at 80 m):
+    /// down at about 6.6 m/s (80.3 to 32 m in 7.3 s) and forward 7-8 m/s all the way, 45-55 m before
+    /// landing, steering as they went [measured]. Bots used to come straight down onto one spot.
+    /// </summary>
+    public const float ParachuteSpeed = 6.5f, ParachuteGlide = 7.5f;
     private const float BusyWalk = 0.35f;
     internal const double RushToChargeShare = 0.6;
 
@@ -306,9 +311,39 @@ internal sealed partial class BotGame
 
     internal static bool LandingUnder(GridMap map, Vector3 at, out float height, out long polygon) => map.LandingUnder(at, out height, out polygon);
 
-    internal static void Descend(Bot bot)
+    /// <summary>
+    /// One tick under the canopy: down at <see cref="ParachuteSpeed"/>, and across as a person flies it, the
+    /// way the bot faces at <see cref="ParachuteGlide"/>, or the way the stick says when it is pushed. With a
+    /// map, no glide into a wall, a hillside or what <paramref name="blocked"/> refuses (out of bounds, a
+    /// vehicle), and the landing is the floor under wherever the bot is now.
+    /// </summary>
+    internal static void Descend(Bot bot, GridMap? map = null, Func<Vector2, bool>? blocked = null)
     {
-        bot.Velocity = default;
+        Vector2 forward = new(MathF.Cos(bot.Yaw), MathF.Sin(bot.Yaw));
+        Vector2 right = new(forward.Y, -forward.X);
+        Vector2 stick = new(bot.MoveX, bot.MoveY);
+        float magnitude = MathF.Min(1f, stick.Length());
+        Vector2 wanted = magnitude >= 0.15f
+            ? (right * stick.X + forward * stick.Y) / stick.Length() * magnitude * ParachuteGlide
+            : forward * ParachuteGlide; // nobody hangs still under a chute: on toward where they look
+        bot.Velocity = Motor.StepVelocity(bot.Velocity, wanted, Dt);
+        Vector2 next = bot.Position + bot.Velocity * Dt;
+        if (map is not null && bot.Velocity.LengthSquared() > 1e-4f)
+        {
+            Vector3 from = new(bot.Position, bot.Height), to = new(next, bot.Height);
+            if (blocked?.Invoke(next) == true || !map.LandingUnder(to, out float land, out long polygon) || land > bot.Height - 0.5f
+                || (map.Mesh is not null && !map.LineOfSight(from, to)))
+            {
+                bot.Velocity = default; // into something: straight down from here
+                next = bot.Position;
+            }
+            else
+            {
+                bot.LandHeight = land;
+                bot.LandPolygon = polygon;
+            }
+        }
+        bot.Position = next;
         bot.Height -= ParachuteSpeed * Dt;
         if (bot.Height > bot.LandHeight)
             return;
@@ -316,5 +351,7 @@ internal sealed partial class BotGame
         bot.Polygon = bot.LandPolygon;
         bot.FallSpeed = 0;
         bot.Parachuting = false;
+        if (bot.Velocity.Length() > RunSpeed)
+            bot.Velocity = Vector2.Normalize(bot.Velocity) * RunSpeed; // on its feet: a run, not the glide
     }
 }

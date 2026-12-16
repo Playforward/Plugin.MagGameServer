@@ -71,6 +71,7 @@ internal sealed class BotObjectives
     }
 
     private readonly ObjectiveStates _states;
+    internal ObjectiveStates States => _states;
     public readonly List<Entry> Entries = [];
     /// <summary>
     /// Structures the owners can repair, in any mode (WO-v2-equipment item
@@ -350,7 +351,7 @@ internal sealed class BotObjectives
                 yield return Position(e.Run);
     }
 
-    private static Vector3 Position(ObjectiveRun run) => new(run.Info.Position![0], run.Info.Position[1], run.Info.Position[2]);
+    internal static Vector3 Position(ObjectiveRun run) => new(run.Info.Position![0], run.Info.Position[1], run.Info.Position[2]);
 
     /// <summary>Reads every objective's state; an event for each whose owner changed, or whose progress moved by a twentieth or settled.</summary>
     public void Poll(uint now, List<EventRecord> events)

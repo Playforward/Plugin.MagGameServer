@@ -82,12 +82,12 @@ public sealed class BotStanceTests(GameServerFixture fixture)
         try
         {
             List<string> actions = body.Manifest(MagClientVersion.Patch212).ControlModes["foot_shooter"].Actions;
-            Assert.Equal(1u << actions.IndexOf("aim"), BotGame.BitAim);
-            Assert.Equal(1u << actions.IndexOf("crouch"), BotGame.BitCrouch);
-            Assert.Equal(1u << actions.IndexOf("prone"), BotGame.BitProne);
-            Assert.Equal(1u << actions.IndexOf("jump"), BotGame.BitJump);
-            Assert.Equal(1u << actions.IndexOf("melee"), BotGame.BitMelee);
-            Assert.Equal(1u << actions.IndexOf("swap_weapon"), BotGame.BitSwapWeapon);
+            Assert.Equal(BotGame.BitAim, 1u << actions.IndexOf("aim"));
+            Assert.Equal(BotGame.BitCrouch, 1u << actions.IndexOf("crouch"));
+            Assert.Equal(BotGame.BitProne, 1u << actions.IndexOf("prone"));
+            Assert.Equal(BotGame.BitJump, 1u << actions.IndexOf("jump"));
+            Assert.Equal(BotGame.BitMelee, 1u << actions.IndexOf("melee"));
+            Assert.Equal(BotGame.BitSwapWeapon, 1u << actions.IndexOf("swap_weapon"));
         }
         finally
         {
